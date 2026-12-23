@@ -43,7 +43,7 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen. |
 | leicht | Schultern fallen lassen | Hochziehen, halten, fallen lassen. |
 | leicht | Hände auf den Tisch | Handflächen flach auflegen, Finger lang machen, Druck spüren. |
-| stark | Langsam gehen | Eine Runde drehen und die Schritte zählen. |
+| stark | Langsam gehen | Eine Runde drehen, Kiesel zählt die Schritte mit. |
 | stark | Groß strecken | Arme weit nach oben, dann langsam nach unten hängen lassen. |
 | gar nicht | In zehn Jahren | Stell dir vor, heute ist zehn Jahre her. Was würdest du über diesen Moment erzählen? |
 | leicht | Die andere Hand | Schreib deinen Namen langsam mit der anderen Hand. Versuch es dann noch mal, so schön du kannst. |

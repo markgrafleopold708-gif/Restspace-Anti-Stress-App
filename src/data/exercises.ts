@@ -11,8 +11,8 @@ export type Exercise = {
   text: string;
   feelings: FeelingId[];
   movement: Movement;
-  /** read: die Karte ist die ganze Anleitung. timed: „Los geht’s“ startet das Atmen. play: „Los geht’s“ öffnet src/app/play/<id>. */
-  kind: 'read' | 'timed' | 'play';
+  /** read: die Karte ist die ganze Anleitung. timed: „Los geht’s“ startet das Atmen. play: „Los geht’s“ öffnet src/app/play/<id>. walk: Kiesel geht mit und zählt Schritte. */
+  kind: 'read' | 'timed' | 'play' | 'walk';
   safety?: string;
 };
 
@@ -38,7 +38,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'fingertango', name: 'Fingertango', text: 'Tipp mit dem Daumen nacheinander jeden Finger an. Klappt es, geh rückwärts oder nimm beide Hände.', feelings: ['nervoes'], movement: 1, kind: 'read' },
   { id: 'ohren', name: 'Ohren ausstreichen', text: 'Streich mit Daumen und Zeigefinger sanft am Ohrrand entlang. Von oben bis zum Ohrläppchen und wieder zurück.', feelings: ['nervoes'], movement: 1, kind: 'read' },
   { id: 'fingerbruecke', name: 'Fingerbrücke', text: 'Leg die Fingerkuppen beider Hände aneinander. Drück sie sanft zusammen und lass dann los.', feelings: ['nervoes'], movement: 1, kind: 'read' },
-  { id: 'gehen', name: 'Zügig gehen', text: 'Geh ein paar Minuten so schnell, dass dir wärmer wird. Draußen oder einfach durch die Wohnung.', feelings: ['nervoes'], movement: 2, kind: 'read', safety: PAIN },
+  { id: 'gehen', name: 'Zügig gehen', text: 'Geh ein paar Minuten so schnell, dass dir wärmer wird. Draußen oder einfach durch die Wohnung.', feelings: ['nervoes'], movement: 2, kind: 'walk', safety: PAIN },
   { id: 'schuetteln', name: 'Alles ausschütteln', text: 'Schüttle erst die Hände, dann die Arme, dann die Beine. Werd langsamer und bleib still stehen.', feelings: ['nervoes'], movement: 2, kind: 'read', safety: PAIN },
   { id: 'wand', name: 'Wand verschieben', text: 'Leg beide Hände an eine feste Wand und schieb, als wäre das Zimmer zu klein. Atme normal weiter, dann lass los.', feelings: ['nervoes'], movement: 2, kind: 'read', safety: 'Nimm keine Glaswand und keine Tür. Halbe Kraft reicht.' },
   { id: 'loewe', name: 'Zitrone und Löwe', text: 'Zieh dein Gesicht klein zusammen wie bei einer Zitrone. Mach es dann riesig wie ein Löwe, fünfmal im Wechsel.', feelings: ['nervoes'], movement: 2, kind: 'read', safety: PAIN },
@@ -52,7 +52,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'tisch', name: 'Hände auflegen', text: 'Leg beide Hände flach auf den Tisch. Mach die Finger lang und spür den Druck.', feelings: ['wuetend'], movement: 1, kind: 'read' },
   { id: 'anderehand', name: 'Die andere Hand', text: 'Schreib deinen Namen langsam mit der anderen Hand. Versuch es dann noch mal, so schön du kannst.', feelings: ['wuetend'], movement: 1, kind: 'read' },
   { id: 'muenzturm', name: 'Münzturm', text: 'Stapel Münzen oder andere kleine Dinge zu einem Turm. Bau ihn dann Stück für Stück wieder ab.', feelings: ['wuetend'], movement: 1, kind: 'read' },
-  { id: 'runde', name: 'Langsam gehen', text: 'Dreh eine Runde, bewusst langsam. Zähl dabei deine Schritte.', feelings: ['wuetend'], movement: 2, kind: 'read', safety: PAIN },
+  { id: 'runde', name: 'Langsam gehen', text: 'Dreh eine Runde, bewusst langsam. Kiesel zählt deine Schritte mit.', feelings: ['wuetend'], movement: 2, kind: 'walk', safety: PAIN },
   { id: 'strecken', name: 'Groß strecken', text: 'Streck die Arme weit nach oben. Lass sie dann langsam sinken und den Oberkörper locker hängen.', feelings: ['wuetend'], movement: 2, kind: 'read', safety: PAIN },
   { id: 'baumeln', name: 'Arme baumeln', text: 'Dreh deinen Oberkörper sanft hin und her. Lass die Arme dabei locker mitbaumeln.', feelings: ['wuetend'], movement: 2, kind: 'read', safety: 'Lass es aus, wenn dir schwindlig ist oder der Rücken wehtut.' },
 
@@ -62,7 +62,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'morgenklein', name: 'Morgen klein', text: 'Denk an eine kleine Sache, die morgen nett sein könnte. Ein freier Sitzplatz zählt auch.', feelings: ['niedergeschlagen'], movement: 0, kind: 'read' },
   { id: 'gesicht', name: 'Gesicht halten', text: 'Leg beide Hände an deine Wangen. Halt dein Gesicht so sanft wie das von jemandem, den du lieb hast.', feelings: ['niedergeschlagen'], movement: 1, kind: 'read' },
   { id: 'warmehaende', name: 'Warme Hände', text: 'Lass warmes Wasser über deine Hände laufen. Mach es so langsam, als hättest du alle Zeit der Welt.', feelings: ['niedergeschlagen'], movement: 1, kind: 'read' },
-  { id: 'licht', name: 'Raus ans Licht', text: 'Geh fünf Minuten vor die Tür. Du musst nirgendwo ankommen.', feelings: ['niedergeschlagen'], movement: 2, kind: 'read' },
+  { id: 'licht', name: 'Raus ans Licht', text: 'Geh fünf Minuten vor die Tür. Du musst nirgendwo ankommen.', feelings: ['niedergeschlagen'], movement: 2, kind: 'walk' },
   { id: 'oper', name: 'Alltagsoper', text: 'Sing laut, was du gerade tust, wie in einer Oper. Falsche Töne gehören dazu.', feelings: ['niedergeschlagen'], movement: 2, kind: 'read' },
   { id: 'federn', name: 'Federnder Gang', text: 'Geh eine Runde durchs Zimmer, schwing die Arme und federe bei jedem Schritt. Klein anfangen reicht.', feelings: ['niedergeschlagen'], movement: 2, kind: 'read' },
 

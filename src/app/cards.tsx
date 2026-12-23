@@ -4,7 +4,7 @@ import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ExerciseCard, PEEK } from '@/components/exercise-card';
 import { TopBar } from '@/components/top-bar';
-import { FEELINGS, type Movement } from '@/data/exercises';
+import { FEELINGS, type Exercise, type Movement } from '@/data/exercises';
 import { useGo } from '@/hooks/use-go';
 import { tick } from '@/logic/haptics';
 import { swiped } from '@/logic/personal';
@@ -14,6 +14,12 @@ import { palettes, spacing } from '@/theme';
 // Nur im Arbeitsspeicher: Was du gewählt hast, wird nie gespeichert.
 let seen: string[] = [];
 const BEHIND = 3; // so viele Karten schauen höchstens heraus
+
+function pageOf(e: Exercise, feeling: string): Href {
+  if (e.kind === 'play') return `/play/${e.id}` as Href;
+  if (e.kind === 'walk') return { pathname: '/walk', params: { id: e.id } };
+  return { pathname: '/breathe', params: { feeling } };
+}
 
 export default function Cards() {
   const params = useLocalSearchParams<{ feeling: string; movement: string }>();
@@ -54,7 +60,7 @@ function Deck({ feeling, movement }: { feeling: (typeof FEELINGS)[number]; movem
             height={Math.min(600, space - BEHIND * PEEK)}
             hint={hint && depth === 0 && e.id === first}
             onSkip={next}
-            onStart={() => go(e.kind === 'play' ? (`/play/${e.id}` as Href) : { pathname: '/breathe', params: { feeling: feeling.id } })}
+            onStart={() => go(pageOf(e, feeling.id))}
           />
         ))}
       </View>
