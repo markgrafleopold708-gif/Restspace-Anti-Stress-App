@@ -640,14 +640,31 @@ RRrr....RRRRRRRRRR.rrr.
 """
 
 
+KANNE_KIPPT = """
+.............rrrr......
+...........rr....r.....
+..........r.....RRrrr..
+..........r..RRRRRr..r.
+.........rRRRRRRRRRr.r.
+........RRRRRRRRRRRr.r.
+.......RRRRRRRRRRRRRr..
+.R....rRRRRRRRRRRRRr...
+RRr.rRRRRRRRRRRRRRr....
+RRRRRRRRRRRRRRRRRr.....
+RRrrrrrRRRRRRRRrr......
+.r......rRRRrrr........
+.........rrr...........
+"""
+
+
 def kanne(kippen):
-    """Die Tülle zeigt nach links. Beim Gießen kippt die Kanne, bleibt aber in ganzen Blöcken."""
-    im = Image.new('RGBA', (28, 28), (0, 0, 0, 0))
-    for y, z in enumerate(KANNE.strip('\n').split('\n')):
+    """Die Tülle zeigt nach links. 23 x 13 Blöcke, beide Bilder von Hand, damit nichts ausfranst."""
+    im = Image.new('RGBA', (23, 13), (0, 0, 0, 0))
+    for y, z in enumerate((KANNE_KIPPT if kippen else KANNE).strip('\n').split('\n')):
         for x, c in enumerate(z):
             if c != '.':
-                im.putpixel((x + 2, y + 8), tuple(bytes.fromhex(GARTEN[c][1:])) + (255,))
-    return im.rotate(28, Image.NEAREST) if kippen else im
+                im.putpixel((x, y), tuple(bytes.fromhex(GARTEN[c][1:])) + (255,))
+    return im
 
 
 def spur():
