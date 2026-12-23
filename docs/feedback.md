@@ -1,7 +1,7 @@
 # Feedback
 
 ## 2026-12-23
-- Benutzt: Garten, Lichter ausknipsen
-- Gut: sah schön aus
-- Gestört oder gefehlt: nichts
+- Benutzt: Garten, Lichter ausknipsen, Journal, Lang ausatmen
+- Gut: sah schön aus, Journal, Lang ausatmen, Kiesel
+- Gestört oder gefehlt: zu wenige Karten, mir fehlt etwas
 - Vorschlag: keiner
