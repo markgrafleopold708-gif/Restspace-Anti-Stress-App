@@ -573,12 +573,14 @@ def stein(b, h, farbe, nr):
 
 # Blumen gießen: jede Pflanze 15 x 30 Blöcke, fünf Stufen von der Erde bis zur Blüte. Die letzte wächst auf Kiesels Kopf
 GARTEN = {'g': '#5b7a68', 'G': '#8fb39d', 'e': '#4a3a34', 'E': '#6b5348', 'Y': '#e3c27a', 'y': '#b98a45', 'k': '#5a3d2e', 'R': '#d98a72', 'r': '#a85a4a',
-          'W': '#ece8df', 'w': '#c9c4b8', 'V': '#b3a6d9', 'v': '#7f72ab', 'P': '#e0a3a8', 'p': '#b06f78'}
+          'W': '#ece8df', 'w': '#c9c4b8', 'V': '#b3a6d9', 'v': '#7f72ab', 'P': '#e0a3a8', 'p': '#b06f78',
+          'C': '#c4485a', 'c': '#8a2f44', 'D': '#8a2f44'}
 BLUETEN = {   # Höhe des Stiels, Knospe, Blüte
     'sonne': (20, ['.g.', 'gyg', 'ggg'], ['...Y.Y...', '.YYYYYYY.', '.YYkkkYY.', 'YYkkykkYY', '.YkykkkY.', 'YYkkkykYY', '.YYkkkYY.', '.yYYYYYy.', '...y.y...']),
     'tulpe': (13, ['.R.', 'RRR', 'grg'], ['R..R..R', 'RR.R.RR', 'RRRRRRR', 'RRRRRrr', 'RRRRRrr', '.RRRrr.', '..rrr..']),
     'glocke': (16, ['.v.', 'vVv', '.g.'], ['...g...', '..ggg..', '.VVVVV.', '.VVVVv.', 'VVVVVvv', 'VVVVVvv', 'V.VvV.v']),
     'marge': (11, ['.w.', 'wWw', 'ggg'], ['..WWW..', 'WW.W.WW', 'WWYYYWW', '.WYyYW.', 'WWYYYWW', 'ww.W.ww', '..www..']),
+    'rose': (15, ['.C.', 'CDC', 'ggg'], ['..CCCC...', '.CDDDCC..', 'CCDCCDCC.', 'CDCDDCDCC', 'CDCDCCDCc', 'CCDDDDCCc', '.CCCCCCc.', '..cccc...', '.G.gg.G..']),
     'kopf': (4, ['.p.', 'pPp', '.g.'], ['..PP...', '.PPPPP.', 'PPYYPP.', '.PYYPPP', '.PPPPp.', '..pPp..']),
 }
 
