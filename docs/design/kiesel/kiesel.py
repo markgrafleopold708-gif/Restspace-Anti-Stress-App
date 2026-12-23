@@ -5,15 +5,15 @@ from PIL import Image
 OUT = Path(__file__).parent
 C = {'H': (143,)*3, 'M': (115,)*3, 'D': (84,)*3, 'K': (0x12, 0x17, 0x1F)}
 BG = C['K']
-BODY = """....HHMMD...
-..HHMMMHMM..
-.HMMHMMMMDD.
-.HMMMMMMMMD.
-HMMMMMMMMMDD
-MMMMMMMMMMMD
-MMMMMMMMMHDD
-DMMMMMDMMDDD
-.DDMMMMDDDM.
+BODY = """....HHHH....
+..HHMMMMHH..
+.HMMHMMMMMH.
+.MMMMMMMMMM.
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+MMMMMMMMMHMM
+DMMMMMMMMMMD
+.DDMMMMMMDD.
 ...DDDDDD...""".split('\n')
 SIZE = 28  # Leinwand in halben Bloecken
 
@@ -25,7 +25,7 @@ def sprite(face, legs='normal', dy=0, wide=False, flat=False, short=False, book=
         b.insert(5, b[5])
     if flat:
         b.pop(3)
-    L, R, fl, fr = {'normal': (3, 8, (2, 3), (7, 8)), 'eng': (4, 7, (3, 4), (6, 7)),
+    L, R, fl, fr = {'normal': (3, 8, (2, 3), (8, 9)), 'eng': (4, 7, (3, 4), (7, 8)),
                     'breit': (2, 9, (1, 2), (9, 10))}[legs]
     if wide:
         R, fr = R + 1, tuple(x + 1 for x in fr)
@@ -50,18 +50,18 @@ def sprite(face, legs='normal', dy=0, wide=False, flat=False, short=False, book=
     for x, y, c in face:
         put(x + shift, y + dy, c)
     if book:
-        for x in range(4, 16):  # geschlossenes Notizbuch mit Ruecken und Etikett
+        for x in range(6, 18):  # geschlossenes Notizbuch mit Ruecken und Etikett
             for y in range(11, 19):
-                edge = x in (4, 15) or y in (11, 18)
-                put(x, y, 'K' if edge else 'D' if x == 6 or (9 <= x <= 12 and y == 13) else 'H')
-        for x in (4, 5, 14, 15):  # Haende
+                edge = x in (6, 17) or y in (11, 18)
+                put(x, y, 'K' if edge else 'D' if x == 8 or (11 <= x <= 14 and y == 13) else 'H')
+        for x in (6, 7, 16, 17):  # Haende
             for y in (15, 16):
                 put(x, y, 'M')
     return im
 
 
-def both(pts):  # linkes Auge angeben, rechtes wird gespiegelt
-    return [(x, y, c) for x, y, c in pts] + [(19 - x, y, c) for x, y, c in pts]
+def both(pts):  # linkes Auge angeben, rechtes wird an der Koerpermitte gespiegelt
+    return [(x + 2, y, c) for x, y, c in pts] + [(21 - x, y, c) for x, y, c in pts]
 
 
 def rect(x0, x1, y0, y1, c='K'):
@@ -76,7 +76,7 @@ zu = both(dots((3, 9), (4, 10), (5, 10), (6, 9)))
 POSEN = {
     'neutral': sprite(both(rect(4, 5, 8, 11))),
     'blinzeln': sprite(both(rect(3, 6, 10, 10))),
-    'nervoes': sprite(rect(2, 3, 8, 11) + rect(12, 13, 8, 11) + dots((2, 6), (3, 6), (4, 5), (5, 5), (11, 5), (12, 5), (13, 6), (14, 6)), 'eng'),
+    'nervoes': sprite(both(rect(4, 5, 9, 10) + dots((2, 7), (3, 7), (4, 6), (5, 6))), 'eng'),
     'wuetend': sprite(both(rect(4, 5, 9, 11) + dots((2, 6), (3, 6), (3, 7), (4, 7), (5, 7), (5, 8), (6, 8), (7, 8))), 'breit'),
     'niedergeschlagen': sprite(both(rect(4, 5, 11, 13) + dots((2, 10), (3, 9), (4, 9), (5, 8), (6, 8))), short=True),
     'schlaflos': sprite(both(rect(3, 6, 9, 9) + rect(4, 5, 10, 11) + rect(3, 6, 13, 13, 'D'))),
@@ -99,3 +99,7 @@ if __name__ == '__main__':
     for i, t in enumerate(tiles):
         sheet.paste(t, (10 + i % 6 * 300, 20 + i // 6 * 320), t)
     sheet.save(OUT / 'uebersicht.png')
+
+    for n, im in POSEN.items():  # Umriss muss frontal, also spiegelgleich sein
+        a = im.getchannel('A')
+        assert a.tobytes() == a.transpose(Image.FLIP_LEFT_RIGHT).tobytes(), n
