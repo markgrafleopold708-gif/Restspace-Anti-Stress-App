@@ -61,3 +61,16 @@ Weggelassen: Fotos, Orte, Zeichnen, mehrere Journale und „Wochen in Folge“ (
 - Löschen lässt sich sechs Sekunden lang rückgängig machen.
 
 Alle Einträge, Sätze und Fragen im Entwurf sind Beispiele. Offen: Sperre mit Face ID, wo das Gefühl an den Eintrag kommt, Sätze auf der Panikseite zeigen.
+
+## Extreme Panik
+
+Dateien: `panik.html` (läuft), `panik.png`.
+
+- Startet sofort mit der Atemübung, ohne Bewegungsfrage. Takt, Dauer und Kiesel wie auf der Atemseite.
+- Dunkleres Beere (#451d28, Boden #7d3346, Akzent #99485c): ruhiger als der Knopf, Kontrast zu Kiesels Grau 3,0:1, Text 12,1:1.
+- Unter „Einatmen“ und „Ausatmen“ steht ein Satz aus „Beruhigende Worte“, er wechselt alle sechs Atemzüge.
+- „Etwas anderes“ hält die Übung an und bietet Atmen, Lesen und Fidget. Zurück macht an derselben Stelle weiter.
+- Am Ende „Gut gemacht“ statt „Geschafft“, weil die Angst noch da sein kann.
+- „Hilfe am Telefon“ ist vorerst nur ein Vermerk ohne Funktion. Nummern kommen später und werden vorher geprüft.
+
+Offen: Inhalt von Lesen und Fidget, Hinweis für Situationen im Auto.
