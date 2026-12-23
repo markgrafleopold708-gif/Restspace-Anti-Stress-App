@@ -1,23 +1,22 @@
 /**
- * Erkennt Schritte am Auf und Ab des Handys, egal wie man es hält.
- * Eine einzelne Bewegung ist noch kein Schritt: Erst wenn sich das Auf und Ab viermal gleichmäßig
- * wiederholt, ist es Gehen. Dann zählen diese vier Schritte mit und danach jeder weitere sofort.
+ * Erkennt Schritte live am Auf und Ab des Handys, egal wie man es hält.
+ *
+ * Stehen: Schon der erste kräftige Schritt zählt sofort. Dreht sich das Handy dabei stark, ist es eher
+ * eine Handbewegung, dann muss sich das Auf und Ab erst gleichmäßig wiederholen.
+ * Gehen: Jeder Schritt zählt sofort, auch schwache. Im Zweifel geht es weiter, erst eine echte Pause beendet es.
  *
  * Eingestellt an echten Aufnahmen, Zahlen in docs/exercises/schritterkennung.md
  */
 export type Vector = { x: number; y: number; z: number };
-/** Nimmt eine Messung (m/s² nach oben, Zeit in Sekunden) und gibt zurück, wie viele Schritte neu sind. */
-export type StepDetector = (up: number, time: number) => number;
+/** Nimmt eine Messung (m/s² nach oben, Zeit in Sekunden, Drehung in rad/s) und gibt zurück, wie viele Schritte neu sind. */
+export type StepDetector = (up: number, time: number, turn?: number) => number;
 
 const RATE = 50; // Messungen je Sekunde
-const KEEP = 260; // so viele Messungen merken wir uns, gut 5 Sekunden
-const QUIET = 0.3; // m/s², darunter ist es Zittern
+const START = 1.1; // m/s² vom Tal bis oben: So kräftig ist ein erster Schritt.
+const WEAK = 0.44; // Beim Gehen reicht so viel.
+const CALM = 1.3; // rad/s, darüber wird das Handy gerade bewegt
 const SHORTEST = 0.28; // Sekunden zwischen zwei Schritten
-const LONGEST = 1.6; // danach beginnt das Erkennen von vorn
-const NEED = 4; // so viele gleichmäßige Schritte sind Gehen
-const EVEN = 0.4; // so weit dürfen die Abstände auseinanderliegen
-const ALIKE = 0.8; // so ähnlich muss sich die Bewegung beim Losgehen wiederholen, 1 = genau gleich
-const STAY = 0.5; // so ähnlich muss sie beim Weitergehen bleiben
+const REST = 1.25; // Sekunden ohne Schritt: stehen geblieben
 
 /** Beschleunigung nach oben ohne Schwerkraft, in m/s². gravity zeigt nach unten. */
 export function upwards(own: Vector, gravity: Vector): number {
@@ -26,106 +25,93 @@ export function upwards(own: Vector, gravity: Vector): number {
 }
 
 export function createStepDetector(): StepDetector {
-  let past: number[] = [];
-  let row: number[] = []; // wann die letzten Hochs waren, in Messungen
-  let now = 0;
   let slow = 0;
-  let fast = 0;
-  let level = 0;
-  let low = false;
+  let fast = 0; // geglättet
+  let valley = 0;
+  let level = 0; // wie hoch die letzten Schritte waren
+  let armed = true; // seit dem letzten Schritt wieder unten gewesen
+  let turning = 0;
+  let now = 0;
+  let last = -Infinity;
   let walking = false;
-  let misses = 0;
+  let period = 0.6; // Sekunden je Schritt
+  let known = 0; // aus so vielen Abständen kennen wir den Takt
+  let uneven = 0;
+  let row: number[] = []; // mögliche Schritte im Stehen
   let time = -1;
   let grid = 0;
   let before = 0;
 
-  /** Wie ähnlich sind die letzten zwei Schritte denen davor? lag = Abstand, len = verglichene Länge */
-  const compare = (lag: number, len: number) => {
-    const end = past.length;
-    const wiggle = Math.round(lag * 0.08) + 1;
-    let best = -1;
-    for (let l = Math.max(10, lag - wiggle); l <= lag + wiggle; l++) {
-      if (end < l + len) continue;
-      let ab = 0;
-      let aa = 0;
-      let bb = 0;
-      for (let i = end - len; i < end; i++) {
-        ab += past[i] * past[i - l];
-        aa += past[i] ** 2;
-        bb += past[i - l] ** 2;
-      }
-      best = Math.max(best, ab / Math.sqrt(aa * bb || 1));
-    }
-    return best;
-  };
-
-  const steady = () => {
-    const gaps = row.slice(1).map((v, i) => v - row[i]);
-    const mean = gaps.reduce((a, b) => a + b) / gaps.length;
-    // Links und rechts dürfen sich etwas mehr unterscheiden als zwei Schritte mit demselben Fuß.
-    return gaps.every((g, i) => Math.abs(g - mean) <= mean * EVEN * 1.5 && (i < 2 || Math.abs(g - gaps[i - 2]) <= mean * EVEN));
-  };
-
-  const next = (up: number): number => {
+  const next = (up: number, turn: number): number => {
     const follow = 1 - Math.exp((-2 * Math.PI * 3) / RATE);
     slow += (up - slow) * follow;
     fast += (slow - fast) * follow;
+    turning += (turn - turning) * 0.05;
+    level = Math.max(level * Math.exp(-1 / RATE / 1.2), fast);
+    valley = Math.min(valley, fast);
     now++;
-    past.push(fast);
-    if (past.length > KEEP) past.shift();
-    level = Math.max(level * Math.exp(-1 / RATE), Math.abs(fast));
-    const edge = Math.max(QUIET, level * 0.2);
-    if (fast < -edge * 0.3) low = true;
-
-    const last = row.length ? row[row.length - 1] : -Infinity;
     const since = (now - last) / RATE;
-    if (since > LONGEST) {
+    if (walking && since > Math.min(1.6, Math.max(REST, period * 2.1))) {
       walking = false;
       row = [];
     }
-    if (!low || fast <= edge || since <= SHORTEST) return 0;
-    // Wer im Takt geht, macht nicht plötzlich doppelt so schnell einen Schritt: Das ist Nachwippen.
-    if (walking && row.length > 2 && now - last < (last - row[row.length - 3]) / 4) return 0;
+    if (!walking && since > 1.6) row = [];
+    if (fast < level * 0.1 - 0.02) armed = true;
 
-    low = false;
-    row.push(now);
-    if (row.length > NEED) row.shift();
-    if (row.length < 3) return 0;
-    const pair = now - row[row.length - 3];
-    const alike = Math.max(compare(pair, pair), compare(Math.round(pair / 2), pair));
+    const rise = fast - valley;
+    if (!armed || since < SHORTEST) return 0;
     if (walking) {
-      if (alike >= STAY) {
-        misses = 0;
-        return 1;
-      }
-      if (++misses >= 2) {
-        walking = false;
-        row = [now];
-      }
+      // Viel schneller als der Takt ist Nachwippen, kein Schritt.
+      if (rise < Math.max(WEAK, level * 0.6) || fast < level * 0.35 || since < period * (known ? 0.62 : 0.5)) return 0;
+    } else if (rise < WEAK * 1.1 || fast < 0.18) return 0;
+
+    armed = false;
+    valley = fast;
+    last = now;
+    if (walking) {
+      const steps = known >= 3 && since > 0.75 && since > period * 1.65 && since < period * 2.5 ? 2 : 1; // einer dazwischen war zu schwach
+      const gap = since / steps;
+      if (known < 3) period = known++ ? (period + gap) / 2 : gap;
+      uneven = Math.abs(gap - period) > period * 0.35 ? uneven + 1 : Math.max(0, uneven - 0.5);
+      period += (Math.min(1.2, Math.max(0.33, gap)) - period) * 0.3;
+      if (uneven < 4 || turning < CALM) return steps;
+      walking = false;
+      row = [];
       return 0;
     }
-    if (row.length < NEED || alike < ALIKE || !steady()) return 0;
+    row.push(now);
+    if (row.length > 4) row.shift();
+    const calm = turning < CALM;
+    const gaps = row.slice(1).map((v, i) => v - row[i]);
+    // Links und rechts dürfen sich etwas unterscheiden, zwei Schritte mit demselben Fuß weniger.
+    const even = gaps.length >= (calm ? 2 : 3) && gaps.every((g, i) => !i || Math.abs(g - gaps[i - 1]) < 0.4 * Math.max(g, gaps[i - 1])) && (gaps.length < 3 || Math.abs(gaps[2] - gaps[0]) < 0.3 * gaps[2]);
+    if (!even && !(calm && rise >= START)) return 0;
+    const steps = even ? row.length : 1;
     walking = true;
-    misses = 0;
-    return NEED;
+    uneven = 0;
+    known = even ? 3 : 0;
+    period = even ? (row[row.length - 1] - row[0]) / gaps.length / RATE : 0.6;
+    row = [];
+    return steps;
   };
 
-  return (up, t) => {
+  return (up, t, turn = 0) => {
     if (time < 0 || t - time > 0.5) {
       // Anfang oder lange nichts gehört: von vorn
-      past = [];
+      slow = fast = valley = level = 0;
+      last = -Infinity;
+      armed = true;
+      walking = false;
       row = [];
-      slow = fast = level = 0;
-      low = walking = false;
       time = grid = t;
       before = up;
-      return next(up);
+      return next(up, turn);
     }
     if (t <= time) return 0;
     let steps = 0;
     while (grid + 1 / RATE <= t + 1e-6) {
       grid += 1 / RATE;
-      steps += next(before + (up - before) * Math.min(1, Math.max(0, (grid - time) / (t - time))));
+      steps += next(before + (up - before) * Math.min(1, Math.max(0, (grid - time) / (t - time))), turn);
     }
     time = t;
     before = up;

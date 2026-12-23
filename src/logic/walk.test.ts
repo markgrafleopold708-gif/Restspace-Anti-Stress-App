@@ -1,13 +1,13 @@
 import { createStepDetector, upwards } from './step-detector';
-import { farewell, follow, withDots } from './walk';
+import { farewell, follow, legsOpen, withDots } from './walk';
 
 /** Lässt eine Bewegung laufen und merkt sich, wann welche Zahl kam. 50 Messungen je Sekunde wie auf dem iPhone */
-function feel(seconds: number, up: (t: number) => number) {
+function feel(seconds: number, up: (t: number) => number, turn = 0.3) {
   const detect = createStepDetector();
   const times: number[] = [];
   let steps = 0;
   for (let i = 0; i < seconds * 50; i++) {
-    const more = detect(up(i / 50), i / 50);
+    const more = detect(up(i / 50), i / 50, turn);
     steps += more;
     if (more) times.push(i / 50);
   }
@@ -19,24 +19,32 @@ const gait = (rate: number, strength: number, bounce = 0) => (t: number) => {
   return t >= 5 && t < 15 ? strength * (Math.sin(turn) + bounce * Math.sin(2 * turn + 1)) : 0;
 };
 
-test.each([[1, 1.2, 0], [1.8, 1.5, 0], [1.8, 6, 0], [2.5, 4, 0], [1.8, 3, 0.5], [2, 3, 0.8]])('%s Schritte je Sekunde, Stärke %s, Nachwippen %s: jeder Schritt zählt einmal', (rate, strength, bounce) => {
+test.each([[1, 1.2, 0], [1.8, 1.5, 0], [1.8, 6, 0], [2.5, 4, 0], [1.8, 3, 0.5], [2, 3, 0.8]])('%s Schritte je Sekunde, Stärke %s, Nachwippen %s: zählt ab dem ersten Schritt durch', (rate, strength, bounce) => {
   const { steps, times } = feel(25, gait(rate, strength, bounce));
   expect(Math.abs(steps - 10 * rate)).toBeLessThanOrEqual(2);
-  expect(times[0] - 5).toBeLessThan(4.5 / rate);
+  expect(times[0] - 5).toBeLessThan(1.6 / rate);
+  for (let i = 1; i < times.length; i++) expect(times[i] - times[i - 1]).toBeLessThan(1.6 / rate);
   expect(times[times.length - 1]).toBeLessThan(15.6);
 });
 
-test('Zittern, ein Ruck, Kippen und ein einzelner Schritt zählen nicht', () => {
-  const bump = (t: number, at: number, width: number) => Math.exp(-(((t - at) / width) ** 2));
-  expect(feel(20, (t) => 0.6 * Math.sin(2 * Math.PI * 9 * t)).steps).toBe(0);
-  expect(feel(20, (t) => (t > 5 && t < 5.4 ? 6 * Math.sin(2 * Math.PI * 2.5 * (t - 5)) : 0)).steps).toBe(0);
-  expect(feel(20, (t) => 3 * bump(t, 5, 0.15) - 3 * bump(t, 5.5, 0.2) + 2 * bump(t, 6.3, 0.15) - 2 * bump(t, 7, 0.2)).steps).toBe(0);
-  expect(feel(20, (t) => (t > 5 && t < 6.2 ? 4 * Math.exp(-3 * (t - 5)) * Math.sin(2 * Math.PI * 2 * (t - 5)) : 0)).steps).toBe(0);
+test('nach einer Pause geht es mit dem ersten Schritt weiter', () => {
+  const walk = gait(1.8, 3);
+  const { times } = feel(35, (t) => walk(t) + walk(t - 15));
+  const again = times.find((t) => t > 18);
+  expect(again).toBeGreaterThan(20);
+  expect(again).toBeLessThan(21);
 });
 
-test('unregelmäßige Handbewegungen zählen nicht', () => {
+test('eine schwache Stelle beim Gehen bleibt ohne Hänger', () => {
+  const { steps } = feel(25, (t) => gait(1.8, 3)(t) * (t > 9 && t < 9.5 ? 0.1 : 1));
+  expect(Math.abs(steps - 18)).toBeLessThanOrEqual(2);
+});
+
+test('Zittern zählt nicht, und Handbewegungen mit Drehung auch nicht', () => {
+  expect(feel(20, (t) => 0.6 * Math.sin(2 * Math.PI * 9 * t)).steps).toBe(0);
   const at = [2, 2.4, 3.3, 3.7, 4.9, 5.3, 6.4, 6.7, 7.9, 8.6, 9, 10.1];
-  expect(feel(15, (t) => at.reduce((sum, a, i) => sum + (1 + (i % 3)) * Math.sin(12 * (t - a)) * Math.exp(-(((t - a) / 0.15) ** 2)), 0)).steps).toBe(0);
+  const fumble = (t: number) => at.reduce((sum, a, i) => sum + (1 + (i % 3)) * Math.sin(12 * (t - a)) * Math.exp(-(((t - a) / 0.15) ** 2)), 0);
+  expect(feel(15, fumble, 2.5).steps).toBe(0);
 });
 
 test('nach oben bleibt nach oben, egal wie man das Handy hält', () => {
@@ -55,6 +63,10 @@ test('Kiesel steht eine gute Sekunde nach dem letzten Schritt still, auch nach l
     }
     expect(s).toBe(to);
   }
+});
+
+test('bei jedem Schritt gehen die Beine einmal auf und zu', () => {
+  expect([3, 3.3, 3.8, 4].map(legsOpen)).toEqual([false, true, false, false]);
 });
 
 test('Zahlen und Abschied', () => {

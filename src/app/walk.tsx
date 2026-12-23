@@ -10,7 +10,7 @@ import { PixelText } from '@/components/pixel-text';
 import { Scene } from '@/components/scene';
 import { goBack } from '@/components/top-bar';
 import { askForSteps, stepsBetween, watchSteps, type StepAccess } from '@/logic/steps';
-import { follow, farewell, withDots } from '@/logic/walk';
+import { farewell, follow, legsOpen, withDots } from '@/logic/walk';
 import { palettes, type, type SceneId } from '@/theme';
 
 const BLOCK = 5;
@@ -150,8 +150,8 @@ function Together({ walk }: { walk: Walk }) {
   const still = useSharedValue(0);
   const scenery = reduced ? still : shown;
   // Bei jedem Schritt macht Kiesel die Beine auf und gleich wieder zu. Ohne neuen Schritt steht er.
-  const one = useAnimatedStyle(() => ({ opacity: !done && !reduced && target.get() - shown.get() > 0.35 ? 1 : 0 }), [done, reduced]);
-  const two = useAnimatedStyle(() => ({ opacity: !done && (reduced || target.get() - shown.get() <= 0.35) ? 1 : 0 }), [done, reduced]);
+  const one = useAnimatedStyle(() => ({ opacity: !done && !reduced && legsOpen(shown.get()) ? 1 : 0 }), [done, reduced]);
+  const two = useAnimatedStyle(() => ({ opacity: !done && (reduced || !legsOpen(shown.get())) ? 1 : 0 }), [done, reduced]);
   // Die Sonne steigt mit jedem Schritt ein wenig, nach 200 steht sie ganz oben.
   const sun = useAnimatedStyle(() => ({ transform: [{ translateY: (1 - Math.min(1, shown.get() / 200)) * 100 }] }));
 
@@ -181,7 +181,6 @@ function Together({ walk }: { walk: Walk }) {
       <View style={[styles.words, { top: top + 44 }]}>
         <PixelText size={numbers && !done ? 96 : 56} align="center" heading>{title}</PixelText>
         <Text style={[type.card, styles.line]}>{text}</Text>
-        {counting && !done && count === 0 && <Text style={[type.small, styles.line]}>Nach vier Schritten geht Kiesel mit.</Text>}
         {access === 'denied' && !done && (
           <Pressable role="button" onPress={() => { Linking.openSettings(); }} style={({ pressed }) => [styles.link, pressed && { opacity: 0.6 }]}>
             <Text style={type.action}>In den Einstellungen erlauben</Text>

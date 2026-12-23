@@ -1,5 +1,7 @@
 import { DeviceMotion, Pedometer } from 'expo-sensors';
+import { AppState } from 'react-native';
 import { createStepDetector, upwards } from './step-detector';
+import { createStepLog } from './step-log';
 
 /** on: zählt mit, denied: nicht erlaubt, none: dieses Gerät kann nicht zählen */
 export type StepAccess = 'on' | 'denied' | 'none';
@@ -13,14 +15,16 @@ export async function askForSteps(): Promise<StepAccess> {
   }
 }
 
-const PACE = 220; // Millisekunden
+const PACE = 180; // Millisekunden
 
 /**
- * Meldet jeden Schritt sofort, solange die App offen ist.
- * Die ersten vier Schritte werden zusammen erkannt und kommen kurz hintereinander, damit man jeden sieht.
+ * Meldet jeden Schritt sofort, solange die App offen ist. Kommen mehrere zusammen, dann kurz hintereinander.
+ * Das iPhone zählt später, aber sehr zuverlässig mit: Kennt es deutlich mehr Schritte, werden sie nachgetragen.
  */
 export function watchSteps(onSteps: (steps: number) => void): () => void {
   const detect = createStepDetector();
+  const log = __DEV__ ? createStepLog() : undefined;
+  let live = 0;
   let waiting = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const release = () => {
@@ -30,17 +34,38 @@ export function watchSteps(onSteps: (steps: number) => void): () => void {
     timer = setTimeout(release, PACE);
     onSteps(1);
   };
-  DeviceMotion.setUpdateInterval(20);
-  const sub = DeviceMotion.addListener(({ acceleration: own, accelerationIncludingGravity: all }) => {
-    if (!own) return;
-    waiting += detect(upwards(own, { x: all.x - own.x, y: all.y - own.y, z: all.z - own.z }), own.timestamp);
+  const more = (steps: number) => {
+    live += steps;
+    waiting += steps;
     if (waiting && !timer) release();
+  };
+  DeviceMotion.setUpdateInterval(20);
+  const motion = DeviceMotion.addListener(({ acceleration: own, accelerationIncludingGravity: all, rotationRate: r }) => {
+    if (!own) return;
+    const up = upwards(own, { x: all.x - own.x, y: all.y - own.y, z: all.z - own.z });
+    const turn = r ? (Math.hypot(r.alpha, r.beta, r.gamma) * Math.PI) / 180 : 0;
+    const steps = detect(up, own.timestamp, turn);
+    log?.add(up, turn, own.timestamp, steps);
+    if (steps) more(steps);
+  });
+  // Nach der Rückkehr aus der Tasche holt die Seite die Schritte selbst ab, hier zählen sie nicht noch einmal.
+  let back = -Infinity;
+  const app = AppState.addEventListener('change', (state) => { if (state === 'active') back = Date.now(); });
+  const phone = Pedometer.watchStepCount(({ steps }) => {
+    log?.phone(steps);
+    const missed = steps - live;
+    if (missed < 3) return;
+    live = steps;
+    if (AppState.currentState === 'active' && Date.now() - back > 5000) onSteps(missed);
   });
   return () => {
-    sub.remove();
+    motion.remove();
+    phone.remove();
+    app.remove();
     clearTimeout(timer);
     if (waiting) onSteps(waiting);
     waiting = 0;
+    log?.print();
   };
 }
 
