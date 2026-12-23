@@ -110,6 +110,10 @@ def auf_schrift(b, face, vorne):
     return im
 
 
+POSEN['springt'] = sprite(both(rect(4, 5, 8, 11)), 'breit')  # Arme hoch, Beine breit
+for ax, ay, ac in rect(0, 1, 5, 11, 'M') + rect(0, 1, 3, 4, 'H'):
+    for px in (ax, SIZE - 1 - ax):
+        POSEN['springt'].putpixel((px, ay), C[ac] + (255,))
 POSEN['sitzt'] = auf_schrift(BODY, rect(8, 9, 12, 15), rect(8, 9, 24, 24, 'D') + rect(7, 9, 25, 26, 'M'))
 POSEN['liegt'] = auf_schrift(LIEGEND, dots((8, 18), (9, 19), (10, 19), (11, 18)), rect(5, 7, 23, 25, 'H'))
 

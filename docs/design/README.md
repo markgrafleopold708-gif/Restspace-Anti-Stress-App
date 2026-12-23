@@ -17,3 +17,8 @@ Einstellungen: Symbol 32 px, Tippfläche 48 px, oben rechts.
 Knöpfe: Jersey 10, 22 px (Panik 34 px, Journal 27 px), weiß, 1 px schwarze Umrandung.
 Übrige Texte: abgerundete Systemschrift des iPhones.
 Jersey 10 steht unter der OFL 1.1, siehe `schrift/`.
+
+## Bewegungsfrage
+
+Vorlage: `bewegung.html`. Kommt nach jedem Gefühl außer "Extreme Panik". Alle drei Knöpfe tragen die Farbe des gewählten Gefühls.
+Stufen: Stark (`kiesel/springt.png`), Nur leicht (`kiesel/neutral.png`), So gut wie gar nicht (`kiesel/liegt.png`).
