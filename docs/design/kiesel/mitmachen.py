@@ -571,6 +571,85 @@ def stein(b, h, farbe, nr):
     return im
 
 
+# Blumen gießen: jede Pflanze 15 x 30 Blöcke, fünf Stufen von der Erde bis zur Blüte. Die letzte wächst auf Kiesels Kopf
+GARTEN = {'g': '#5b7a68', 'G': '#8fb39d', 'e': '#4a3a34', 'E': '#6b5348', 'Y': '#e3c27a', 'y': '#b98a45', 'k': '#5a3d2e', 'R': '#d98a72', 'r': '#a85a4a',
+          'W': '#ece8df', 'w': '#c9c4b8', 'V': '#b3a6d9', 'v': '#7f72ab', 'P': '#e0a3a8', 'p': '#b06f78'}
+BLUETEN = {   # Höhe des Stiels, Knospe, Blüte
+    'sonne': (20, ['.g.', 'gyg', 'ggg'], ['...Y.Y...', '.YYYYYYY.', '.YYkkkYY.', 'YYkkykkYY', '.YkykkkY.', 'YYkkkykYY', '.YYkkkYY.', '.yYYYYYy.', '...y.y...']),
+    'tulpe': (13, ['.R.', 'RRR', 'grg'], ['R..R..R', 'RR.R.RR', 'RRRRRRR', 'RRRRRrr', 'RRRRRrr', '.RRRrr.', '..rrr..']),
+    'glocke': (16, ['.v.', 'vVv', '.g.'], ['...g...', '..ggg..', '.VVVVV.', '.VVVVv.', 'VVVVVvv', 'VVVVVvv', 'V.VvV.v']),
+    'marge': (11, ['.w.', 'wWw', 'ggg'], ['..WWW..', 'WW.W.WW', 'WWYYYWW', '.WYyYW.', 'WWYYYWW', 'ww.W.ww', '..www..']),
+    'kopf': (4, ['.p.', 'pPp', '.g.'], ['..PP...', '.PPPPP.', 'PPYYPP.', '.PYYPPP', '.PPPPp.', '..pPp..']),
+}
+
+
+def pflanze(name, stufe):
+    im = Image.new('RGBA', (15, 30), (0, 0, 0, 0))
+    hoch, knospe, bluete = BLUETEN[name]
+
+    def p(x, y, c):   # y zählt vom Boden nach oben
+        if 0 <= x < 15 and 0 <= y < 30:
+            im.putpixel((x, 29 - y), tuple(bytes.fromhex(GARTEN[c][1:])) + (255,))
+    boden = 0
+    if name != 'kopf':
+        for x in range(3, 12):
+            p(x, 0, 'e')
+        for x in range(4, 11):
+            p(x, 1, 'E' if x % 3 else 'e')
+        boden = 2
+    if stufe == 0:
+        if name != 'kopf':
+            p(7, 2, 'E')
+        return im
+    stiel = max(2, round(hoch * (0, .28, .62, .88, 1)[stufe]))
+    for y in range(boden, boden + stiel):
+        p(7, y, 'g')
+    oben = boden + stiel
+    if stufe == 1:
+        for x, y in ((6, oben - 1), (5, oben), (8, oben - 1), (9, oben)):
+            p(x, y, 'G')
+    if stufe >= 2 and name != 'kopf':
+        for i, y in enumerate(range(boden + 3, boden + stiel - 3, 5)):
+            s = -1 if i % 2 else 1
+            for dx, dy, c in ((1, 0, 'g'), (2, 1, 'G'), (3, 1, 'G'), (3, 2, 'G'), (4, 2, 'G')):
+                p(7 + s * dx, y + dy, c)
+    if stufe == 2:
+        p(6, oben - 1, 'G'), p(8, oben - 1, 'G'), p(7, oben, 'G')
+    kopf = knospe if stufe == 3 else bluete if stufe == 4 else []
+    for j, z in enumerate(reversed(kopf)):
+        for i, c in enumerate(z):
+            if c != '.':
+                p(7 - len(z) // 2 + i, oben - (1 if name == 'glocke' and stufe == 4 else 0) + j, c)
+    return im
+
+
+KANNE = """
+...........rrrrr.......
+..........r.....r......
+.RR.......r......r.....
+RRRr....rRRRRRRRRr.....
+RRrr....RRRRRRRRRR.rrr.
+.rrRr...RRRRRRRRRRr...r
+...RRr..RRRRRRRRRr....r
+....RRrrRRRRRRRRRr....r
+.....RRRRRRRRRRRRr...r.
+......rRRRRRRRRRRr.rr..
+.......rRRRRRRRRRrr....
+........RRRRRRRRrr.....
+........rrrrrrrrr......
+"""
+
+
+def kanne(kippen):
+    """Die Tülle zeigt nach links. Beim Gießen kippt die Kanne, bleibt aber in ganzen Blöcken."""
+    im = Image.new('RGBA', (28, 28), (0, 0, 0, 0))
+    for y, z in enumerate(KANNE.strip('\n').split('\n')):
+        for x, c in enumerate(z):
+            if c != '.':
+                im.putpixel((x + 2, y + 8), tuple(bytes.fromhex(GARTEN[c][1:])) + (255,))
+    return im.rotate(28, Image.NEAREST) if kippen else im
+
+
 def spur():
     """Tupfer für die Spur hinter dem Finger: vier Größen nebeneinander, je 7 x 7 Blöcke."""
     im = Image.new('RGBA', (28, 7), (255, 255, 255, 0))
@@ -608,6 +687,11 @@ if __name__ == '__main__':
     for i, (b, h, f) in enumerate(STEINE):
         speichern(stein(b, h, f, i), f'stein-{i}')
     (ZIEL / 'steine.json').write_text(json.dumps([[b, h] for b, h, _ in STEINE], separators=(',', ':')) + '\n')
+    for n in BLUETEN:
+        for i in range(5):
+            speichern(pflanze(n, i), f'blume-{n}-{i}', 12)
+    speichern(kanne(False), 'kanne', 12)
+    speichern(kanne(True), 'kanne-giesst', 12)
     speichern(spur(), 'spur')
     for n, t in BLASE.items():
         speichern(blase(t), f'blase-{n}')
