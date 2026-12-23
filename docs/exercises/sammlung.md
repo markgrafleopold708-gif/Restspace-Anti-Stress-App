@@ -69,7 +69,7 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 
 | Bewegung | Übung | Was du tust |
 |---|---|---|
-| gar nicht | Wörter mischen ★ | Kiesel zeigt ein Wort. Zu jedem Buchstaben Dinge vorstellen, die nichts miteinander zu tun haben. |
+| gar nicht | Wörter mischen ★ | Fast schwarzer Bildschirm. Alle neun Sekunden kommt ein anderes Ding, das nichts mit dem davor zu tun hat. Nach 30 Dingen ist Schluss, dann darf sich das Handy sperren. |
 | gar nicht | Wach bleiben dürfen | Augen offen lassen und nicht einschlafen müssen. |
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen, Bildschirm ganz dunkel. |
 | leicht | Kopf ausleeren | Aufschreiben, was morgen dran ist. Dann ist es notiert. |

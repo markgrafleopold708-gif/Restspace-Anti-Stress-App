@@ -68,6 +68,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'oper', name: 'Alltagsoper', text: 'Sing laut, was du gerade tust, wie in einer Oper. Falsche Töne gehören dazu.', feelings: ['niedergeschlagen'], movement: 2, kind: 'read' },
   { id: 'federn', name: 'Federnder Gang', text: 'Geh eine Runde durchs Zimmer, schwing die Arme und federe bei jedem Schritt. Klein anfangen reicht.', feelings: ['niedergeschlagen'], movement: 2, kind: 'read' },
 
+  { id: 'woerter', name: 'Wörter mischen', text: 'Im Dunkeln kommt ein Ding nach dem anderen. Stell sie dir einfach kurz vor.', feelings: ['schlaflos'], movement: 0, kind: 'play' },
   { id: 'wach', name: 'Wach bleiben dürfen', text: 'Du musst jetzt nicht einschlafen. Lass die Augen offen und ruh dich einfach nur aus.', feelings: ['schlaflos'], movement: 0, kind: 'read' },
   { id: 'geraeusch', name: 'Leisestes Geräusch', text: 'Such mit den Ohren das leiseste Geräusch. Dann such eins, das noch weiter weg ist.', feelings: ['schlaflos'], movement: 0, kind: 'read' },
   { id: 'augen', name: 'Kleine Augenkreise', text: 'Mal mit geschlossenen Augen ein paar winzige, langsame Kreise. Danach ruhen die Augen einfach.', feelings: ['schlaflos'], movement: 0, kind: 'read', safety: 'Hör auf, wenn dir schwindlig wird.' },
