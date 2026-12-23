@@ -10,7 +10,6 @@ const SOURCES = [
   { name: 'Fäuste ballen', from: 'Überblick zu Muskelentspannung, 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10844009/' },
   { name: 'Leise summen', from: 'PubMed Central', url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10182780/' },
   { name: 'Schmetterling', from: 'besos-sachsen.de', url: 'https://besos-sachsen.de/schmetterlingsumarmung/' },
-  { name: 'Ich bin bereit', from: 'American Psychological Association', url: 'https://www.apa.org/pubs/journals/releases/xge-a0035325.pdf' },
   { name: 'Wach bleiben dürfen', from: 'Wikipedia, Englisch', url: 'https://en.wikipedia.org/wiki/Paradoxical_intention' },
   { name: 'Kleine schöne Dinge', from: 'Uniambulanz Köln', url: 'https://kijuhochschulambulanz.uni-koeln.de/wp-content/uploads/2024/04/Liste-angenehmer-Aktivitaeten-im-Bett-und-zuhause-1.pdf' },
   { name: 'Reize und Zählen', from: 'dbt-begleitung.com', url: 'https://dbt-begleitung.com/100-dbt-skills' },

@@ -1,6 +1,6 @@
 # Übungssammlung
 
-Stand: als Grundlage freigegeben. Ersetzt die erste Auswahl für „Nervös“, deren Kartentexte weiter in `nervoes.md` stehen.
+Stand: 23.12.2026 neu sortiert, 12 Karten raus und 27 neue rein. Ersetzt die erste Auswahl für „Nervös“, deren Kartentexte weiter in `nervoes.md` stehen.
 
 **Maßstab:** Eine Übung muss sich gut anfühlen, sofort verständlich und harmlos sein. Sie muss nicht belegt sein. Die App verspricht dafür auch keine Wirkung.
 **Regel:** Nie mehr Bewegung als gewählt. Beim Weiterwischen kommen höchstens ruhigere Übungen.
@@ -17,13 +17,20 @@ Stand: als Grundlage freigegeben. Ersetzt die erste Auswahl für „Nervös“, 
 | gar nicht | Kiesel streicheln ★ | Langsam mit dem Finger über den Stein fahren, das Handy vibriert sanft mit. |
 | gar nicht | Tiere von A bis Z | Zu jedem Buchstaben ein Tier finden. |
 | gar nicht | Eine Farbe suchen | Fünf Dinge in einer Farbe finden. |
-| gar nicht | Ich bin bereit | Dir sagen: „Mein Körper macht sich bereit.“ |
 | leicht | Fäuste ballen | Anspannen, halten, loslassen. |
 | leicht | Schmetterling | Arme vor der Brust kreuzen, abwechselnd sanft auf die Schultern tippen. |
 | leicht | Leise summen | Beim Ausatmen einen tiefen Ton summen. |
-| leicht | Etwas Saures | Bonbon oder Kaugummi, ganz auf den Geschmack achten. |
 | stark | Zügig gehen | Ein paar Minuten, bis dir wärmer wird. |
 | stark | Alles ausschütteln | Hände, Arme, Beine, dann still stehen. |
+| gar nicht | Weiter Blick | Schau auf einen Punkt und lass den Blick weich werden. Was siehst du links und rechts, ohne hinzuschauen? |
+| leicht | Schuhschreiber | Schreib mit dem großen Zeh ein geheimes Wort in deinen Schuh. Niemand sieht es, also darf es frech sein. |
+| leicht | Fingertango | Tipp mit dem Daumen nacheinander jeden Finger an. Klappt es, geh rückwärts oder nimm beide Hände. |
+| leicht | Ohren ausstreichen | Streich mit Daumen und Zeigefinger sanft am Ohrrand entlang. Von oben bis zum Ohrläppchen und wieder zurück. |
+| leicht | Fingerbrücke | Leg die Fingerkuppen beider Hände aneinander. Drück sie sanft zusammen und lass dann los. |
+| stark | Wand verschieben | Leg beide Hände an eine feste Wand und schieb, als wäre das Zimmer zu klein. Atme normal weiter, dann lass los. |
+| stark | Zitrone und Löwe | Zieh dein Gesicht klein zusammen wie bei einer Zitrone. Mach es dann riesig wie ein Löwe, fünfmal im Wechsel. |
+| stark | Körpertrommel | Klopf mit flachen Händen sanft deine Arme ab, dann deine Beine. Finde einen Rhythmus, der sich gut anfühlt. |
+| stark | Apfelernte | Pflück mit gestreckten Armen Äpfel von einem unsichtbaren Baum. Leg jeden in einen Korb neben dir. |
 
 ## Wütend
 
@@ -34,25 +41,28 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 | gar nicht | Wut wegwerfen ★ | Aufschreiben, zerknüllen, in den Papierkorb werfen. Wird nicht gespeichert. |
 | gar nicht | Rückwärts zählen | Von 100 immer 7 abziehen. |
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen. |
-| gar nicht | Kiefer lockern | Zähne auseinander, Zunge und Stirn weich. Beim Bau ergänzt, noch nicht freigegeben. |
 | leicht | Schultern fallen lassen | Hochziehen, halten, fallen lassen. |
-| leicht | Kalte Hände | Kühles Wasser über Hände und Handgelenke. |
 | leicht | Hände auf den Tisch | Handflächen flach auflegen, Finger lang machen, Druck spüren. |
 | stark | Langsam gehen | Eine Runde drehen und die Schritte zählen. |
 | stark | Groß strecken | Arme weit nach oben, dann langsam nach unten hängen lassen. |
+| gar nicht | In zehn Jahren | Stell dir vor, heute ist zehn Jahre her. Was würdest du über diesen Moment erzählen? |
+| leicht | Die andere Hand | Schreib deinen Namen langsam mit der anderen Hand. Versuch es dann noch mal, so schön du kannst. |
+| leicht | Münzturm | Stapel Münzen oder andere kleine Dinge zu einem Turm. Bau ihn dann Stück für Stück wieder ab. |
+| stark | Arme baumeln | Dreh deinen Oberkörper sanft hin und her. Lass die Arme dabei locker mitbaumeln. |
 
 ## Niedergeschlagen
 
 | Bewegung | Übung | Was du tust |
 |---|---|---|
 | gar nicht | Ein Lieblingslied | Ein Lied ganz hören, nichts nebenbei. |
-| gar nicht | Ein schönes Foto | Ein Bild heraussuchen, das dich zum Lächeln bringt. |
-| gar nicht | Jemandem schreiben | Eine kurze Nachricht, auch nur ein Gruß. |
-| leicht | Fenster auf | Frische Luft holen und hören, was draußen ist. |
-| leicht | Etwas Warmes trinken | Tasse mit beiden Händen halten. |
-| leicht | Eine kleine Sache | Ein Ding wegräumen, mehr nicht. |
 | stark | Raus ans Licht | Fünf Minuten vor die Tür. |
-| stark | Ein Lied tanzen | Ein Lied lang, egal wie es aussieht. |
+| gar nicht | Hand in Hand | Leg eine Hand in die andere, wie bei einem guten Freund. Spür, wie es dazwischen warm wird. |
+| gar nicht | Darf schwer sein | Sag dir im Kopf: Heute ist es schwer, und das darf so sein. Mehr musst du gerade nicht tun. |
+| gar nicht | Morgen klein | Denk an eine kleine Sache, die morgen nett sein könnte. Ein freier Sitzplatz zählt auch. |
+| leicht | Gesicht halten | Leg beide Hände an deine Wangen. Halt dein Gesicht so sanft wie das von jemandem, den du lieb hast. |
+| leicht | Warme Hände | Lass warmes Wasser über deine Hände laufen. Mach es so langsam, als hättest du alle Zeit der Welt. |
+| stark | Alltagsoper | Sing laut, was du gerade tust, wie in einer Oper. Falsche Töne gehören dazu. |
+| stark | Federnder Gang | Geh eine Runde durchs Zimmer, schwing die Arme und federe bei jedem Schritt. Klein anfangen reicht. |
 
 ## Schlaflos
 
@@ -60,11 +70,16 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 |---|---|---|
 | gar nicht | Wörter mischen ★ | Kiesel zeigt ein Wort. Zu jedem Buchstaben Dinge vorstellen, die nichts miteinander zu tun haben. |
 | gar nicht | Wach bleiben dürfen | Augen offen lassen und nicht einschlafen müssen. |
-| gar nicht | Schwer werden | Von den Füßen bis zum Kopf alles schwer in die Matratze sinken lassen. |
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen, Bildschirm ganz dunkel. |
 | leicht | Kopf ausleeren | Aufschreiben, was morgen dran ist. Dann ist es notiert. |
-| leicht | Kissen umdrehen | Kühle Seite nach oben und neu hinlegen. |
 | stark | Kurz aufstehen | Bei wenig Licht woanders hinsetzen, bis du müde wirst. Kein Sport. |
+| gar nicht | Leisestes Geräusch | Such mit den Ohren das leiseste Geräusch. Dann such eins, das noch weiter weg ist. |
+| gar nicht | Kleine Augenkreise | Mal mit geschlossenen Augen ein paar winzige, langsame Kreise. Danach ruhen die Augen einfach. |
+| leicht | Grillenfüße | Reib deine Füße unter der Decke langsam aneinander. Wie eine Grille, nur ganz leise. |
+| leicht | Falsch herum | Leg dich mit dem Kopf ans Fußende. Dasselbe Bett fühlt sich gleich ein bisschen neu an. |
+| leicht | Stirn streicheln | Leg einen Finger zwischen deine Augenbrauen. Streich ganz sanft nach unten, immer wieder. |
+| stark | Bett neu machen | Streich das Laken glatt und leg die Decke schön hin. Schlüpf dann hinein wie in ein frisches Bett. |
+| stark | Leise Sohlen | Geh ein paar Schritte so leise und langsam wie möglich. Spür, wie jeder Fuß abrollt. |
 
 ## Extreme Panik
 
@@ -81,7 +96,6 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 
 - Beim Autofahren nichts davon. Lösung in der App noch offen.
 - Kein Eis auf der Haut, kein Gesicht in kaltes Wasser und kein Luftanhalten: Sehr kaltes Wasser kann den Puls schnell senken.
-- Saures nicht im Liegen und nicht bei Atemnot (Verschlucken). Deshalb nicht bei Schlaflos oder Panik.
 - Bewegung und Anspannen nicht bei Schmerzen.
 
 ## Woher die Ideen kommen
@@ -93,7 +107,6 @@ Bisher nur Suchzusammenfassungen gelesen, keine Volltexte.
 - Summen, kleine Studien: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10182780/
 - Schmetterling, kleine Studien, meist ohne Kontrollgruppe: https://besos-sachsen.de/schmetterlingsumarmung/
 - Steine stapeln, Tetris-Studie: mehr gute und weniger schlechte Gefühle, die Sorgen selbst blieben: https://news.ucr.edu/articles/2018/10/26/tetris-it-could-be-salve-worried-mind
-- „Ich bin bereit“, frei nach „I am excited“; die Angst selbst sank dort nicht: https://www.apa.org/pubs/journals/releases/xge-a0035325.pdf
 - Wörter mischen (cognitive shuffle), dünn belegt: https://en.wikipedia.org/wiki/Cognitive_shuffle
 - Wach bleiben dürfen (paradoxe Intention): https://en.wikipedia.org/wiki/Paradoxical_intention
 - Angenehme Kleinigkeiten, Uniambulanz Köln: https://kijuhochschulambulanz.uni-koeln.de/wp-content/uploads/2024/04/Liste-angenehmer-Aktivitaeten-im-Bett-und-zuhause-1.pdf
@@ -102,4 +115,24 @@ Bisher nur Suchzusammenfassungen gelesen, keine Volltexte.
 - Placebo ohne Täuschung, kleine Studien mit teils guter Wirkung: https://pmc.ncbi.nlm.nih.gov/articles/PMC8072693/
 - Nicht verwenden: Brooks 2016 zu Ritualen, dazu gibt es einen Rückzugshinweis.
 
-Eigene Ideen ohne Quelle: Kiefer lockern, Kiesel streicheln, Kissen umdrehen, Hände auf den Tisch, Groß strecken, Tiere von A bis Z.
+Neue Karten vom 23.12.2026, selbst ausgewählt. Die Seiten kennen wir nur aus Suchergebnissen, deshalb stehen sie noch nicht in der App:
+
+- Ohren ausstreichen: https://www.fliedner-fachhochschule.de/wp-content/uploads/Gesundheit-zum-Mitnehmen_Studierende_Entspannungspause.pdf
+- Fingerbrücke: https://mobil-krankenkasse.de/dam/jcr:eb063f2d-6d11-4992-acaf-3b4fd93c3d23/Flyer_%C3%9Cbungen%20f%C3%BCr%20gro%C3%9Fe%20Entspannug.pdf
+- Wand verschieben: https://nj.gov/education/safety/wellness/mindfulness/docs/WallPush.pdf
+- Zitrone und Löwe: https://www.geffenplayhouse.org/site/assets/files/34854/theater_warm-ups.pdf
+- Körpertrommel: https://www.gemeinde-niederaichbach.de/wp-content/uploads/2023/01/den-koerper-wach-klopfen..pdf
+- In zehn Jahren: https://pubmed.ncbi.nlm.nih.gov/35939603/
+- Hand in Hand: https://self-compassion.org/exercise-4-supportive-touch/
+- Darf schwer sein: https://depression.aok.de/fileadmin/user_upload/Kleine_Pause_fuer_Selbstmitgefuehl.pdf
+- Morgen klein: Zuordnung unsicher
+- Gesicht halten: https://greatergood.berkeley.edu/podcasts/item/happiness_break_self_compassionate_touch_kristen_neff
+- Federnder Gang: https://www.bps.org.uk/research-digest/doing-happy-walk-made-peoples-memories-more-positive
+- Leisestes Geräusch: https://www.ganztag.isb.bayern.de/fileadmin/user_upload/ganztag/UEbungskarte_2_Entspannung_Schule_Ganztag_Stille_hoeren.pdf
+- Kleine Augenkreise: https://www.tk.de/techniker/gesundheit-foerdern/einschlaf-techniken-2221364
+- Grillenfüße: https://www.bustle.com/wellness/cricket-feet-in-bed
+- Falsch herum: aus einer Suchzusammenfassung, Seite unklar
+- Stirn streicheln: https://www.dak.de/dak/meine-gesundheit/akupressur-fuer-zu-hause-2469836.html
+- Leise Sohlen: https://www.uibk.ac.at/projects/my-healthy-digital-place/intervention/praxis/pdfs/anleitung_gehmeditation.pdf
+
+Eigene Ideen ohne Quelle: Weiter Blick, Schuhschreiber, Fingertango, Apfelernte, Die andere Hand, Münzturm, Arme baumeln, Warme Hände, Alltagsoper, Bett neu machen, Kiesel streicheln, Hände auf den Tisch, Groß strecken, Tiere von A bis Z.

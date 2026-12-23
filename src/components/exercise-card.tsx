@@ -6,7 +6,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import type { Exercise } from '@/data/exercises';
 import { colors, radius, spacing, type Palette, type } from '@/theme';
 import { Button } from './button';
-import { Kiesel } from './kiesel';
+import { CardKiesel } from './card-kiesel';
 import { PixelText } from './pixel-text';
 import { Scene } from './scene';
 
@@ -59,7 +59,6 @@ export function ExerciseCard({ exercise, palette, depth, height, hint, onSkip, o
   const stacked = useAnimatedStyle(() => ({ transform: [{ translateY: place.get() * PEEK }, { scale: 1 - place.get() * 0.05 }] }));
 
   const scene = Math.min(330, Math.round(height * 0.55));
-  const stone = Math.min(240, scene - 72);
   return (
     <Animated.View
       testID={depth === 0 ? 'top-card' : undefined}
@@ -69,8 +68,8 @@ export function ExerciseCard({ exercise, palette, depth, height, hint, onSkip, o
       style={[styles.place, { height, zIndex: 9 - depth }, stacked]}>
       <GestureDetector gesture={pan}>
         <Animated.View style={[styles.card, { borderColor: palette.ground }, moving]}>
-          <Scene palette={palette} ground={64} style={{ height: scene }}>
-            <Kiesel pose={exercise.pose} size={stone} style={{ position: 'absolute', alignSelf: 'center', bottom: 16 }} />
+          <Scene palette={palette} ground={64} blocks={[]} style={{ height: scene }}>
+            <CardKiesel id={id} maxWidth={width - 48} maxHeight={scene - 20} style={{ position: 'absolute', alignSelf: 'center', bottom: 8 }} />
           </Scene>
           <ScrollView bounces={false} contentContainerStyle={styles.words}>
             <View
