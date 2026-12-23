@@ -28,6 +28,7 @@ const PAIN = 'Lass es aus, wenn dir etwas wehtut.';
 // Quellen und Begründungen: docs/exercises/sammlung.md
 export const EXERCISES: Exercise[] = [
   { id: 'ausatmen', name: 'Lang ausatmen', text: 'Atme ruhig ein und dann länger wieder aus. Kiesel gibt den Takt vor.', feelings: ['nervoes', 'wuetend', 'schlaflos'], movement: 0, kind: 'timed' },
+  { id: 'streicheln', name: 'Kiesel streicheln', text: 'Fahr langsam mit dem Finger über den Stein. Kiesel mag das.', feelings: ['nervoes'], movement: 0, kind: 'play' },
   { id: 'tiere', name: 'Tiere-ABC', text: 'Such zu jedem Buchstaben ein Tier: Affe, Biber, Chamäleon … Bei X darfst du schummeln.', feelings: ['nervoes'], movement: 0, kind: 'read' },
   { id: 'farbe', name: 'Eine Farbe suchen', text: 'Such dir eine Farbe aus. Finde um dich herum fünf Dinge, die diese Farbe haben.', feelings: ['nervoes'], movement: 0, kind: 'read' },
   { id: 'blick', name: 'Weiter Blick', text: 'Schau auf einen Punkt und lass den Blick weich werden. Was siehst du links und rechts, ohne hinzuschauen?', feelings: ['nervoes'], movement: 0, kind: 'read' },
@@ -56,6 +57,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'strecken', name: 'Groß strecken', text: 'Streck die Arme weit nach oben. Lass sie dann langsam sinken und den Oberkörper locker hängen.', feelings: ['wuetend'], movement: 2, kind: 'read', safety: PAIN },
   { id: 'baumeln', name: 'Arme baumeln', text: 'Dreh deinen Oberkörper sanft hin und her. Lass die Arme dabei locker mitbaumeln.', feelings: ['wuetend'], movement: 2, kind: 'read', safety: 'Lass es aus, wenn dir schwindlig ist oder der Rücken wehtut.' },
 
+  { id: 'lichter', name: 'Lichter anmachen', text: 'Die Stadt ist noch dunkel. Tipp auf die Fenster und mach sie warm.', feelings: ['niedergeschlagen'], movement: 0, kind: 'play' },
   { id: 'lied', name: 'Ein Lieblingslied', text: 'Hör ein Lied, das du magst, von Anfang bis Ende. Mach nichts nebenbei.', feelings: ['niedergeschlagen'], movement: 0, kind: 'read' },
   { id: 'handinhand', name: 'Hand in Hand', text: 'Leg eine Hand in die andere, wie bei einem guten Freund. Spür, wie es dazwischen warm wird.', feelings: ['niedergeschlagen'], movement: 0, kind: 'read' },
   { id: 'darfschwer', name: 'Darf schwer sein', text: 'Sag dir im Kopf: Heute ist es schwer, und das darf so sein. Mehr musst du gerade nicht tun.', feelings: ['niedergeschlagen'], movement: 0, kind: 'read' },
@@ -66,6 +68,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'oper', name: 'Alltagsoper', text: 'Sing laut, was du gerade tust, wie in einer Oper. Falsche Töne gehören dazu.', feelings: ['niedergeschlagen'], movement: 2, kind: 'read' },
   { id: 'federn', name: 'Federnder Gang', text: 'Geh eine Runde durchs Zimmer, schwing die Arme und federe bei jedem Schritt. Klein anfangen reicht.', feelings: ['niedergeschlagen'], movement: 2, kind: 'read' },
 
+  { id: 'woerter', name: 'Wörter mischen', text: 'Im Dunkeln kommt ein Ding nach dem anderen. Stell sie dir einfach kurz vor.', feelings: ['schlaflos'], movement: 0, kind: 'play' },
   { id: 'wach', name: 'Wach bleiben dürfen', text: 'Du musst jetzt nicht einschlafen. Lass die Augen offen und ruh dich einfach nur aus.', feelings: ['schlaflos'], movement: 0, kind: 'read' },
   { id: 'geraeusch', name: 'Leisestes Geräusch', text: 'Such mit den Ohren das leiseste Geräusch. Dann such eins, das noch weiter weg ist.', feelings: ['schlaflos'], movement: 0, kind: 'read' },
   { id: 'augen', name: 'Kleine Augenkreise', text: 'Mal mit geschlossenen Augen ein paar winzige, langsame Kreise. Danach ruhen die Augen einfach.', feelings: ['schlaflos'], movement: 0, kind: 'read', safety: 'Hör auf, wenn dir schwindlig wird.' },

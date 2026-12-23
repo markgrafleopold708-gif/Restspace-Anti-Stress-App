@@ -14,7 +14,7 @@ Stand: 23.12.2026 neu sortiert, 12 Karten raus und 27 neue rein. Ersetzt die ers
 | Bewegung | Übung | Was du tust |
 |---|---|---|
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen. |
-| gar nicht | Kiesel streicheln ★ | Langsam mit dem Finger über den Stein fahren, das Handy vibriert sanft mit. |
+| gar nicht | Kiesel streicheln ★ | Fahr langsam mit dem Finger über den Stein. Er lehnt sich an, macht die Augen zu und das Handy vibriert sanft mit. |
 | gar nicht | Tiere von A bis Z | Zu jedem Buchstaben ein Tier finden. |
 | gar nicht | Eine Farbe suchen | Fünf Dinge in einer Farbe finden. |
 | leicht | Fäuste ballen | Anspannen, halten, loslassen. |
@@ -54,6 +54,7 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 
 | Bewegung | Übung | Was du tust |
 |---|---|---|
+| gar nicht | Lichter anmachen ★ | Die Stadt ist dunkel. Jedes Fenster, das du antippst, macht sie ein bisschen wärmer. |
 | gar nicht | Ein Lieblingslied | Ein Lied ganz hören, nichts nebenbei. |
 | stark | Raus ans Licht | Fünf Minuten vor die Tür. |
 | gar nicht | Hand in Hand | Leg eine Hand in die andere, wie bei einem guten Freund. Spür, wie es dazwischen warm wird. |
@@ -68,7 +69,7 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 
 | Bewegung | Übung | Was du tust |
 |---|---|---|
-| gar nicht | Wörter mischen ★ | Kiesel zeigt ein Wort. Zu jedem Buchstaben Dinge vorstellen, die nichts miteinander zu tun haben. |
+| gar nicht | Wörter mischen ★ | Fast schwarzer Bildschirm. Alle neun Sekunden kommt ein anderes Ding, das nichts mit dem davor zu tun hat. Nach 30 Dingen ist Schluss, dann darf sich das Handy sperren. |
 | gar nicht | Wach bleiben dürfen | Augen offen lassen und nicht einschlafen müssen. |
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen, Bildschirm ganz dunkel. |
 | leicht | Kopf ausleeren | Aufschreiben, was morgen dran ist. Dann ist es notiert. |
@@ -135,4 +136,4 @@ Neue Karten vom 23.12.2026, selbst ausgewählt. Die Seiten kennen wir nur aus Su
 - Stirn streicheln: https://www.dak.de/dak/meine-gesundheit/akupressur-fuer-zu-hause-2469836.html
 - Leise Sohlen: https://www.uibk.ac.at/projects/my-healthy-digital-place/intervention/praxis/pdfs/anleitung_gehmeditation.pdf
 
-Eigene Ideen ohne Quelle: Weiter Blick, Schuhschreiber, Fingertango, Apfelernte, Die andere Hand, Münzturm, Arme baumeln, Warme Hände, Alltagsoper, Bett neu machen, Kiesel streicheln, Hände auf den Tisch, Groß strecken, Tiere von A bis Z.
+Eigene Ideen ohne Quelle: Weiter Blick, Schuhschreiber, Fingertango, Apfelernte, Die andere Hand, Münzturm, Arme baumeln, Warme Hände, Alltagsoper, Bett neu machen, Kiesel streicheln, Lichter anmachen, Hände auf den Tisch, Groß strecken, Tiere von A bis Z.
