@@ -21,6 +21,7 @@ export default function Layout() {
         <Stack.Screen name="walk" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="play/wut" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="play/streicheln" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="play/lichter" options={{ animation: 'fade', gestureEnabled: false }} />
       </Stack>
     </GestureHandlerRootView>
   );

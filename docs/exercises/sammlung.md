@@ -54,6 +54,7 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 
 | Bewegung | Übung | Was du tust |
 |---|---|---|
+| gar nicht | Lichter anmachen ★ | Die Stadt ist dunkel. Jedes Fenster, das du antippst, macht sie ein bisschen wärmer. |
 | gar nicht | Ein Lieblingslied | Ein Lied ganz hören, nichts nebenbei. |
 | stark | Raus ans Licht | Fünf Minuten vor die Tür. |
 | gar nicht | Hand in Hand | Leg eine Hand in die andere, wie bei einem guten Freund. Spür, wie es dazwischen warm wird. |
@@ -135,4 +136,4 @@ Neue Karten vom 23.12.2026, selbst ausgewählt. Die Seiten kennen wir nur aus Su
 - Stirn streicheln: https://www.dak.de/dak/meine-gesundheit/akupressur-fuer-zu-hause-2469836.html
 - Leise Sohlen: https://www.uibk.ac.at/projects/my-healthy-digital-place/intervention/praxis/pdfs/anleitung_gehmeditation.pdf
 
-Eigene Ideen ohne Quelle: Weiter Blick, Schuhschreiber, Fingertango, Apfelernte, Die andere Hand, Münzturm, Arme baumeln, Warme Hände, Alltagsoper, Bett neu machen, Kiesel streicheln, Hände auf den Tisch, Groß strecken, Tiere von A bis Z.
+Eigene Ideen ohne Quelle: Weiter Blick, Schuhschreiber, Fingertango, Apfelernte, Die andere Hand, Münzturm, Arme baumeln, Warme Hände, Alltagsoper, Bett neu machen, Kiesel streicheln, Lichter anmachen, Hände auf den Tisch, Groß strecken, Tiere von A bis Z.
