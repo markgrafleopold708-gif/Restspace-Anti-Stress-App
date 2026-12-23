@@ -48,6 +48,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'apfelernte', name: 'Apfelernte', text: 'Pflück mit gestreckten Armen Äpfel von einem unsichtbaren Baum. Leg jeden in einen Korb neben dir.', feelings: ['nervoes'], movement: 2, kind: 'read', safety: PAIN },
 
   { id: 'wut', name: 'Wut wegwerfen', text: 'Schreib auf, was dich nervt. Zerknüll den Zettel und wirf ihn in den Papierkorb.', feelings: ['wuetend'], movement: 0, kind: 'play' },
+  { id: 'steine', name: 'Steine stapeln', text: 'Leg schwere Steine in Ruhe aufeinander. Der Turm hält immer.', feelings: ['wuetend'], movement: 0, kind: 'play' },
   { id: 'zaehlen', name: 'Rückwärts zählen', text: 'Fang bei 100 an und zieh immer 7 ab. Verzählt? Macht nichts, mach einfach weiter.', feelings: ['wuetend'], movement: 0, kind: 'read' },
   { id: 'zehnjahre', name: 'In zehn Jahren', text: 'Stell dir vor, heute ist zehn Jahre her. Was würdest du über diesen Moment erzählen?', feelings: ['wuetend'], movement: 0, kind: 'read' },
   { id: 'schultern', name: 'Schultern fallen lassen', text: 'Zieh die Schultern hoch zu den Ohren. Halte kurz und lass sie dann fallen.', feelings: ['wuetend'], movement: 1, kind: 'read', safety: PAIN },

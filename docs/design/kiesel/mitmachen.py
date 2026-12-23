@@ -552,6 +552,25 @@ def blase(text):
     return im
 
 
+# Steine stapeln: Breite, Höhe, Farbe. Unten die großen, oben die kleinen
+STEINE = [(20, 7, 'grau'), (18, 6, 'rost'), (17, 6, 'sand'), (15, 6, 'grau'), (14, 5, 'moos'), (12, 5, 'rost'), (11, 5, 'grau'), (9, 4, 'sand'), (8, 4, 'moos')]
+STEINFARBEN = {'grau': ('#9a9a98', '#7b7b79', '#5b5b5a'), 'rost': ('#b98069', '#96604c', '#704538'), 'sand': ('#d0b58f', '#ae9270', '#846c52'), 'moos': ('#93a487', '#73856a', '#55644f')}
+
+
+def stein(b, h, farbe, nr):
+    hell, mitte, dunkel = (tuple(bytes.fromhex(c[1:])) + (255,) for c in STEINFARBEN[farbe])
+    rand = {7: (3, 1, 0, 0, 0, 1, 2), 6: (3, 1, 0, 0, 1, 2), 5: (2, 1, 0, 0, 1), 4: (2, 0, 0, 1)}[h]
+    im = Image.new('RGBA', (b, h), (0, 0, 0, 0))
+    for y, r in enumerate(rand):
+        for x in range(r, b - r):
+            oben = y == 0 or (y == 1 and x < b // 2 - 1 + nr % 3) or (y == 2 and x == r)
+            unten = y == h - 1 or (y == h - 2 and x > b // 3) or (x == b - r - 1 and y > 1)
+            im.putpixel((x, y), hell if oben else dunkel if unten else mitte)
+    for x, y in ((b // 2 + nr % 4, h // 2), (b // 4 + nr % 2, h - 3), (b * 3 // 4, h // 2 - 1)):   # Sprenkel
+        im.putpixel((x, y), dunkel if (x + nr) % 2 else hell)
+    return im
+
+
 def spur():
     """Tupfer für die Spur hinter dem Finger: vier Größen nebeneinander, je 7 x 7 Blöcke."""
     im = Image.new('RGBA', (28, 7), (255, 255, 255, 0))
@@ -586,6 +605,9 @@ if __name__ == '__main__':
     speichern(oben(False), 'dach-wach')
     speichern(oben(True), 'dach-froh')
     (ZIEL / 'stadt.json').write_text(json.dumps({'breit': BREIT, 'hoch': HOCH, 'feld': FELD, 'kiesel': [12, STRASSE - 3 - 30 - 11], 'fenster': plaetze()}, separators=(',', ':')) + '\n')
+    for i, (b, h, f) in enumerate(STEINE):
+        speichern(stein(b, h, f, i), f'stein-{i}')
+    (ZIEL / 'steine.json').write_text(json.dumps([[b, h] for b, h, _ in STEINE], separators=(',', ':')) + '\n')
     speichern(spur(), 'spur')
     for n, t in BLASE.items():
         speichern(blase(t), f'blase-{n}')

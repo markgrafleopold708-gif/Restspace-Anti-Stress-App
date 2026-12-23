@@ -31,6 +31,7 @@ export const CARD_KIESEL: Record<string, number> = {
   strecken: require('@/assets/kiesel/karten/strecken.png'),
   baumeln: require('@/assets/kiesel/karten/baumeln.png'),
   blasen: require('@/assets/kiesel/karten/blasen.png'),
+  steine: require('@/assets/kiesel/karten/steine.png'),
   lichter: require('@/assets/kiesel/karten/lichter.png'),
   lied: require('@/assets/kiesel/karten/lied.png'),
   handinhand: require('@/assets/kiesel/karten/handinhand.png'),

@@ -40,6 +40,7 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 | Bewegung | Übung | Was du tust |
 |---|---|---|
 | gar nicht | Wut wegwerfen ★ | Aufschreiben, zerknüllen, in den Papierkorb werfen. Wird nicht gespeichert. |
+| gar nicht | Steine stapeln ★ | Schwere Steine einzeln auf einen Turm legen. Ohne Zeitdruck, der Turm fällt nie um. Oben sitzt am Ende Kiesel. |
 | gar nicht | Rückwärts zählen | Von 100 immer 7 abziehen. |
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen. |
 | leicht | Schultern fallen lassen | Hochziehen, halten, fallen lassen. |
