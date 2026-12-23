@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 from PIL import Image
 import karten
-from karten import Bild, F, FROH, LACHT, STRICH, blick, rect, laufen
+from karten import Bild, F, FROH, LACHT, blick, rect, laufen
 
 ZIEL = Path(__file__).parents[3] / 'assets' / 'spaziergang'
 F.update({'1': '#2b4037', '2': '#263a31', '3': '#482f27', '4': '#40291f', '5': '#2a3d4c', '6': '#253644',
@@ -12,7 +12,7 @@ F.update({'1': '#2b4037', '2': '#263a31', '3': '#482f27', '4': '#40291f', '5': '
 SONNENBRILLE = rect(1, 22, 6, 6) + rect(2, 9, 7, 9) + rect(14, 21, 7, 9) + rect(3, 8, 10, 10) + rect(15, 20, 10, 10) \
     + [(4, 7, 'W'), (3, 8, 'W'), (16, 7, 'W'), (15, 8, 'W')]
 RECHTS = [(x + 2, y, c) for x, y, c in LACHT]
-GESICHT = {'gehen': blick(2) + RECHTS, 'runde': [(x + 1, y, c) for x, y, c in STRICH] + RECHTS, 'licht': SONNENBRILLE + RECHTS}
+GESICHT = {'gehen': blick(2) + RECHTS, 'runde': blick(2) + RECHTS, 'licht': SONNENBRILLE + RECHTS}
 
 
 def schritt(gesicht, weit):

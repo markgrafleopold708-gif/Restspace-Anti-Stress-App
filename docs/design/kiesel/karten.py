@@ -654,7 +654,7 @@ def muenzturm():
 
 
 def runde():
-    b = laufen(Bild().kiesel(STRICH + LACHT, dx=5), 5, weit=False)
+    b = laufen(Bild().kiesel(AUF + LACHT, dx=5), 5, weit=False)
     b.art(10, 24, "..MM\n.MMM\nHHM.\nHH..")
     for x, y, z, c in [(1, 21, '1', 'r'), (5, 16, '2', 'R'), (9, 10, '3', 'W')]:
         zahl(b, x, y, z, c)
