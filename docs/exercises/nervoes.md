@@ -3,7 +3,7 @@
 Stand: erste Auswahl, ersetzt durch `sammlung.md`. Kartentexte und Quellen bleiben hier als Grundlage.
 Von allen Quellen wurden bisher nur Suchzusammenfassungen gelesen, nicht die Volltexte. Vor dem Einbau in die App nachprüfen.
 
-**Regel:** Es kommt nie eine Übung, die mehr Bewegung braucht als gewählt. Erst kommen die Übungen der gewählten Stufe, beim Weiterwischen dann die ruhigeren.
+**Regel:** Es kommen nur Übungen mit genau der gewählten Bewegung, auch beim Weiterwischen.
 
 Beleg: **mittel** = Studien mit messbarer Wirkung, aber klein, uneinheitlich oder nicht genau diese Kurzform. **schwach** = verbreitet oder plausibel, keine passende Studie gefunden.
 

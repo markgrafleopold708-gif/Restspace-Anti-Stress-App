@@ -4,16 +4,19 @@ import { buildDeck, remember, skip } from './selection';
 const levels: Movement[] = [0, 1, 2];
 const combos = FEELINGS.flatMap((f) => levels.map((m) => [f.id, m] as const));
 
-test.each(combos)('%s auf Stufe %i: passend, nie zu viel Bewegung, ruhigere zuletzt', (feeling, movement) => {
+test.each(combos)('%s auf Stufe %i: nur Karten mit genau dieser Bewegung', (feeling, movement) => {
   const deck = buildDeck(feeling, movement);
-  expect(deck.length).toBeGreaterThanOrEqual(3);
-  expect(deck[0].movement).toBe(movement);
-  deck.forEach((e, i) => {
+  expect(deck.length).toBeGreaterThanOrEqual(2);
+  deck.forEach((e) => {
     expect(e.feelings).toContain(feeling);
-    expect(e.movement).toBeLessThanOrEqual(movement);
-    if (i) expect(e.movement).toBeLessThanOrEqual(deck[i - 1].movement);
+    expect(e.movement).toBe(movement);
   });
   expect(new Set(deck.map((e) => e.id)).size).toBe(deck.length);
+});
+
+test('auch wenn alle passenden Karten schon dran waren, rutscht keine andere Stufe nach', () => {
+  const seen = EXERCISES.filter((e) => e.movement === 2).map((e) => e.id);
+  expect(buildDeck('wuetend', 2, seen).map((e) => e.id).sort()).toEqual(['baumeln', 'runde', 'strecken']);
 });
 
 test('innerhalb einer Stufe wird gemischt', () => {

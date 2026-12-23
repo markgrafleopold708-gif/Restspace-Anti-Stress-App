@@ -3,9 +3,9 @@
 Stand: 23.12.2026 neu sortiert, 12 Karten raus und 27 neue rein. Ersetzt die erste Auswahl für „Nervös“, deren Kartentexte weiter in `nervoes.md` stehen.
 
 **Maßstab:** Eine Übung muss sich gut anfühlen, sofort verständlich und harmlos sein. Sie muss nicht belegt sein. Die App verspricht dafür auch keine Wirkung.
-**Regel:** Nie mehr Bewegung als gewählt. Beim Weiterwischen kommen höchstens ruhigere Übungen.
+**Regel:** Es kommen nur Karten mit genau der gewählten Bewegung, auch beim Weiterwischen.
 
-**Regel:** Jede Karte gehört zu genau einem Gefühl. Einzige Ausnahme ist „Lang ausatmen“: Bei Wütend und Schlaflos kommt es als letzte Karte.
+**Regel:** Jede Karte gehört zu genau einem Gefühl. Einzige Ausnahme ist „Lang ausatmen“: Bei Wütend und Schlaflos kommt es bei „gar nicht“ als letzte Karte.
 
 ★ = Kiesel macht direkt auf dem Bildschirm mit.
 

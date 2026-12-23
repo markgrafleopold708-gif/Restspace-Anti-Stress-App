@@ -38,7 +38,7 @@ Mitmach-Übungen tauchen bis Etappe 2 nicht in den Karten auf. Auf der Panikseit
 ## Welche Karte kommt
 
 - Nur Übungen zum gewählten Gefühl, deren Bewegung höchstens der Auswahl entspricht.
-- Erst die gewählte Stufe, dann die nächstruhigere. Innerhalb einer Stufe gemischt.
+- Nur Karten der gewählten Stufe, gemischt.
 - Wischen heißt „gerade nicht“: Die Karte geht nach hinten. Nach der letzten geht es von vorn los.
 - Kein Knopf zum Wechseln, nur Wischen. Unter der obersten Karte schauen bis zu drei echte Karten heraus. Bis zum ersten Wischen rutscht die oberste beim Öffnen kurz zur Seite.
 - Jede Karte gehört zu genau einem Gefühl. Nur „Lang ausatmen“ liegt bei Wütend und Schlaflos zusätzlich ganz hinten.
