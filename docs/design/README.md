@@ -20,5 +20,5 @@ Jersey 10 steht unter der OFL 1.1, siehe `schrift/`.
 
 ## Bewegungsfrage
 
-Vorlage: `bewegung.html`. Kommt nach jedem Gefühl außer "Extreme Panik". Alle drei Knöpfe tragen die Farbe des gewählten Gefühls.
+Vorlage: `bewegung.html`. Kommt nach jedem Gefühl außer "Extreme Panik". Regler mit drei Stufen, rastet beim Loslassen ein, startet auf "Nur leicht". Griff: 56 px, #ece8df, schwarzer Punkt. Die Seite trägt die Farbe des gewählten Gefühls.
 Stufen: Stark (`kiesel/springt.png`), Nur leicht (`kiesel/neutral.png`), So gut wie gar nicht (`kiesel/liegt.png`).
