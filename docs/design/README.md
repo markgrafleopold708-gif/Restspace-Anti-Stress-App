@@ -10,5 +10,8 @@ Dunkel, gedämpft, erdig. Kiesel steht in kleinen Pixel-Szenen. Vorlage: `starts
 | Schlaflos (Heide) | #2b2638 | #423b55 | #cfc6a8 |
 | Extreme Panik (Beere) | #7d3346 | #99485c | – |
 
-Hintergrund #141816, Text #ece8df, Nebentext #a8aca4, Journal-Knopf #202623, Text auf Beere #f4e9e6.
-Schrift: abgerundete Systemschrift des iPhones.
+Hintergrund #141816, Text #ece8df, Nebentext #a8aca4, Journal-Knopf #202623.
+Überschrift: Jersey 10, 50 px, weiß, 2 px schwarze Umrandung, mittig in zwei Zeilen.
+Knöpfe: Jersey 10, 22 px (Panik 34 px, Journal 27 px), weiß, 1 px schwarze Umrandung.
+Übrige Texte: abgerundete Systemschrift des iPhones.
+Jersey 10 steht unter der OFL 1.1, siehe `schrift/`.
