@@ -1,6 +1,6 @@
 # Übungen: Nervös
 
-Stand: Vorschlag, noch nicht freigegeben.
+Stand: erste Auswahl, ersetzt durch `sammlung.md`. Kartentexte und Quellen bleiben hier als Grundlage.
 Von allen Quellen wurden bisher nur Suchzusammenfassungen gelesen, nicht die Volltexte. Vor dem Einbau in die App nachprüfen.
 
 **Regel:** Es kommt nie eine Übung, die mehr Bewegung braucht als gewählt. Erst kommen die Übungen der gewählten Stufe, beim Weiterwischen dann die ruhigeren.
