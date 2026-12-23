@@ -4,6 +4,7 @@ import { AccessibilityInfo, Image, StyleSheet, Text, useWindowDimensions, View, 
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/button';
+import { FingerTrail, type Trail } from '@/components/finger-trail';
 import { PixelText } from '@/components/pixel-text';
 import { goBack, TopBar } from '@/components/top-bar';
 import { bubbleAt, sheet, type Bubble } from '@/logic/bubbles';
@@ -51,6 +52,7 @@ export default function Bubbles() {
   const [done, setDone] = useState(false);
   // Finger sind schneller als React, darum zählt hier der letzte Stand.
   const flat = useRef(new Set<number>());
+  const trail = useRef<Trail>(null);
   const show = useSharedValue(1);
   const foilStyle = useAnimatedStyle(() => ({ opacity: show.get(), transform: [{ translateY: (1 - show.get()) * 40 }] }));
 
@@ -69,8 +71,12 @@ export default function Bubbles() {
   };
   // Alle Finger zählen: Man kann mit zwei Daumen drücken oder darüberstreichen.
   const touch = (e: GestureResponderEvent) => {
-    for (const t of e.nativeEvent.changedTouches) hit(bubbleAt(foil, t.pageX, t.pageY - top));
+    for (const t of e.nativeEvent.changedTouches) {
+      hit(bubbleAt(foil, t.pageX, t.pageY - top));
+      if (!done) trail.current?.move(String(t.identifier), t.pageX, t.pageY - top);
+    }
   };
+  const lift = (e: GestureResponderEvent) => { for (const t of e.nativeEvent.changedTouches) trail.current?.lift(String(t.identifier)); };
 
   const finished = popped.size >= all;
   useEffect(() => {
@@ -89,10 +95,11 @@ export default function Bubbles() {
 
   return (
     <View style={{ flex: 1, backgroundColor: palette.sky, overflow: 'hidden' }}>
-      <View testID="folie" onTouchStart={touch} onTouchMove={touch} style={{ position: 'absolute', left: 0, right: 0, top, height: space }}>
+      <View testID="folie" onTouchStart={touch} onTouchMove={touch} onTouchEnd={lift} onTouchCancel={lift} style={{ position: 'absolute', left: 0, right: 0, top, height: space }}>
         <Animated.View style={[StyleSheet.absoluteFill, foilStyle]}>
           {foil.bubbles.map((b, i) => <Blister key={i} at={b} size={foil.size} popped={popped.has(i)} kiesel={i === hidden} onPop={() => hit(i)} />)}
         </Animated.View>
+        <FingerTrail ref={trail} />
       </View>
       <View style={[styles.words, { top: top - 128 }]} pointerEvents="box-none">
         <TopBar />
