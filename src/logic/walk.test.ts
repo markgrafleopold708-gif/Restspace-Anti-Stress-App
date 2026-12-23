@@ -40,6 +40,24 @@ test('eine schwache Stelle beim Gehen bleibt ohne Hänger', () => {
   expect(Math.abs(steps - 18)).toBeLessThanOrEqual(2);
 });
 
+test.each([
+  ['schneller', [1.8, 3], [2.5, 4.5]],
+  ['viel schneller', [1.7, 2.5], [2.8, 5]],
+  ['langsamer', [1.8, 3], [1.3, 1.5]],
+  ['ganz langsam', [2, 3], [1, 1]],
+])('mitten im Gehen plötzlich %s: kein Schritt fehlt und keiner zählt doppelt', (_, a, b) => {
+  // je 6 Sekunden, die Welle läuft beim Wechsel ohne Sprung weiter
+  let turn = 0;
+  const { steps, times } = feel(26, (t) => {
+    if (t < 1 || t >= 25) return 0;
+    const [rate, strength] = Math.floor((t - 1) / 6) % 2 ? b : a;
+    turn += (2 * Math.PI * rate) / 50;
+    return strength * Math.sin(turn);
+  });
+  expect(Math.abs(steps - 12 * (a[0] + b[0]))).toBeLessThanOrEqual(2);
+  for (let i = 1; i < times.length; i++) expect(times[i] - times[i - 1]).toBeLessThan(1.4);
+});
+
 const swing = (rate: number, strength: number) => (t: number) => (t > 2 && t < 18 ? strength * Math.sin(2 * Math.PI * rate * t) : 0);
 
 test.each([

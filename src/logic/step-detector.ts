@@ -16,7 +16,7 @@ export type StepDetector = (up: number, time: number, turn?: number, across?: nu
 const RATE = 50; // Messungen je Sekunde
 const WEAK = 0.45; // m/s² vom Tal bis oben: So viel hat auch ein leiser Schritt.
 const SHORTEST = 0.28; // Sekunden zwischen zwei Schritten
-const REST = 1.25; // Sekunden ohne Schritt: stehen geblieben
+const REST = 1.5; // Sekunden ohne Schritt: stehen geblieben
 const HOLD = 1.5; // Sekunden: So lange merken wir uns Schritte, wenn die Hand kurz unruhig ist.
 
 // So fühlt sich Gehen in der Hand an, jeweils mit Luft nach oben:
@@ -24,6 +24,9 @@ const STRONG = 4.5; // m/s² im Mittel
 const PEAK = 10; // m/s²
 const ACROSS = 1.35; // zur Seite im Verhältnis zu auf und ab
 const SMOOTH = 0.52; // Anteil der langsamen Bewegung
+// Wer schon geht, darf schneller und kräftiger werden, ohne dass es gleich als Schütteln gilt.
+const SMOOTH_WALKING = 0.38;
+const LOOSER = 1.2;
 const TURN = 1.4; // rad/s
 
 /** Beschleunigung nach oben ohne Schwerkraft, in m/s². gravity zeigt nach unten. */
@@ -42,7 +45,6 @@ export function createStepDetector(): StepDetector {
   let last = -Infinity;
   let walking = false;
   let period = 0.6; // Sekunden je Schritt
-  let known = 0; // aus so vielen Abständen kennen wir den Takt
   let first = -Infinity; // möglicher erster Schritt
   let held: number[] = []; // Schritte aus einem unruhigen Moment
   // Mittelwerte über rund eine Sekunde
@@ -55,8 +57,11 @@ export function createStepDetector(): StepDetector {
   let grid = 0;
   let before = 0;
 
-  const likeWalking = () =>
-    upPower < STRONG ** 2 && peak < PEAK && turning < TURN && acrossPower < upPower * ACROSS ** 2 + 0.05 && slowPower > upPower * SMOOTH ** 2;
+  const likeWalking = () => {
+    const more = walking ? LOOSER : 1;
+    const smooth = walking ? SMOOTH_WALKING : SMOOTH;
+    return upPower < (STRONG * more) ** 2 && peak < PEAK * more && turning < TURN && acrossPower < upPower * ACROSS ** 2 + 0.05 && slowPower > upPower * smooth ** 2;
+  };
 
   const next = (up: number, turn: number, across: number): number => {
     const follow = 1 - Math.exp((-2 * Math.PI * 3) / RATE);
@@ -72,7 +77,7 @@ export function createStepDetector(): StepDetector {
     valley = Math.min(valley, fast);
     now++;
     const since = (now - last) / RATE;
-    if (walking && since > Math.min(1.6, Math.max(REST, period * 2.1))) {
+    if (walking && since > REST) {
       walking = false;
       first = -Infinity;
       held = [];
@@ -80,9 +85,9 @@ export function createStepDetector(): StepDetector {
     if (fast < level * 0.1 - 0.02) armed = true;
 
     const rise = fast - valley;
-    if (!armed || since < SHORTEST || rise < Math.max(WEAK, level * 0.6) || fast < level * 0.35) return 0;
+    if (!armed || since < SHORTEST || rise < Math.max(WEAK, level * 0.4) || fast < level * 0.25) return 0;
     // Viel schneller als der Takt ist Nachwippen, kein Schritt.
-    if (walking && since < period * (known ? 0.62 : 0.5)) return 0;
+    if (walking && since < period * 0.62) return 0;
     armed = false;
     valley = fast;
     last = now;
@@ -93,15 +98,10 @@ export function createStepDetector(): StepDetector {
       first = good ? now : -Infinity;
       if (!good || gap > 1.3) return 0;
       walking = true;
-      known = 1;
       period = gap;
       return 2;
     }
-    const steps = known >= 3 && since > 0.75 && since > period * 1.65 && since < period * 2.5 ? 2 : 1; // einer dazwischen war zu schwach
-    const gap = since / steps;
-    if (known < 3) period = (period + gap) / 2;
-    else period += (Math.min(1.2, Math.max(0.33, gap)) - period) * 0.3;
-    known++;
+    period += (Math.min(1.2, since) - period) * 0.5; // Der Takt folgt schnell, wenn sich das Tempo ändert.
     held = held.filter((h) => now - h < HOLD * RATE);
     if (!good) {
       held.push(now);
@@ -113,7 +113,7 @@ export function createStepDetector(): StepDetector {
     }
     const kept = held.length;
     held = [];
-    return steps + kept;
+    return 1 + kept;
   };
 
   return (up, t, turn = 0, across = 0) => {

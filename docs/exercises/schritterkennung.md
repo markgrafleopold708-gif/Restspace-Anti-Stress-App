@@ -18,10 +18,26 @@ Werte je 1,5 Sekunden aus echten Aufnahmen, 5 % / Mitte / 95 %:
 | Auf und Ab, Mittel in m/s² | 1,9 / 2,5 / 3,3 | 4,5 |
 | Spitze in m/s² | 3,5 / 5,4 / 7,8 | 10 |
 | Zur Seite im Verhältnis zu auf und ab | Mitte 0,67, 95 %: 0,87 | 1,35 |
-| Anteil langsamer Bewegung | 0,64 / 0,70 / 0,75 | mindestens 0,52 |
+| Anteil langsamer Bewegung | 0,64 / 0,70 / 0,75 | mindestens 0,52 beim Losgehen, 0,38 beim Gehen |
 | Drehung in rad/s | in den Aufnahmen nicht enthalten, geschätzt | 1,4 |
 
+Wer schon geht, darf bei Kraft und Spitze 20 % über den Grenzen liegen. Der Takt passt sich mit jedem Schritt zur Hälfte an.
+
 ## Gemessen am 23.12.2026
+
+**Tempowechsel mitten im Gehen**, aus 18 echten Hand-Aufnahmen nachgestellt, Mitte der gezählten Schritte. „Vorher“ ist die Fassung mit nur einer Grenze (0,52) für langsame Bewegung:
+
+| Wechsel zwischen normal und … | vorher | jetzt |
+|---|---|---|
+| zügig (2,3 Schritte/s) | 98 % | 100 % |
+| eilig (2,6) | 75 % | 100 % |
+| laufen (2,9) | 50 % | 100 % |
+| langsam (1,3) | 100 % | 100 % |
+| schleichen (1,0) | 127 % | 100 % |
+
+Bei 2 bis 5 der 18 Aufnahmen kommen weiter weniger als 85 % an.
+
+**Schütteln und Alltag**
 
 Schütteln, nachgestellt: 162 Arten (1,5 bis 5 Hertz, 1 bis 5 cm, verschiedene Richtungen und Drehungen), je 20 Sekunden.
 
@@ -29,10 +45,10 @@ Schütteln, nachgestellt: 162 Arten (1,5 bis 5 Hertz, 1 bis 5 cm, verschiedene R
 |---|---|---|
 | Schüttel-Arten, die mehr als 4 Schritte auslösen | 159 von 162 | 30 von 162, alle bis 2,5 Hertz |
 | Gehen, Handy in der Hand (2 echte Aufnahmen) | 100 % | 100 % |
-| Wohnung, nachgestellt: gezählt, Start in 9 von 10 Fällen | 100 %, bis 1,5 s | 97 %, bis 1,5 s |
-| Kleine Schritte, nachgestellt | 99 %, bis 1,8 s | 96 %, bis 2,0 s |
+| Wohnung, nachgestellt: gezählt, Start in 9 von 10 Fällen | 100 %, bis 1,5 s | 98 %, bis 1,5 s |
+| Kleine Schritte, nachgestellt | 99 %, bis 1,8 s | 99 %, bis 1,8 s |
 | Einzelne Rucke, 10 Minuten nachgestellt | 0 bis 126 | 0 |
-| Sitzen und Stehen, Handy in der Hosentasche (echte Aufnahmen) | 57 in 145 min | 10 in 199 min |
+| Sitzen und Stehen, Handy in der Hosentasche (echte Aufnahmen) | 57 in 145 min | 12 in 199 min |
 
 **Grenzen:** Sanftes, senkrechtes Auf und Ab im Schritttempo ohne Drehen fühlt sich für das Handy wie Gehen an und zählt. In der Hosentasche zählt live fast nichts, dort kommen die Schritte von Apple.
 
