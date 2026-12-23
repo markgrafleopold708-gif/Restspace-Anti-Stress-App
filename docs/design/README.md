@@ -27,6 +27,7 @@ Stufen: Stark (`kiesel/springt.png`), Nur leicht (`kiesel/neutral.png`), So gut 
 
 Vorlagen: `uebungskarte.html` (zum Wischen) und `uebungskarte-bauplan.png`. Die gezeigten Übungen sind Platzhalter, noch nicht geprüft.
 
-- Sichtbar: Szene mit Kiesel, Name (höchstens drei Wörter), ein bis zwei Sätze Anleitung, Dauer, Haltung, Auffälligkeit, Startknopf.
-- Dahinter gespeichert: passende Gefühle, Bewegungsstufe, wann nicht geeignet, Ablauf mit Zeiten, Beleg.
+- Sichtbar: Szene mit Kiesel, Name (höchstens drei Wörter), kurze Anleitung.
+- "Los geht's" gibt es nur bei Übungen mit Zeit, zum Beispiel Atemübungen. Sonst ist die Karte selbst die Anleitung.
+- Nur gespeichert, nicht sichtbar: Gefühle, Bewegungsstufe, Haltung, Auffälligkeit, wann nicht geeignet, Takt und Dauer bei Zeitübungen, Beleg.
 - Wischen nach links oder rechts oder "Andere Übung" bedeutet "gerade nicht": Die Karte wandert nach hinten.
