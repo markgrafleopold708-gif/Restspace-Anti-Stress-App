@@ -5,4 +5,5 @@ const quiet = (p: Promise<void>) => void p.catch(() => {});
 export const tick = () => quiet(Haptics.selectionAsync());
 export const inhaleTap = () => quiet(Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
 export const thud = () => quiet(Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium));
+export const strongThud = () => quiet(Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy));
 export const exhaleTap = () => quiet(Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft));

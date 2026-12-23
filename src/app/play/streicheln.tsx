@@ -1,5 +1,5 @@
 import { useKeepAwake } from 'expo-keep-awake';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, AppState, Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useAnimatedStyle, useFrameCallback, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -9,7 +9,7 @@ import { Button } from '@/components/button';
 import { PixelText } from '@/components/pixel-text';
 import { GRASS, Scene } from '@/components/scene';
 import { goBack, TopBar } from '@/components/top-bar';
-import { exhaleTap } from '@/logic/haptics';
+import { strongThud, thud } from '@/logic/haptics';
 import { settings } from '@/logic/personal';
 import { moodOf, onStone, PULSE, START, stroke, TOO_FAST, type Mood } from '@/logic/stroke';
 import { palettes, type } from '@/theme';
@@ -55,7 +55,14 @@ export default function Stroke() {
   const lean = useSharedValue(0);
   const time = useSharedValue(0);
 
-  const purr = useCallback(() => { if (vibration) exhaleTap(); }, [vibration]);
+  // Kiesel schnurrt: erst spürbar, und kräftiger, sobald er sich wohlfühlt.
+  const lastPurr = useRef(0);
+  const purr = useCallback(() => {
+    if (!vibration || Date.now() - lastPurr.current < 55) return; // dichter verschwimmt es
+    lastPurr.current = Date.now();
+    if (mood === 'wach') thud();
+    else strongThud();
+  }, [mood, vibration]);
 
   const clock = useFrameCallback((frame) => {
     'worklet';

@@ -12,7 +12,7 @@ export type Stroke = {
 export type Mood = 'wach' | 'halb' | 'wohl';
 
 export const START: Stroke = { calm: 0, way: 0, speed: 0, alone: 0 };
-export const PULSE = 34; // alle so viele Punkte Weg brummt es einmal sanft
+export const PULSE = 22; // alle so viele Punkte Weg brummt es einmal
 export const TOO_FAST = 560;
 const TOO_SLOW = 12; // ein ruhender Finger zählt nicht als Streicheln
 const UNTIL_CALM = 14; // Sekunden Streicheln, bis Kiesel ganz wohlig ist
