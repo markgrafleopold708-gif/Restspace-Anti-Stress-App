@@ -99,7 +99,7 @@ export default function Bubbles() {
         <Animated.View style={[StyleSheet.absoluteFill, foilStyle]}>
           {foil.bubbles.map((b, i) => <Blister key={i} at={b} size={foil.size} popped={popped.has(i)} kiesel={i === hidden} onPop={() => hit(i)} />)}
         </Animated.View>
-        <FingerTrail ref={trail} />
+        <FingerTrail ref={trail} block={foil.size / 14} />
       </View>
       <View style={[styles.words, { top: top - 128 }]} pointerEvents="box-none">
         <TopBar />

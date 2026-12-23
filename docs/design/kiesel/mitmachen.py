@@ -552,6 +552,17 @@ def blase(text):
     return im
 
 
+def spur():
+    """Tupfer für die Spur hinter dem Finger: vier Größen nebeneinander, je 7 x 7 Blöcke."""
+    im = Image.new('RGBA', (28, 7), (255, 255, 255, 0))
+    for bild, r in enumerate((3, 2, 1, 0)):
+        for y in range(-r, r + 1):
+            for x in range(-r, r + 1):
+                if abs(x) + abs(y) <= (0, 1, 3, 4)[r]:   # Ecken weg, dann wirkt es rund
+                    im.putpixel((7 * bild + 3 + x, 3 + y), (255, 255, 255, 255))
+    return im
+
+
 def wort(text):
     zeilen = text.strip('\n').split('\n')
     im = Image.new('RGBA', (18, 16), (0, 0, 0, 0))
@@ -575,6 +586,7 @@ if __name__ == '__main__':
     speichern(oben(False), 'dach-wach')
     speichern(oben(True), 'dach-froh')
     (ZIEL / 'stadt.json').write_text(json.dumps({'breit': BREIT, 'hoch': HOCH, 'feld': FELD, 'kiesel': [12, STRASSE - 3 - 30 - 11], 'fenster': plaetze()}, separators=(',', ':')) + '\n')
+    speichern(spur(), 'spur')
     for n, t in BLASE.items():
         speichern(blase(t), f'blase-{n}')
     for n, t in WOERTER.items():
