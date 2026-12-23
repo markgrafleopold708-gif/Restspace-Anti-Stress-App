@@ -3,8 +3,8 @@ const letter = (v: number) => LETTERS[Math.round(Math.min(1, Math.max(0, v)) * 6
 
 /**
  * Nur beim Entwickeln: schreibt am Ende eines Spaziergangs eine Zeile ins Terminal, mit der sich die
- * Schritterkennung am Rechner nachspielen lässt. Bleibt auf dem eigenen Rechner. Je Messung zwei Zeichen:
- * Wurzel der Beschleunigung nach oben (±10 m/s²) und Drehung (0 bis 6 rad/s). Ein Punkt markiert einen Schritt.
+ * Schritterkennung am Rechner nachspielen lässt. Bleibt auf dem eigenen Rechner. Je Messung drei Zeichen:
+ * Beschleunigung nach oben (±20 m/s², Wurzel), Drehung (0 bis 6 rad/s) und Beschleunigung zur Seite (0 bis 20 m/s², Wurzel). Ein Punkt markiert einen Schritt.
  */
 export function createStepLog() {
   let text = '';
@@ -14,11 +14,11 @@ export function createStepLog() {
   let live = 0;
   let phone = 0;
   return {
-    add(up: number, turn: number, time: number, steps: number) {
+    add(up: number, turn: number, across: number, time: number, steps: number) {
       if (!measured++) first = time;
       last = time;
       live += steps;
-      text = (text + letter(0.5 + (Math.sign(up) * Math.sqrt(Math.abs(up) / 10)) / 2) + letter(turn / 6) + '.'.repeat(steps)).slice(-6200); // gut 1 Minute
+      text = (text + letter(0.5 + (Math.sign(up) * Math.sqrt(Math.abs(up) / 20)) / 2) + letter(turn / 6) + letter(Math.sqrt(across / 20)) + '.'.repeat(steps)).slice(-6200); // rund 40 Sekunden
     },
     phone(steps: number) { phone = steps; },
     print() {

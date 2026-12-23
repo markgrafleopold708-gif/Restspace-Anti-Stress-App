@@ -2,27 +2,39 @@
 
 Code: `src/logic/step-detector.ts` (erkennen), `src/logic/steps.ts` (Sensoren), `src/logic/step-log.ts` (Protokoll beim Entwickeln).
 
-**Idee:** Im Stehen zählt schon der erste kräftige Schritt. Danach zählt jeder Schritt sofort, bis gut 1,25 Sekunden keiner mehr kommt. Dreht sich das Handy stark, muss sich das Auf und Ab erst gleichmäßig wiederholen. Apples Zähler (`CMPedometer`) läuft daneben mit und trägt nach, wenn ihm 3 oder mehr Schritte mehr bekannt sind. Bei ausgeschaltetem Bildschirm zählt nur er.
+**So machen es Schritt-Apps:** Auf dem iPhone lassen viele Apps Apples Zähler (`CMPedometer`) zählen. Er hat absichtlich eine Verzögerung, um Fehlzählungen zu vermeiden (WWDC 2016, Session 713). Wie er Schütteln aussortiert, ist nicht veröffentlicht. Für eine eigene Erkennung beschreibt die Forschung zwei Teile: erst prüfen, ob jemand geht, dann Schritte zählen (z. B. Kang u. a., Sensors 2018, PMC5796454).
 
-**Warum nicht nur Apples Zähler:** Er hat absichtlich eine Verzögerung, um Fehlzählungen zu vermeiden (WWDC 2016, Session 713), und meldet nach Berichten von Entwicklern etwa alle 3 Sekunden.
+**Unser Weg, beides zusammen:**
 
-**Der Kompromiss:** Der erste Schritt lässt sich nicht gleichzeitig sofort zählen und sicher von einem einzelnen Ruck unterscheiden. Wir zählen ihn sofort.
+1. **Live, Handy in der Hand:** Fühlt sich die Bewegung wie Gehen an, zählen ab dem zweiten Schritt beide und danach jeder sofort.
+2. **Apples Zähler läuft mit** und trägt nach, wenn er 3 oder mehr Schritte mehr kennt, zum Beispiel aus der Hosentasche. Bei ausgeschaltetem Bildschirm zählt nur er.
+
+## Woran wir Gehen in der Hand erkennen
+
+Werte je 1,5 Sekunden aus echten Aufnahmen, 5 % / Mitte / 95 %:
+
+| Merkmal | Gehen in der Hand | Grenze in der App |
+|---|---|---|
+| Auf und Ab, Mittel in m/s² | 1,9 / 2,5 / 3,3 | 4,5 |
+| Spitze in m/s² | 3,5 / 5,4 / 7,8 | 10 |
+| Zur Seite im Verhältnis zu auf und ab | Mitte 0,67, 95 %: 0,87 | 1,35 |
+| Anteil langsamer Bewegung | 0,64 / 0,70 / 0,75 | mindestens 0,52 |
+| Drehung in rad/s | in den Aufnahmen nicht enthalten, geschätzt | 1,4 |
 
 ## Gemessen am 23.12.2026
 
-Aufnahmen aus der Hand, mit mitgezählten Schritten. Die unteren vier Fälle sind daraus nachgestellt: kurze Wege mit Pausen, schwankendes Tempo, schwächere Schritte, zusätzliche Handbewegung.
+Schütteln, nachgestellt: 162 Arten (1,5 bis 5 Hertz, 1 bis 5 cm, verschiedene Richtungen und Drehungen), je 20 Sekunden.
 
-| Fall | streng (vier gleiche Schritte): gezählt, Start in 9 von 10 Fällen | live |
+| Fall | vorher | jetzt |
 |---|---|---|
-| Am Stück | 100 %, bis 4,7 s | 100 %, bis 0,7 s |
-| Wohnung | 92 %, bis 4,2 s | 100 %, bis 1,5 s |
-| Kleine Schritte | 86 %, bis 7,5 s | 99 %, bis 1,8 s |
-| Unruhige Hand | 72 %, bis 11,9 s | 114 %, bis 0,8 s |
-| Sehr unruhige Hand | 23 %, bis 15,5 s | 106 %, bis 0,6 s |
+| Schüttel-Arten, die mehr als 4 Schritte auslösen | 159 von 162 | 30 von 162, alle bis 2,5 Hertz |
+| Gehen, Handy in der Hand (2 echte Aufnahmen) | 100 % | 100 % |
+| Wohnung, nachgestellt: gezählt, Start in 9 von 10 Fällen | 100 %, bis 1,5 s | 97 %, bis 1,5 s |
+| Kleine Schritte, nachgestellt | 99 %, bis 1,8 s | 96 %, bis 2,0 s |
+| Einzelne Rucke, 10 Minuten nachgestellt | 0 bis 126 | 0 |
+| Sitzen und Stehen, Handy in der Hosentasche (echte Aufnahmen) | 57 in 145 min | 10 in 199 min |
 
-Ohne Gehen, je 10 Minuten nachgestellt: rund 170 einzelne kräftige Rucke ergeben 0 (Handy dreht sich) bis 126 Schritte (dreht sich nicht), Kippen 27 bis 204, dauerndes Wackeln 415 bis 510. Sitzen und Stehen mit Handy in der Hosentasche: 57 in 145 Minuten.
-
-**Grenze:** Offene App in der Hosentasche: Start in der Mitte nach 1,4 s, einzelne Lücken bis rund 5 s.
+**Grenzen:** Sanftes, senkrechtes Auf und Ab im Schritttempo ohne Drehen fühlt sich für das Handy wie Gehen an und zählt. In der Hosentasche zählt live fast nichts, dort kommen die Schritte von Apple.
 
 ## Aufnahmen
 

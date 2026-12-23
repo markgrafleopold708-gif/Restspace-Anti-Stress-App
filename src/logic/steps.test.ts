@@ -35,9 +35,9 @@ beforeEach(() => {
 afterEach(() => { stop(); jest.useRealTimers(); jest.restoreAllMocks(); });
 
 test('zählt live mit und schreibt am Ende das Protokoll', () => {
-  go(1.2, 3);
-  expect(sum).toBeGreaterThanOrEqual(1);
-  go(8.8, 3);
+  go(1.6, 3);
+  expect(sum).toBeGreaterThanOrEqual(2);
+  go(8.4, 3);
   expect(Math.abs(sum - 18)).toBeLessThanOrEqual(1);
   stop();
   expect((console.log as jest.Mock).mock.calls[0][0]).toMatch(/^SCHRITTE live 1[789], iPhone 0, 50 Messungen\/s/);

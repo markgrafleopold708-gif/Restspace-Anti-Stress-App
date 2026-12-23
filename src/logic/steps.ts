@@ -19,7 +19,7 @@ const PACE = 180; // Millisekunden
 
 /**
  * Meldet jeden Schritt sofort, solange die App offen ist. Kommen mehrere zusammen, dann kurz hintereinander.
- * Das iPhone zählt später, aber sehr zuverlässig mit: Kennt es deutlich mehr Schritte, werden sie nachgetragen.
+ * Live zählt nur, was sich wie Gehen mit dem Handy in der Hand anfühlt. Das iPhone zählt später, aber zuverlässig mit: Kennt es deutlich mehr Schritte, werden sie nachgetragen.
  */
 export function watchSteps(onSteps: (steps: number) => void): () => void {
   const detect = createStepDetector();
@@ -44,8 +44,9 @@ export function watchSteps(onSteps: (steps: number) => void): () => void {
     if (!own) return;
     const up = upwards(own, { x: all.x - own.x, y: all.y - own.y, z: all.z - own.z });
     const turn = r ? (Math.hypot(r.alpha, r.beta, r.gamma) * Math.PI) / 180 : 0;
-    const steps = detect(up, own.timestamp, turn);
-    log?.add(up, turn, own.timestamp, steps);
+    const across = Math.sqrt(Math.max(0, own.x ** 2 + own.y ** 2 + own.z ** 2 - up ** 2));
+    const steps = detect(up, own.timestamp, turn, across);
+    log?.add(up, turn, across, own.timestamp, steps);
     if (steps) more(steps);
   });
   // Nach der Rückkehr aus der Tasche holt die Seite die Schritte selbst ab, hier zählen sie nicht noch einmal.
