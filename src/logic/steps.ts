@@ -1,5 +1,5 @@
 import { DeviceMotion, Pedometer } from 'expo-sensors';
-import { newDetector, sense, upwards } from './step-detector';
+import { createStepDetector, upwards } from './step-detector';
 
 /** on: zählt mit, denied: nicht erlaubt, none: dieses Gerät kann nicht zählen */
 export type StepAccess = 'on' | 'denied' | 'none';
@@ -13,17 +13,35 @@ export async function askForSteps(): Promise<StepAccess> {
   }
 }
 
-/** Meldet jeden Schritt sofort, solange die App offen ist. */
+const PACE = 220; // Millisekunden
+
+/**
+ * Meldet jeden Schritt sofort, solange die App offen ist.
+ * Die ersten vier Schritte werden zusammen erkannt und kommen kurz hintereinander, damit man jeden sieht.
+ */
 export function watchSteps(onSteps: (steps: number) => void): () => void {
-  let detector = newDetector();
+  const detect = createStepDetector();
+  let waiting = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const release = () => {
+    timer = undefined;
+    if (!waiting) return;
+    waiting--;
+    timer = setTimeout(release, PACE);
+    onSteps(1);
+  };
   DeviceMotion.setUpdateInterval(20);
   const sub = DeviceMotion.addListener(({ acceleration: own, accelerationIncludingGravity: all }) => {
     if (!own) return;
-    const before = detector.steps;
-    detector = sense(detector, upwards(own, { x: all.x - own.x, y: all.y - own.y, z: all.z - own.z }), own.timestamp);
-    if (detector.steps > before) onSteps(detector.steps - before);
+    waiting += detect(upwards(own, { x: all.x - own.x, y: all.y - own.y, z: all.z - own.z }), own.timestamp);
+    if (waiting && !timer) release();
   });
-  return () => sub.remove();
+  return () => {
+    sub.remove();
+    clearTimeout(timer);
+    if (waiting) onSteps(waiting);
+    waiting = 0;
+  };
 }
 
 /** Was das iPhone in dieser Zeit selbst gezählt hat, auch bei ausgeschaltetem Bildschirm. */

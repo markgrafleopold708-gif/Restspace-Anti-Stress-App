@@ -181,6 +181,7 @@ function Together({ walk }: { walk: Walk }) {
       <View style={[styles.words, { top: top + 44 }]}>
         <PixelText size={numbers && !done ? 96 : 56} align="center" heading>{title}</PixelText>
         <Text style={[type.card, styles.line]}>{text}</Text>
+        {counting && !done && count === 0 && <Text style={[type.small, styles.line]}>Nach vier Schritten geht Kiesel mit.</Text>}
         {access === 'denied' && !done && (
           <Pressable role="button" onPress={() => { Linking.openSettings(); }} style={({ pressed }) => [styles.link, pressed && { opacity: 0.6 }]}>
             <Text style={type.action}>In den Einstellungen erlauben</Text>
