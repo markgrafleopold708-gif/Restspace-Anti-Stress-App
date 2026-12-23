@@ -4,7 +4,7 @@ import Animated, { Easing, makeMutable, ReduceMotion, useAnimatedStyle, withTimi
 import { colors } from '@/theme';
 
 const PIECES = 64; // reicht für zwei schnelle Finger, danach wird das älteste Stück wiederverwendet
-const THICK = 12;
+const THICK = 20;
 const FADE = 450;
 
 type Piece = { place: SharedValue<{ x: number; y: number; length: number; angle: number }>; life: SharedValue<number> };
@@ -13,7 +13,7 @@ export type Trail = { move: (finger: string, x: number, y: number) => void; lift
 const Stroke = memo(function Stroke({ place, life }: Piece) {
   const style = useAnimatedStyle(() => {
     const { x, y, length, angle } = place.get();
-    const thick = THICK * life.get(); // Sie wird nur dünner, nicht durchsichtig: So sieht man keine Nahtstellen.
+    const thick = THICK * life.get(); // hinten läuft die Spur spitz aus
     return {
       opacity: life.get() > 0 ? 1 : 0, width: length + thick, height: thick, borderRadius: thick / 2,
       transform: [{ translateX: x - (length + thick) / 2 }, { translateY: y - thick / 2 }, { rotate: `${angle}rad` }],
@@ -47,10 +47,14 @@ export function FingerTrail({ ref }: { ref: Ref<Trail> }) {
   }), []);
 
   return (
-    <View aria-hidden pointerEvents="none" testID="spur" style={StyleSheet.absoluteFill}>
+    <View aria-hidden pointerEvents="none" testID="spur" needsOffscreenAlphaCompositing style={[StyleSheet.absoluteFill, styles.trail]}>
       {pieces.current.map((p, i) => <Stroke key={i} {...p} />)}
     </View>
   );
 }
 
-const styles = StyleSheet.create({ stroke: { position: 'absolute', left: 0, top: 0, backgroundColor: colors.white } });
+const styles = StyleSheet.create({
+  // Durchsichtig ist die Spur als Ganzes, nicht jedes Stück: So sieht man keine Nahtstellen.
+  trail: { opacity: 0.5 },
+  stroke: { position: 'absolute', left: 0, top: 0, backgroundColor: colors.white },
+});
