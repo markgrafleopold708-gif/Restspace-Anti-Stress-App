@@ -36,7 +36,7 @@ Vorlagen: `uebungskarte.html` (zum Wischen) und `uebungskarte-bauplan.png`. Die 
 
 Vorlage: `atemuebung.html` (läuft im Browser). Öffnet sich nach "Los geht's".
 
-- Takt: 5 Sekunden Vorlauf, dann 4 Sekunden ein und 6 Sekunden aus, 18 Atemzüge, also 3 Minuten. Kiesel wächst und schrumpft im Takt.
+- Takt: 5 Sekunden Vorlauf, dann 4 Sekunden ein und 6 Sekunden aus, 18 Atemzüge, also 3 Minuten. Beim Einatmen richtet sich Kiesel auf, Augen offen, und zieht eine Pixelwolke zu sich in die Nase. Beim Ausatmen sinkt er zusammen, Augen zu, und pustet die Wolke wieder heraus.
 - Am Ende: "Noch mal" oder "Fertig". Jederzeit "Beenden".
 - Notfallnummern: später, nur als kleiner Vermerk bei "Extreme Panik".
 

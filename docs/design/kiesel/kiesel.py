@@ -81,8 +81,8 @@ POSEN = {
     'niedergeschlagen': sprite(both(rect(4, 5, 11, 13) + dots((2, 10), (3, 9), (4, 9), (5, 8), (6, 8))), short=True),
     'schlaflos': sprite(both(rect(3, 6, 9, 9) + rect(4, 5, 10, 11) + rect(3, 6, 13, 13, 'D'))),
     'panisch': sprite(both(rect(3, 6, 8, 11) + dots((4, 9), c='H') + dots((3, 6), (4, 5), (5, 5))), 'eng'),
-    'einatmen': sprite(zu, wide=True),
-    'ausatmen': sprite(zu, flat=True, dy=-1),
+    'einatmen': sprite(both(rect(4, 5, 8, 11) + rect(1, 3, 14, 15, 'H')) + rect(19, 20, 16, 17, 'M') + dots((10, 13), (13, 13)), wide=True),
+    'ausatmen': sprite(zu + rect(10, 13, 14, 16) + dots((10, 14), (13, 14), (10, 16), (13, 16), c='M'), wide=True),
     'geschafft': sprite(both(dots((3, 10), (4, 9), (5, 9), (6, 10)))),
     'journal': sprite(both(rect(4, 5, 6, 9)), book=True),
 }
