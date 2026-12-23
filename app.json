@@ -24,6 +24,13 @@
           "image": "./assets/kiesel/neutral.png",
           "imageWidth": 160
         }
+      ],
+      "expo-sqlite",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Damit nur du dein Journal öffnen kannst."
+        }
       ]
     ]
   }

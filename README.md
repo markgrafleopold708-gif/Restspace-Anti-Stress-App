@@ -1,6 +1,6 @@
 # Restspace
 
-Eine ruhige Anti-Stress-App fürs iPhone, mit Kiesel. Stand: Etappe 1.
+Eine ruhige Anti-Stress-App fürs iPhone, mit Kiesel. Stand: Etappen 1 und 3 (Journal, Beruhigende Worte, Einstellungen).
 
 ## Auf dem iPhone testen
 
@@ -24,18 +24,26 @@ Du brauchst: Expo Go aus dem App Store, Node.js 24 (oder 22 ab Version 22.13) un
    npm install
    ```
 
-4. Starten:
+4. Mit demselben Expo-Konto anmelden wie in Expo Go, nur beim ersten Mal:
+
+   ```bash
+   npx expo login
+   ```
+
+5. Starten:
 
    ```bash
    npx expo start
    ```
 
-5. Den QR-Code im Terminal mit der iPhone-Kamera scannen. Expo Go öffnet sich.
+6. Den QR-Code im Terminal mit der iPhone-Kamera scannen. Expo Go öffnet sich.
 
 Neuen Stand holen: `git pull`, dann `npm install` und `npx expo start`.
 
 Findet das iPhone den Rechner nicht, blockiert meist die Firewall Port 8081 oder das WLAN trennt die Geräte (Gastnetz).
 Spürst du keine Vibration: In den iPhone-Einstellungen unter „Töne & Haptik“ die Systemhaptik einschalten und den Stromsparmodus ausschalten.
+
+**Wichtig:** Das Journal liegt beim Testen in Expo Go. Löschst du Expo Go, ist es weg.
 
 ## Aufbau
 

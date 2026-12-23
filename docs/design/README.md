@@ -55,7 +55,7 @@ Vorbild ist Apples Journal, angesehen an den offiziellen Bildern im App Store: h
 Übernommen: großer Titel mit Anzahl, Karten nach Monaten, Plus unten rechts, Schreibseite mit Haken oben rechts, Fragen als Schreibanstoß.
 Weggelassen: Fotos, Orte, Zeichnen, mehrere Journale und „Wochen in Folge“ (soll keinen Druck machen).
 
-- Übersicht: oben die Karte „Beruhigende Worte“, darunter die Einträge. Der kleine Kiesel zeigt das Gefühl, wenn der Eintrag nach einer Auswahl entstanden ist.
+- Übersicht: oben die Karte „Beruhigende Worte“, darunter die Einträge. Der kleine Kiesel für das Gefühl ist noch nicht gebaut, weil offen ist, wie das Gefühl an den Eintrag kommt.
 - Schreiben: Titel freiwillig. Haken und Zurück speichern beide, leere Einträge werden nicht angelegt. Die Frage lässt sich wechseln oder als Titel übernehmen.
 - Beruhigende Worte: eigene kurze Sätze, in Jersey 10.
 - Löschen lässt sich sechs Sekunden lang rückgängig machen.
@@ -82,6 +82,6 @@ Dateien: `einstellungen.html`, `einstellungen.png`. Schalter und Dauer lassen si
 - Atmen: Dauer 1, 3 oder 5 Minuten (Standard 3), Vibration im Atemtakt an oder aus.
 - Journal: Sperre mit Face ID, zuerst aus.
 - Restspace: Quellen der Übungen, alle Daten löschen (mit Rückfrage).
-- „Deine Daten bleiben auf deinem iPhone.“ ist eine Vorgabe für den Bau: kein Konto, kein Server. iCloud-Backups vor dem Bau klären, sonst den Satz anpassen.
+- „Deine Daten bleiben auf deinem iPhone.“ ist eine Vorgabe für den Bau: kein Konto, kein Server. Das iPhone-Backup sichert die Daten mit, darum heißt es in der App „… und in deinem eigenen Backup“.
 
 Bewusst nicht dabei: Erinnerungen, Konto, Farbauswahl. Später: Hilfe am Telefon.

@@ -1,5 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Book, Gear } from '@/components/icons';
 import { Kiesel } from '@/components/kiesel';
 import { Headline, PixelText } from '@/components/pixel-text';
 import { Scene } from '@/components/scene';
@@ -21,14 +22,20 @@ export default function Start() {
   const top = Math.max(insets.top, 20);
   const bottom = Math.max(insets.bottom, 16);
   // Auf kleinen iPhones werden die Kacheln flacher, damit alles ohne Scrollen passt.
-  const tile = Math.round(Math.min(184, Math.max(124, (height - top - bottom - 90 - 128 - 118 - 2 * spacing.md) / 2)));
+  const small = height < 740;
+  const panic = small ? 88 : 118;
+  const journal = small ? 50 : 58;
+  const tile = Math.round(Math.min(168, Math.max(112, (height - top - bottom - 90 - 128 - panic - journal - 3 * spacing.md - 6) / 2)));
   const stone = tile - 56;
 
   return (
-    <ScrollView bounces={false} contentContainerStyle={{ paddingTop: top, paddingBottom: bottom, paddingHorizontal: spacing.lg }}>
+    <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingTop: top, paddingBottom: bottom, paddingHorizontal: spacing.lg }}>
       <View style={styles.logo}>
         <PixelText size={40} color={colors.text}>Restspace</PixelText>
         <Kiesel pose="sitzt" size={56} style={styles.sitting} />
+        <Pressable role="button" aria-label="Einstellungen" onPress={() => go('/settings')} style={({ pressed }) => [styles.gear, pressed && { opacity: 0.5 }]}>
+          <Gear />
+        </Pressable>
       </View>
       <View style={styles.headline}>
         <Headline size={50} lines={['Wie fühlst du', 'dich gerade?']} />
@@ -36,7 +43,7 @@ export default function Start() {
       <View style={styles.grid}>
         {FEELINGS.map(({ id, name }) => (
           <Pressable key={id} role="button" aria-label={name} style={({ pressed }) => [styles.tile, pressed && styles.pressed]} onPress={() => go({ pathname: '/movement', params: { feeling: id } })}>
-            <Scene palette={palettes[id]} ground={40} blocks={tile < 160 && id === 'schlaflos' ? BLOCKS[id]!.map((b) => ({ ...b, up: b.up - 5 })) : BLOCKS[id]} style={[styles.scene, { height: tile }]}>
+            <Scene palette={palettes[id]} ground={40} blocks={id === 'schlaflos' ? BLOCKS[id]!.map((b) => ({ ...b, up: b.up - Math.ceil((168 - tile) / 8) })) : BLOCKS[id]} style={[styles.scene, { height: tile }]}>
               <Kiesel pose={id} size={stone} style={{ position: 'absolute', bottom: 16, alignSelf: 'center' }} />
               <PixelText size={22} outline={1} style={styles.name}>{name}</PixelText>
             </Scene>
@@ -44,10 +51,14 @@ export default function Start() {
         ))}
       </View>
       <Pressable role="button" aria-label="Extreme Panik" accessibilityHint="Startet sofort eine Atemübung" style={({ pressed }) => [{ marginTop: spacing.md }, pressed && styles.pressed]} onPress={() => go({ pathname: '/breathe', params: { feeling: 'panik' } })}>
-        <Scene palette={panicButton} ground={28} blocks={[]} style={[styles.scene, { height: 118 }]}>
-          <Kiesel pose="panisch" size={112} style={{ position: 'absolute', left: 16, bottom: 4 }} />
-          <PixelText size={34} outline={1} style={styles.panic}>Extreme Panik</PixelText>
+        <Scene palette={panicButton} ground={28} blocks={[]} style={[styles.scene, { height: panic }]}>
+          <Kiesel pose="panisch" size={panic - 6} style={{ position: 'absolute', left: 16, bottom: 4 }} />
+          <PixelText size={34} outline={1} style={[styles.panic, { top: panic / 2 - 33 }]}>Extreme Panik</PixelText>
         </Scene>
+      </Pressable>
+      <Pressable role="button" aria-label="Journal" onPress={() => go('/journal')} style={({ pressed }) => [styles.journal, { height: journal }, pressed && styles.pressed]}>
+        <Book />
+        <PixelText size={27} outline={1}>Journal</PixelText>
       </Pressable>
     </ScrollView>
   );
@@ -61,6 +72,8 @@ const styles = StyleSheet.create({
   tile: { flexBasis: '40%', flexGrow: 1 },
   scene: { borderRadius: radius.tile, borderCurve: 'continuous' },
   name: { position: 'absolute', left: 14, top: 12 },
-  panic: { position: 'absolute', left: 144, top: 26 },
+  panic: { position: 'absolute', left: 144 },
+  gear: { position: 'absolute', right: -8, top: 0, width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  journal: { marginTop: spacing.md + 6, borderRadius: radius.button, borderCurve: 'continuous', backgroundColor: colors.surface, flexDirection: 'row', gap: 12, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.75 },
 });

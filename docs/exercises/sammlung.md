@@ -5,6 +5,8 @@ Stand: als Grundlage freigegeben. Ersetzt die erste Auswahl für „Nervös“, 
 **Maßstab:** Eine Übung muss sich gut anfühlen, sofort verständlich und harmlos sein. Sie muss nicht belegt sein. Die App verspricht dafür auch keine Wirkung.
 **Regel:** Nie mehr Bewegung als gewählt. Beim Weiterwischen kommen höchstens ruhigere Übungen.
 
+**Regel:** Jede Karte gehört zu genau einem Gefühl. Einzige Ausnahme ist „Lang ausatmen“: Bei Wütend und Schlaflos kommt es als letzte Karte.
+
 ★ = Kiesel macht direkt auf dem Bildschirm mit.
 
 ## Nervös
@@ -19,10 +21,8 @@ Stand: als Grundlage freigegeben. Ersetzt die erste Auswahl für „Nervös“, 
 | leicht | Fäuste ballen | Anspannen, halten, loslassen. |
 | leicht | Schmetterling | Arme vor der Brust kreuzen, abwechselnd sanft auf die Schultern tippen. |
 | leicht | Leise summen | Beim Ausatmen einen tiefen Ton summen. |
-| leicht | Kalte Hände | Kühles Wasser über Hände und Handgelenke laufen lassen. |
 | leicht | Etwas Saures | Bonbon oder Kaugummi, ganz auf den Geschmack achten. |
 | stark | Zügig gehen | Ein paar Minuten, bis dir wärmer wird. |
-| stark | Ein Lied tanzen | Ein Lied lang, egal wie es aussieht. |
 | stark | Alles ausschütteln | Hände, Arme, Beine, dann still stehen. |
 
 ## Wütend

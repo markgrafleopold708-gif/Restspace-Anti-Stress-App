@@ -4,12 +4,13 @@ import { breathAt } from '@/logic/breathing';
 import { colors } from '@/theme';
 
 const COUNT = 30; // 6 Bahnen mit je 5 Blöcken
+type Props = { elapsed: SharedValue<number>; breaths: number; k: number };
 const HEIGHTS = [-95, -10, 75];
 
 /** Ein Block einer Luftbahn: beim Einatmen in die Nase, beim Ausatmen aus dem Mund. k = Größe gegenüber dem Entwurf. */
-function AirBlock({ index, elapsed, k }: { index: number; elapsed: SharedValue<number>; k: number }) {
+function AirBlock({ index, elapsed, breaths, k }: { index: number } & Props) {
   const style = useAnimatedStyle(() => {
-    const { phase, progress: q, lungs } = breathAt(elapsed.get());
+    const { phase, progress: q, lungs } = breathAt(elapsed.get(), breaths);
     if (phase !== 'in' && phase !== 'out') return { opacity: 0 };
     const inhale = phase === 'in';
     const tail = index % 5;
@@ -28,8 +29,8 @@ function AirBlock({ index, elapsed, k }: { index: number; elapsed: SharedValue<n
   return <Animated.View style={[styles.block, { width: 10 * k, height: 10 * k }, style]} />;
 }
 
-export function AirStream({ elapsed, k }: { elapsed: SharedValue<number>; k: number }) {
-  return Array.from({ length: COUNT }, (_, i) => <AirBlock key={i} index={i} elapsed={elapsed} k={k} />);
+export function AirStream({ elapsed, breaths, k }: Props) {
+  return Array.from({ length: COUNT }, (_, i) => <AirBlock key={i} index={i} elapsed={elapsed} breaths={breaths} k={k} />);
 }
 
 const styles = StyleSheet.create({ block: { position: 'absolute', bottom: 0, alignSelf: 'center', backgroundColor: colors.text } });

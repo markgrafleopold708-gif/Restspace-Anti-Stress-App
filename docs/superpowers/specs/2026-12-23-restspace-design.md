@@ -1,6 +1,6 @@
 # Restspace: Gesamtplan
 
-Stand: 23.12.2026, wartet auf Freigabe. Vorher wird nichts gebaut.
+Stand: 23.12.2026, freigegeben. Etappe 1 läuft auf dem iPhone. Etappe 3 wurde auf Wunsch vorgezogen und ist gebaut, auf dem iPhone noch zu testen.
 Aussehen: `docs/design/README.md`. Übungen: `docs/exercises/sammlung.md`.
 
 ## Ziel
@@ -40,7 +40,9 @@ Mitmach-Übungen tauchen bis Etappe 2 nicht in den Karten auf. Auf der Panikseit
 - Nur Übungen zum gewählten Gefühl, deren Bewegung höchstens der Auswahl entspricht.
 - Erst die gewählte Stufe, dann die nächstruhigere. Innerhalb einer Stufe gemischt.
 - Wischen heißt „gerade nicht“: Die Karte geht nach hinten. Nach der letzten geht es von vorn los.
-- Es wird nicht gespeichert, was gewählt oder weggewischt wurde.
+- Jede Karte gehört zu genau einem Gefühl. Nur „Lang ausatmen“ liegt bei Wütend und Schlaflos zusätzlich ganz hinten.
+- Karten, die schon oben lagen, kommen beim nächsten Öffnen nach den neuen.
+- Es wird nicht gespeichert, was gewählt oder weggewischt wurde. Die App merkt es sich nur, bis sie beendet wird.
 
 ## Atmen
 
@@ -87,7 +89,8 @@ Eine Übung enthält: Name, Kartentext, Gefühle, Bewegungsstufe, Kiesel-Pose, A
 
 - **Zum Testen, kostenlos:** Expo Go aus dem App Store. Das Projekt läuft auf dem Linux-Rechner, iPhone und Rechner sind im selben WLAN. Expo Go unterstützt SDK 58 (App Store, Dezember 2026).
 - **Eigene App mit Symbol, auch unterwegs:** Apple Developer Program (99 USD im Jahr) und EAS Build. Das baut in der Cloud, ein Mac mit macOS ist nicht nötig.
-- Face ID voraussichtlich erst mit der eigenen App, vor Etappe 3 prüfen.
+- Face ID erst mit der eigenen App. In Expo Go fragt die Sperre nach dem iPhone-Code.
+- Journal und Sätze liegen beim Testen in Expo Go. Wird Expo Go gelöscht, sind sie weg, und sie ziehen nicht in die eigene App um.
 
 ## Später
 

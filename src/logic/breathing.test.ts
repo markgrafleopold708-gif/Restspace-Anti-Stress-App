@@ -1,4 +1,4 @@
-import { breathAt, BREATHS, pulsesUntil, TOTAL } from './breathing';
+import { breathAt, BREATHS, BREATHS_PER_MINUTE, pulsesUntil, TOTAL } from './breathing';
 
 test('Takt: 5 s Vorlauf, 4 s ein, 6 s aus, 18 Atemzüge', () => {
   expect(TOTAL).toBe(185);
@@ -27,4 +27,11 @@ test('Vibration: beim Einatmen dichter als beim Ausatmen, sonst keine', () => {
   expect(pulsesUntil(185)).toBe(breath * BREATHS);
   expect(pulsesUntil(500)).toBe(breath * BREATHS);
   for (let s = 0; s < 190; s += 0.05) expect(pulsesUntil(s + 0.05)).toBeGreaterThanOrEqual(pulsesUntil(s));
+});
+
+test.each([[1, 65], [3, 185], [5, 305]])('%i Minuten enden nach %i Sekunden', (minutes, end) => {
+  const breaths = minutes * BREATHS_PER_MINUTE;
+  expect(breathAt(end - 0.01, breaths).phase).toBe('out');
+  expect(breathAt(end, breaths)).toMatchObject({ phase: 'done', breath: breaths });
+  expect(pulsesUntil(end, breaths)).toBe(pulsesUntil(end - 0.01, breaths));
 });

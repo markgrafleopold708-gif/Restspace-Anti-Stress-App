@@ -28,7 +28,7 @@ const PAIN = 'Lass es aus, wenn dir etwas wehtut.';
 
 // Quellen und Begründungen: docs/exercises/sammlung.md
 export const EXERCISES: Exercise[] = [
-  { id: 'ausatmen', name: 'Lang ausatmen', text: 'Atme ruhig ein und dann länger wieder aus. Kiesel gibt den Takt vor.', feelings: ['nervoes', 'wuetend', 'niedergeschlagen', 'schlaflos'], movement: 0, pose: 'ausatmen', kind: 'timed' },
+  { id: 'ausatmen', name: 'Lang ausatmen', text: 'Atme ruhig ein und dann länger wieder aus. Kiesel gibt den Takt vor.', feelings: ['nervoes', 'wuetend', 'schlaflos'], movement: 0, pose: 'ausatmen', kind: 'timed' },
 
   { id: 'tiere', name: 'Tiere-ABC', text: 'Such zu jedem Buchstaben ein Tier: Affe, Biber, Chamäleon … Bei X darfst du schummeln.', feelings: ['nervoes'], movement: 0, pose: 'blinzeln', kind: 'read' },
   { id: 'farbe', name: 'Eine Farbe suchen', text: 'Such dir eine Farbe aus. Finde um dich herum fünf Dinge, die diese Farbe haben.', feelings: ['nervoes'], movement: 0, pose: 'neutral', kind: 'read' },
@@ -36,10 +36,10 @@ export const EXERCISES: Exercise[] = [
   { id: 'faeuste', name: 'Fäuste ballen', text: 'Balle beide Fäuste. Halte kurz und lass dann ganz locker. Spür den Unterschied.', feelings: ['nervoes'], movement: 1, pose: 'neutral', kind: 'read', safety: PAIN },
   { id: 'schmetterling', name: 'Schmetterling', text: 'Kreuz die Arme vor der Brust. Tipp dir abwechselnd links und rechts sanft auf die Schultern.', feelings: ['nervoes'], movement: 1, pose: 'blinzeln', kind: 'read' },
   { id: 'summen', name: 'Leise summen', text: 'Atme ein und summe beim Ausatmen einen tiefen Ton. Spür, wie er in der Brust brummt.', feelings: ['nervoes'], movement: 1, pose: 'ausatmen', kind: 'read' },
-  { id: 'kalt', name: 'Kalte Hände', text: 'Lass kühles Wasser über Hände und Handgelenke laufen. Achte nur darauf, wie es sich anfühlt.', feelings: ['nervoes', 'wuetend'], movement: 1, pose: 'neutral', kind: 'read' },
+  { id: 'kalt', name: 'Kalte Hände', text: 'Lass kühles Wasser über Hände und Handgelenke laufen. Achte nur darauf, wie es sich anfühlt.', feelings: ['wuetend'], movement: 1, pose: 'neutral', kind: 'read' },
   { id: 'sauer', name: 'Etwas Saures', text: 'Nimm ein saures Bonbon oder einen Kaugummi. Achte ganz auf den Geschmack.', feelings: ['nervoes'], movement: 1, pose: 'blinzeln', kind: 'read' },
   { id: 'gehen', name: 'Zügig gehen', text: 'Geh ein paar Minuten so schnell, dass dir wärmer wird. Draußen oder einfach durch die Wohnung.', feelings: ['nervoes'], movement: 2, pose: 'springt', kind: 'read', safety: PAIN },
-  { id: 'tanzen', name: 'Ein Lied tanzen', text: 'Mach ein Lied an, das du magst, und beweg dich dazu. Egal, wie es aussieht.', feelings: ['nervoes', 'niedergeschlagen'], movement: 2, pose: 'springt', kind: 'read', safety: PAIN },
+  { id: 'tanzen', name: 'Ein Lied tanzen', text: 'Mach ein Lied an, das du magst, und beweg dich dazu. Egal, wie es aussieht.', feelings: ['niedergeschlagen'], movement: 2, pose: 'springt', kind: 'read', safety: PAIN },
   { id: 'schuetteln', name: 'Alles ausschütteln', text: 'Schüttle erst die Hände, dann die Arme, dann die Beine. Werd langsamer und bleib still stehen.', feelings: ['nervoes'], movement: 2, pose: 'springt', kind: 'read', safety: PAIN },
 
   { id: 'zaehlen', name: 'Rückwärts zählen', text: 'Fang bei 100 an und zieh immer 7 ab. Verzählt? Macht nichts, mach einfach weiter.', feelings: ['wuetend'], movement: 0, pose: 'blinzeln', kind: 'read' },

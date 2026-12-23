@@ -8,6 +8,8 @@ export const colors = {
   background: '#141816',
   surface: '#202623',
   track: '#2a302d',
+  raised: '#2e3833',
+  off: '#454d48',
   text: '#ece8df',
   muted: '#a8aca4',
   white: '#ffffff',

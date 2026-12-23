@@ -1,5 +1,5 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ExerciseCard, type CardHandle } from '@/components/exercise-card';
@@ -7,8 +7,11 @@ import { TopBar } from '@/components/top-bar';
 import { FEELINGS, type Movement } from '@/data/exercises';
 import { useGo } from '@/hooks/use-go';
 import { tick } from '@/logic/haptics';
-import { buildDeck, skip } from '@/logic/selection';
+import { buildDeck, remember, skip } from '@/logic/selection';
 import { palettes, spacing, type } from '@/theme';
+
+// Nur im Arbeitsspeicher: Was du gewählt hast, wird nie gespeichert.
+let seen: string[] = [];
 
 export default function Cards() {
   const params = useLocalSearchParams<{ feeling: string; movement: string }>();
@@ -19,9 +22,11 @@ export default function Cards() {
 }
 
 function Deck({ feeling, movement }: { feeling: (typeof FEELINGS)[number]; movement: Movement }) {
-  const [deck, setDeck] = useState(() => buildDeck(feeling.id, movement));
+  const [deck, setDeck] = useState(() => buildDeck(feeling.id, movement, seen));
   const [space, setSpace] = useState(0);
   const top = useRef<CardHandle>(null);
+  const current = deck[0].id;
+  useEffect(() => { seen = remember(seen, current); }, [current]);
   const go = useGo();
   const insets = useSafeAreaInsets();
   const next = useCallback((id: string) => {

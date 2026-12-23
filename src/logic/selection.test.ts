@@ -1,5 +1,5 @@
 import { EXERCISES, FEELINGS, type Movement } from '@/data/exercises';
-import { buildDeck, skip } from './selection';
+import { buildDeck, remember, skip } from './selection';
 
 const levels: Movement[] = [0, 1, 2];
 const combos = FEELINGS.flatMap((f) => levels.map((m) => [f.id, m] as const));
@@ -37,5 +37,27 @@ test('Übungsliste ist sauber', () => {
     expect(e.name.split(' ').length).toBeLessThanOrEqual(3);
     expect(e.text.length).toBeLessThanOrEqual(150);
     expect(e.feelings.length).toBeGreaterThan(0);
+  }
+});
+
+test.each(combos)('%s auf Stufe %i: keine Karte doppelt, bis alle dran waren', (feeling, movement) => {
+  const all = buildDeck(feeling, movement).filter((e) => e.feelings[0] === feeling).length;
+  let seen: string[] = [];
+  const shown = Array.from({ length: all * 2 }, () => {
+    const id = buildDeck(feeling, movement, seen)[0].id;
+    seen = remember(seen, id);
+    return id;
+  });
+  expect(new Set(shown.slice(0, all)).size).toBe(all);
+  expect(shown.slice(all)).toEqual(shown.slice(0, all));
+});
+
+test('Verschiedene Gefühle zeigen verschiedene Karten, nur Atmen darf zusätzlich ganz hinten liegen', () => {
+  expect(EXERCISES.filter((e) => e.feelings.length > 1).map((e) => e.id)).toEqual(['ausatmen']);
+  for (const [feeling, movement] of combos) {
+    const deck = buildDeck(feeling, movement);
+    const own = deck.filter((e) => e.feelings[0] === feeling);
+    expect(own.length).toBeGreaterThanOrEqual(2);
+    expect(deck.slice(0, own.length)).toEqual(own);
   }
 });
