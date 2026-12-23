@@ -22,3 +22,11 @@ Jersey 10 steht unter der OFL 1.1, siehe `schrift/`.
 
 Vorlage: `bewegung.html`. Kommt nach jedem Gefühl außer "Extreme Panik". Regler mit drei Stufen, rastet beim Loslassen ein, startet auf "Nur leicht". Griff: 56 px, #ece8df, schwarzer Punkt. Die Seite trägt die Farbe des gewählten Gefühls.
 Stufen: Stark (`kiesel/springt.png`), Nur leicht (`kiesel/neutral.png`), So gut wie gar nicht (`kiesel/liegt.png`).
+
+## Übungskarte
+
+Vorlagen: `uebungskarte.html` (zum Wischen) und `uebungskarte-bauplan.png`. Die gezeigten Übungen sind Platzhalter, noch nicht geprüft.
+
+- Sichtbar: Szene mit Kiesel, Name (höchstens drei Wörter), ein bis zwei Sätze Anleitung, Dauer, Haltung, Auffälligkeit, Startknopf.
+- Dahinter gespeichert: passende Gefühle, Bewegungsstufe, wann nicht geeignet, Ablauf mit Zeiten, Beleg.
+- Wischen nach links oder rechts oder "Andere Übung" bedeutet "gerade nicht": Die Karte wandert nach hinten.
