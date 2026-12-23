@@ -57,7 +57,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'strecken', name: 'Groß strecken', text: 'Streck die Arme weit nach oben. Lass sie dann langsam sinken und den Oberkörper locker hängen.', feelings: ['wuetend'], movement: 2, kind: 'read', safety: PAIN },
   { id: 'baumeln', name: 'Arme baumeln', text: 'Dreh deinen Oberkörper sanft hin und her. Lass die Arme dabei locker mitbaumeln.', feelings: ['wuetend'], movement: 2, kind: 'read', safety: 'Lass es aus, wenn dir schwindlig ist oder der Rücken wehtut.' },
 
-  { id: 'lichter', name: 'Lichter anmachen', text: 'Die Stadt ist noch dunkel. Tipp auf die Fenster und mach sie warm.', feelings: ['niedergeschlagen'], movement: 0, kind: 'play' },
+  { id: 'lichter', name: 'Lichter ausknipsen', text: 'Überall brennt noch Licht. Tipp auf die Fenster und bring die Stadt ins Bett.', feelings: ['niedergeschlagen'], movement: 0, kind: 'play' },
   { id: 'lied', name: 'Ein Lieblingslied', text: 'Hör ein Lied, das du magst, von Anfang bis Ende. Mach nichts nebenbei.', feelings: ['niedergeschlagen'], movement: 0, kind: 'read' },
   { id: 'handinhand', name: 'Hand in Hand', text: 'Leg eine Hand in die andere, wie bei einem guten Freund. Spür, wie es dazwischen warm wird.', feelings: ['niedergeschlagen'], movement: 0, kind: 'read' },
   { id: 'darfschwer', name: 'Darf schwer sein', text: 'Sag dir im Kopf: Heute ist es schwer, und das darf so sein. Mehr musst du gerade nicht tun.', feelings: ['niedergeschlagen'], movement: 0, kind: 'read' },

@@ -7,7 +7,7 @@ import { Button } from '@/components/button';
 import { PixelText } from '@/components/pixel-text';
 import { goBack, TopBar } from '@/components/top-bar';
 import { blockFor, CITY, lineFor, toggle, warmth, type WindowPicture } from '@/logic/city';
-import { exhaleTap } from '@/logic/haptics';
+import { thud } from '@/logic/haptics';
 import { settings } from '@/logic/personal';
 import { palettes, type } from '@/theme';
 
@@ -28,6 +28,7 @@ const WARM = { sky: '#3b3040', street: '#54403d' };
 // Sterne in Blöcken, von der linken oberen Ecke der Stadt aus
 const STARS = [[14, 5], [23, 11], [49, 4], [60, 8], [12, -9], [24, -16], [36, -6], [47, -20], [58, -11], [17, -27], [53, -32]];
 const ALL = CITY.fenster.length;
+const ALL_LIT = CITY.fenster.map((_, i) => i);
 const palette = palettes.niedergeschlagen;
 // Reines Überblenden, kein Bewegen: Das bleibt auch bei reduzierter Bewegung an.
 const fade = (duration: number) => ({ duration, easing: Easing.inOut(Easing.quad), reduceMotion: ReduceMotion.Never });
@@ -62,24 +63,24 @@ export default function Lights() {
   const off = Math.round((width - CITY.breit * block) / 2);
   const picture = { width: CITY.breit * block, height: CITY.hoch * block };
 
-  const [lit, setLit] = useState<number[]>([]);
+  const [lit, setLit] = useState<number[]>(ALL_LIT);
   const [done, setDone] = useState(false);
-  const warm = useSharedValue(0);
+  const warm = useSharedValue(1);
   const share = warmth(lit.length, ALL);
   useEffect(() => { warm.set(withTiming(share, fade(1400))); }, [share, warm]);
   const warming = useAnimatedStyle(() => ({ opacity: warm.get() }));
-  const stars = useAnimatedStyle(() => ({ opacity: 0.55 - 0.3 * warm.get() }));
+  const stars = useAnimatedStyle(() => ({ opacity: 0.85 - 0.65 * warm.get() }));
 
   const press = useCallback((i: number) => {
-    if (vibration) exhaleTap();
+    if (vibration) thud(); // wie ein kleiner Schalter
     setLit((l) => toggle(l, i));
   }, [vibration]);
 
-  const title = done ? 'Gute Nacht, Stadt' : 'Lichter anmachen';
-  const text = done ? (lit.length > 0 ? 'Die Lichter bleiben für dich an.' : 'Die Fenster warten hier auf dich.') : lineFor(lit.length, ALL);
+  const title = done ? 'Gute Nacht, Stadt' : 'Lichter ausknipsen';
+  const text = done ? (lit.length > 0 ? 'Die anderen machen später aus.' : 'Jetzt ist überall Ruhe.') : lineFor(lit.length, ALL);
   useEffect(() => { AccessibilityInfo.announceForAccessibility(text); }, [text]);
-  const happy = done || lit.length >= ALL / 2;
-  const again = () => { setLit([]); setDone(false); };
+  const asleep = done || lit.length <= ALL / 2;
+  const again = () => { setLit(ALL_LIT); setDone(false); };
 
   return (
     <View style={{ flex: 1, backgroundColor: COLD.sky, overflow: 'hidden' }}>
@@ -97,8 +98,8 @@ export default function Lights() {
         <Image aria-hidden source={require('@/assets/mitmachen/stadt-kalt.png')} fadeDuration={0} style={[styles.layer, picture, { left: off }]} />
         <Animated.Image aria-hidden source={require('@/assets/mitmachen/stadt-warm.png')} fadeDuration={0} style={[styles.layer, picture, { left: off }, warming]} />
         <View aria-hidden pointerEvents="none" style={{ position: 'absolute', left: off + CITY.kiesel[0] * block, top: CITY.kiesel[1] * block }}>
-          <Image source={require('@/assets/mitmachen/dach-wach.png')} fadeDuration={0} style={{ width: 12 * block, height: 12 * block, opacity: happy ? 0 : 1 }} />
-          <Image source={require('@/assets/mitmachen/dach-froh.png')} fadeDuration={0} style={[styles.layer, { width: 12 * block, height: 12 * block, opacity: happy ? 1 : 0 }]} />
+          <Image source={require('@/assets/mitmachen/dach-wach.png')} fadeDuration={0} style={{ width: 12 * block, height: 12 * block, opacity: asleep ? 0 : 1 }} />
+          <Image source={require('@/assets/mitmachen/dach-froh.png')} fadeDuration={0} style={[styles.layer, { width: 12 * block, height: 12 * block, opacity: asleep ? 1 : 0 }]} />
         </View>
         <View pointerEvents={done ? 'none' : 'box-none'} style={StyleSheet.absoluteFill}>
           {CITY.fenster.map((_, i) => <Light key={i} index={i} on={lit.includes(i)} block={block} off={off} onPress={press} />)}

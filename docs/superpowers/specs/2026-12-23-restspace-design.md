@@ -1,6 +1,6 @@
 # Restspace: Gesamtplan
 
-Stand: 23.12.2026, freigegeben. Etappe 1 läuft auf dem iPhone. Etappe 3 wurde auf Wunsch vorgezogen und ist gebaut, auf dem iPhone noch zu testen. Aus Etappe 2 sind „Wut wegwerfen“ und der Schrittzähler gebaut, er zählt bei Zügig gehen, Langsam gehen und Raus ans Licht, ohne Schrittziel. Dazu drei Karten zum Mitmachen: „Kiesel streicheln“ (nervös), „Lichter anmachen“ (niedergeschlagen) und „Wörter mischen“ (schlaflos). Keine davon hat ein Ziel oder speichert etwas.
+Stand: 23.12.2026, freigegeben. Etappe 1 läuft auf dem iPhone. Etappe 3 wurde auf Wunsch vorgezogen und ist gebaut, auf dem iPhone noch zu testen. Aus Etappe 2 sind „Wut wegwerfen“ und der Schrittzähler gebaut, er zählt bei Zügig gehen, Langsam gehen und Raus ans Licht, ohne Schrittziel. Dazu drei Karten zum Mitmachen: „Kiesel streicheln“ (nervös), „Lichter ausknipsen“ (niedergeschlagen) und „Wörter mischen“ (schlaflos). Keine davon hat ein Ziel oder speichert etwas.
 Aussehen: `docs/design/README.md`. Übungen: `docs/exercises/sammlung.md`.
 
 ## Ziel
@@ -28,7 +28,7 @@ Jede Etappe endet mit einem Test auf dem iPhone. Erst danach beginnt die nächst
 | Etappe | Inhalt |
 |---|---|
 | 1 Kern | Start, Regler, Karten, Atmen mit Vibration, Panik mit Atmen |
-| 2 Mitmachen | Schrittzähler beim Gehen, Lichter anmachen, Kiesel streicheln, Wut wegwerfen, Blasen drücken, Wörter mischen, „Etwas anderes“ auf der Panikseite |
+| 2 Mitmachen | Schrittzähler beim Gehen, Lichter ausknipsen, Kiesel streicheln, Wut wegwerfen, Blasen drücken, Wörter mischen, „Etwas anderes“ auf der Panikseite |
 | 3 Eigenes | Journal, Beruhigende Worte (auch auf der Panikseite), Einstellungen, Face ID |
 | 4 Extras | Steine stapeln, kurze Texte, Hilfe am Telefon |
 

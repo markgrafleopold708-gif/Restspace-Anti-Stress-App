@@ -1095,7 +1095,7 @@ RRRRR
 
 def lichter():
     b = Bild()
-    for x, hoch, an in [(0, 3, 'YnY YYn YnY'), (27, 7, 'nYn Ynn YYn')]:   # zwei Häuser, manche Fenster schon hell
+    for x, hoch, an in [(0, 3, 'nnn Ynn nnn'), (27, 7, 'nnY nnn nYn')]:   # zwei Häuser, die meisten Fenster schon dunkel
         b.r(x, hoch + 3, x + 12, 34, 'u')
         for i in range(3):
             b.r(x + 5 - 2 * i, hoch + i, x + 7 + 2 * i, hoch + i, 'b')

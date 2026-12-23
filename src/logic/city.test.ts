@@ -2,15 +2,15 @@ import { blockFor, CITY, lineFor, toggle, warmth } from './city';
 
 const ALL = CITY.fenster.length;
 
-test('Fenster gehen an und wieder aus', () => {
+test('Fenster gehen aus und wieder an', () => {
   expect(toggle([], 3)).toEqual([3]);
   expect(toggle([3, 5], 3)).toEqual([5]);
 });
 
-test('mit jedem Licht wird es wärmer, das erste merkt man deutlich', () => {
+test('mit jedem Licht, das ausgeht, wird es dunkler, das erste merkt man deutlich', () => {
   const steps = Array.from({ length: ALL + 1 }, (_, i) => warmth(i, ALL));
   expect(steps[0]).toBe(0);
-  expect(steps[1]).toBeGreaterThan(0.15);
+  expect(steps[ALL - 1]).toBeLessThan(0.85);
   expect(steps[ALL]).toBe(1);
   steps.forEach((s, i) => { if (i) expect(s).toBeGreaterThan(steps[i - 1]); });
 });
