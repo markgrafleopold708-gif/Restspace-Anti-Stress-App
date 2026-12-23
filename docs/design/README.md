@@ -74,3 +74,14 @@ Dateien: `panik.html` (läuft), `panik.png`.
 - „Hilfe am Telefon“ ist vorerst nur ein Vermerk ohne Funktion. Nummern kommen später und werden vorher geprüft.
 
 Offen: Inhalt von Lesen und Fidget, Hinweis für Situationen im Auto.
+
+## Einstellungen
+
+Dateien: `einstellungen.html`, `einstellungen.png`. Schalter und Dauer lassen sich bedienen, wirken im Entwurf aber noch nicht.
+
+- Atmen: Dauer 1, 3 oder 5 Minuten (Standard 3), Vibration im Atemtakt an oder aus.
+- Journal: Sperre mit Face ID, zuerst aus.
+- Restspace: Quellen der Übungen, alle Daten löschen (mit Rückfrage).
+- „Deine Daten bleiben auf deinem iPhone.“ ist eine Vorgabe für den Bau: kein Konto, kein Server. iCloud-Backups vor dem Bau klären, sonst den Satz anpassen.
+
+Bewusst nicht dabei: Erinnerungen, Konto, Farbauswahl. Später: Hilfe am Telefon.
