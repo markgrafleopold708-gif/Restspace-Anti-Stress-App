@@ -12,6 +12,7 @@ F = {**{k: '#%02x%02x%02x' % v for k, v in GRAU.items()},
      'g': '#5b7a68', 'G': '#8fb39d',                       # grün
      'r': '#8a5a49', 'R': '#c98a6f',                       # rotbraun
      'b': '#5d7d99', 'B': '#93b4d1',                       # blau
+     'u': '#2b3d4e', 'k': '#141e27',                       # Häuser bei Nacht
      'v': '#6d6390', 'V': '#9a8fc0', 'n': '#352f47',       # lila
      'Y': '#d9b566', 'y': '#a8823f', 'P': '#b98484'}       # gelb, Backen
 
@@ -1065,11 +1066,99 @@ DhhhhhhhMMM
     return b
 
 
+def streicheln():
+    b = Bild().kiesel(ZU + LACHT + BACKEN, dy=0)
+    b.art(17, 1, """
+...........DWWW.
+..........DWWWW.
+.......DDDWWWWD.
+....DDDhhhhWWD..
+..DDhhhhhhhhD...
+.DhhhhhhhhhhD...
+.DhhhDhhhhhhD...
+DhhhDhhhDhhD....
+DhhDhhhDhhhD....
+.DDDhhDDhhD.....
+....DD..DD......
+""")
+    for x, y in [(6, 9), (4, 12), (3, 16)]:
+        b.r(x, y, x + 1, y, 'W').p(x - 1, y + 1, 'W')
+    b.art(34, 15, """
+.R.R.
+RRRRR
+RRRRR
+.RRR.
+..R..
+""")
+    return b
+
+
+def lichter():
+    b = Bild()
+    for x, hoch, an in [(0, 3, 'YnY YYn YnY'), (27, 7, 'nYn Ynn YYn')]:   # zwei Häuser, manche Fenster schon hell
+        b.r(x, hoch + 3, x + 12, 34, 'u')
+        for i in range(3):
+            b.r(x + 5 - 2 * i, hoch + i, x + 7 + 2 * i, hoch + i, 'b')
+        for j, reihe in enumerate(an.split()):
+            for i, c in enumerate(reihe):
+                b.r(x + 1 + 4 * i, hoch + 5 + 6 * j, x + 3 + 4 * i, hoch + 8 + 6 * j, 'Y' if c == 'Y' else 'k')
+    b.kiesel(blick(1, -2) + LACHT)
+    b.r(36, 12, 38, 15, 'Y')
+    b.art(30, 14, """
+......HH.
+.....HHH.
+....MMM..
+...MMM...
+..MMM....
+.MMM.....
+MMM......
+DD.......
+""")
+    return b
+
+
+def woerter():
+    b = Bild()
+    b.liegt(6, 20)
+    for x, y, c in both(dots((3, 0), (4, 1), (5, 1), (6, 0))):
+        b.p(x + 8, y + 27, 'K')
+    b.art(1, 5, """
+...rrr...
+.rRrrrRr.
+rrrrRrrrr
+rRrrrrrRr
+...www...
+...www...
+..wwwww..
+""")
+    b.art(14, 0, """
+.....W....
+....WW.B..
+...WWW.BB.
+..WWWW.BBB
+.WWWWW.BBB
+.....W....
+bbbbbbbbbb
+.bbbbbbbb.
+""")
+    b.art(28, 6, """
+....VV....
+..VVVVVV..
+V.VVVVVV.V
+VVVVVVVVV.
+.VVVVVVV..
+..VVVVV...
+..vvvvv...
+""")
+    b.p(10, 15, 'v').p(12, 18, 'v').p(19, 12, 'v').p(19, 16, 'v').p(29, 16, 'v').p(27, 18, 'v')
+    return b
+
+
 KARTEN = {f.__name__: f for f in (
     ausatmen, tiere, farbe, faeuste, schmetterling, summen, schuh, fingertango, ohren, fingerbruecke, gehen, schuetteln, wand, loewe,
     trommel, apfelernte, wut, zaehlen, zehnjahre, schultern, tisch, anderehand, muenzturm, runde, strecken, baumeln, lied, handinhand,
     darfschwer, morgenklein, gesicht, warmehaende, licht, oper, federn, wach, geraeusch, augen, kopf, grille, falschherum, stirn,
-    aufstehen, sohlen)}
+    aufstehen, sohlen, streicheln, lichter, woerter)}
 KARTEN['blick'], KARTEN['bett'] = blick_weit, bett_machen
 
 if __name__ == '__main__':
