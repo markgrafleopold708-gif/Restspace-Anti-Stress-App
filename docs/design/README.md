@@ -11,6 +11,8 @@ Dunkel, gedämpft, erdig. Kiesel steht in kleinen Pixel-Szenen. Vorlage: `starts
 | Extreme Panik (Beere) | #7d3346 | #99485c | – |
 
 Hintergrund #141816, Text #ece8df, Nebentext #a8aca4, Journal-Knopf #202623.
+Schriftzug: Jersey 10, 40 px, #ece8df, darauf sitzt Kiesel (`kiesel/sitzt.png`, 56 px).
+Einstellungen: Symbol 32 px, Tippfläche 48 px, oben rechts.
 Überschrift: Jersey 10, 50 px, weiß, 2 px schwarze Umrandung, mittig in zwei Zeilen.
 Knöpfe: Jersey 10, 22 px (Panik 34 px, Journal 27 px), weiß, 1 px schwarze Umrandung.
 Übrige Texte: abgerundete Systemschrift des iPhones.
