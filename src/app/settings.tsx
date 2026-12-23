@@ -49,7 +49,7 @@ export default function SettingsPage() {
         </Group>
         <Group title="Restspace">
           <Row title="Woher die Übungen kommen" onPress={() => go('/sources')} />
-          <Row line title="Alle Daten löschen" onPress={() => confirmDelete('Alle Daten löschen?', 'Dein Journal, deine Sätze und deine Einstellungen werden gelöscht. Das lässt sich nicht rückgängig machen.', deleteEverything)} />
+          <Row line title="Alle Daten löschen" onPress={() => confirmDelete('Alle Daten löschen?', 'Dein Journal, deine Sätze, dein Garten und deine Einstellungen werden gelöscht. Das lässt sich nicht rückgängig machen.', deleteEverything)} />
         </Group>
         <View style={styles.foot}>
           <Kiesel pose="neutral" size={56} />

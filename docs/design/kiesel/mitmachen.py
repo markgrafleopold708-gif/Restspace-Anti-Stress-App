@@ -708,9 +708,9 @@ if __name__ == '__main__':
     (ZIEL / 'steine.json').write_text(json.dumps([[b, h] for b, h, _ in STEINE], separators=(',', ':')) + '\n')
     for n in BLUETEN:
         for i in range(5):
-            speichern(pflanze(n, i), f'blume-{n}-{i}', 12)
-    speichern(kanne(False), 'kanne', 12)
-    speichern(kanne(True), 'kanne-giesst', 12)
+            speichern(pflanze(n, i), f'blume-{n}-{i}', 36 if i == 4 else 21)   # blüht im Garten ganz groß
+    speichern(kanne(False), 'kanne', 18)
+    speichern(kanne(True), 'kanne-giesst', 18)
     speichern(spur(), 'spur')
     for n, t in BLASE.items():
         speichern(blase(t), f'blase-{n}')

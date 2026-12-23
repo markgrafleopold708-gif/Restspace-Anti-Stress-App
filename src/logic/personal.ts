@@ -1,3 +1,4 @@
+import { EMPTY, type Garden } from './garden';
 import { createStore } from './store';
 
 export type Minutes = 1 | 3 | 5;
@@ -19,9 +20,13 @@ export const saveEntry = (entry: Entry) =>
 /** Wer einmal gewischt hat, braucht den kleinen Hinweis nicht mehr. */
 export const swiped = createStore('swiped', false);
 
+/** Der tägliche Garten. */
+export const garden = createStore<Garden>('garden', EMPTY, (saved) => ({ ...EMPTY, ...(saved as Partial<Garden>) }));
+
 export function deleteEverything() {
   journal.reset();
   words.reset();
   settings.reset();
   swiped.reset();
+  garden.reset();
 }

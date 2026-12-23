@@ -1,11 +1,14 @@
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Book, Gear } from '@/components/icons';
+import { Book, Flower, Gear } from '@/components/icons';
 import { Kiesel } from '@/components/kiesel';
 import { Headline, PixelText } from '@/components/pixel-text';
 import { Scene } from '@/components/scene';
 import { FEELINGS, type FeelingId } from '@/data/exercises';
 import { useGo } from '@/hooks/use-go';
+import { useToday } from '@/hooks/use-today';
+import { thirsty } from '@/logic/garden';
+import { garden } from '@/logic/personal';
 import { colors, palettes, panicButton, radius, spacing } from '@/theme';
 
 const BLOCKS: Record<FeelingId, React.ComponentProps<typeof Scene>['blocks']> = {
@@ -17,6 +20,8 @@ const BLOCKS: Record<FeelingId, React.ComponentProps<typeof Scene>['blocks']> = 
 
 export default function Start() {
   const go = useGo();
+  const today = useToday();
+  const dry = thirsty(garden.use(), today);
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const top = Math.max(insets.top, 20);
@@ -33,6 +38,9 @@ export default function Start() {
       <View style={styles.logo}>
         <PixelText size={40} color={colors.text}>Restspace</PixelText>
         <Kiesel pose="sitzt" size={56} style={styles.sitting} />
+        <Pressable role="button" aria-label="Garten" accessibilityHint={dry ? 'Heute ist noch nicht gegossen' : undefined} onPress={() => go('/garden')} style={({ pressed }) => [styles.flower, pressed && { opacity: 0.5 }]}>
+          <Flower thirsty={dry} />
+        </Pressable>
         <Pressable role="button" aria-label="Einstellungen" onPress={() => go('/settings')} style={({ pressed }) => [styles.gear, pressed && { opacity: 0.5 }]}>
           <Gear />
         </Pressable>
@@ -73,6 +81,7 @@ const styles = StyleSheet.create({
   scene: { borderRadius: radius.tile, borderCurve: 'continuous' },
   name: { position: 'absolute', left: 14, top: 12 },
   panic: { position: 'absolute', left: 144 },
+  flower: { position: 'absolute', left: -6, top: 0, width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   gear: { position: 'absolute', right: -8, top: 0, width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   journal: { marginTop: spacing.md + 6, borderRadius: radius.button, borderCurve: 'continuous', backgroundColor: colors.surface, flexDirection: 'row', gap: 12, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.75 },

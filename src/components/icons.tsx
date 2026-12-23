@@ -22,6 +22,22 @@ export const ArrowRight = () => (
   </Svg>
 );
 
+/** Pixelblume für den Garten. Der Tropfen heißt: Heute ist noch nicht gegossen. */
+export const Flower = ({ thirsty }: { thirsty: boolean }) => (
+  <Svg width={40} height={36} viewBox="0 0 20 18">
+    <Path fill="#e0a3a8" d="M6 2h4v3h3v4h-3v3h-4v-3h-3v-4h3z" />
+    <Path fill="#e3c27a" d="M6 5h4v4h-4z" />
+    <Path fill="#8fb39d" d="M7 12h2v6h-2zM9 14h2v-1h3v2h-2v1h-3zM7 16h-2v-1h-3v-2h2v1h3z" />
+    {thirsty && <Path fill="#93b4d1" d="M16 0h1v1h1v2h1v2h-1v1h-3v-1h-1v-2h1v-2h1z" />}
+  </Svg>
+);
+export const Drop = () => (
+  <Svg width={15} height={20} viewBox="0 0 6 8">
+    <Path fill="#93b4d1" d="M2 0h2v2h1v2h1v3h-1v1h-4v-1h-1v-3h1v-2h1z" />
+    <Path fill={colors.text} d="M1 5h1v1h-1z" />
+  </Svg>
+);
+
 const PIXELS = {
   plus: 'M3 0h2v8h-2zM0 3h8v2h-8z',
   check: 'M0 3h1v2h-1zM1 4h1v2h-1zM2 5h1v2h-1zM3 4h1v2h-1zM4 3h1v2h-1zM5 2h1v2h-1zM6 1h1v2h-1zM7 0h1v2h-1z',

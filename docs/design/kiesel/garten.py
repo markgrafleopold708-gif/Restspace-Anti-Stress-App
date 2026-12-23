@@ -41,16 +41,8 @@ def land(f):
                     p(x, grenzen[i], c)
                 if x % 4 == 1:
                     p(x, grenzen[i] + 1, c)
-    for _ in range(46):
-        x, y = rnd.randrange(BREIT), rnd.randrange(104, HOCH)
-        p(x, y, f['stern'] if y > 120 or x % 2 else f['wolkenrand'])
-    # Mond
-    for y in range(-6, 7):
-        for x in range(-6, 7):
-            if x * x + y * y <= 38:
-                p(72 + x, 111 + y, f['mondschatten'] if (x + 2) ** 2 + (y - 2) ** 2 > 40 or (x, y) in ((-1, 2), (0, 2), (2, -1), (-3, -2), (-2, -2), (-2, -3)) else f['mond'])
     # Wolken
-    for cx, cy, w in ((22, 117, 11), (55, 100, 9), (86, 101, 8)):
+    for cx, cy, w in ((22, 106, 11), (55, 100, 9), (86, 101, 8)):
         for dx, dy, l in ((-w, 0, 2 * w), (-w + 3, 1, 2 * w - 7), (-w + 6, 2, w), (-w + 8, 3, w - 5)):
             r(cx + dx, cy + dy, cx + dx + l, cy + dy, f['wolke'])
         for x in range(cx - w + 6, cx + 6):
@@ -125,6 +117,31 @@ def land(f):
     return im
 
 
+def mond(f):
+    im = Image.new('RGBA', (13, 13), (0, 0, 0, 0))
+    for y in range(-6, 7):
+        for x in range(-6, 7):
+            if x * x + y * y <= 38:
+                schatten = (x + 2) ** 2 + (y - 2) ** 2 > 40 or (x, y) in ((-1, 2), (0, 2), (2, -1), (-3, -2), (-2, -2), (-2, -3))
+                im.putpixel((6 + x, 6 - y), tuple(bytes.fromhex(f['mondschatten' if schatten else 'mond'][1:])) + (255,))
+    return im
+
+
+def strahlen():
+    """Lichtstrahlen beim Aufblühen, 96 x 80 Blöcke, der Mittelpunkt liegt unten in der Mitte."""
+    im = Image.new('RGBA', (96, 80), (0, 0, 0, 0))
+    for r in range(1, 12):
+        a = r * math.pi / 12
+        for d in range(22, 100):
+            b = 1 if d < 38 else 2 if d < 60 else 3
+            x0, y0 = int(48 + d * math.cos(a)) - b // 2, int(d * math.sin(a)) - b // 2
+            for x in range(x0, x0 + b):
+                for y in range(y0, y0 + b):
+                    if 0 <= x < 96 and 0 <= y < 80:
+                        im.putpixel((x, 79 - y), (255, 226, 154, max(0, 120 - d * 8 // 5)))
+    return im
+
+
 TUETEN = {'sonne': ('#3d5c74', '#54788f'), 'tulpe': ('#ddd2bb', '#efe7d6'), 'glocke': ('#8f6f3f', '#b98f52'), 'marge': ('#8a4a40', '#a9604f'), 'rose': ('#d3cbb9', '#ece5d5')}
 
 
@@ -175,8 +192,11 @@ def sichern(im, name, k):
 
 if __name__ == '__main__':
     ZIEL.mkdir(parents=True, exist_ok=True)
-    sichern(land(ABEND), 'abend', 10)
-    sichern(land(WARM), 'warm', 10)
+    sichern(land(ABEND), 'abend', 15)
+    sichern(land(WARM), 'warm', 15)
+    sichern(mond(ABEND), 'mond', 15)
+    sichern(mond(WARM), 'mond-warm', 15)
+    sichern(strahlen(), 'strahlen', 15)
     for n in TUETEN:
         sichern(tuete(n, False), f'tuete-{n}', 12)
         sichern(tuete(n, True), f'tuete-{n}-offen', 12)

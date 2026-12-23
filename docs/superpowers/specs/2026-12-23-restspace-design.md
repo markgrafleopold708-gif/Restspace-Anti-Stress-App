@@ -30,7 +30,7 @@ Jede Etappe endet mit einem Test auf dem iPhone. Erst danach beginnt die nächst
 | 1 Kern | Start, Regler, Karten, Atmen mit Vibration, Panik mit Atmen |
 | 2 Mitmachen | Schrittzähler beim Gehen, Lichter ausknipsen, Kiesel streicheln, Wut wegwerfen, Blasen drücken, Wörter mischen, „Etwas anderes“ auf der Panikseite |
 | 3 Eigenes | Journal, Beruhigende Worte (auch auf der Panikseite), Einstellungen, Face ID |
-| 4 Extras | Steine stapeln (gebaut), kurze Texte, Hilfe am Telefon |
+| 4 Extras | Steine stapeln (gebaut), täglicher Garten (gebaut), kurze Texte, Hilfe am Telefon |
 
 Knöpfe erscheinen erst, wenn etwas dahinter ist. In Etappe 1 fehlen also Journal, Einstellungen und „Etwas anderes“.
 Mitmach-Übungen tauchen bis Etappe 2 nicht in den Karten auf. Auf der Panikseite steht bis Etappe 3 ein fester Satz aus dem Entwurf.
@@ -96,3 +96,13 @@ Eine Übung enthält: Name, Kartentext, Gefühle, Bewegungsstufe, Kiesel-Pose, A
 ## Später
 
 Rechtliches für den App Store, Prüfung der Originalstudien, sobald die App Quellen nennt, Telefonnummern (einzeln geprüft), iCloud-Backup des Journals, Töne.
+
+## Täglicher Garten
+
+Blumen-Symbol oben links auf der Startseite. Ein Tropfen daran heißt: Heute ist noch etwas zu tun.
+
+- Samenpäckchen aussuchen (Sonnenblume, Tulpe, Glockenblume, Margerite, Rose), aufreißen, Samen streuen, Erde festklopfen, gießen (etwa 15 Sekunden halten).
+- Einmal gießen am Tag, nach vier Tagen blüht die Blume. Großer Moment mit „Gut gemacht!“, warmem Himmel und der stärksten Vibration.
+- Sanfte Serie: Verpasste Tage kosten nichts, nichts verwelkt, die Tage zählen weiter.
+- Fertige Blumen bleiben. Ab fünf Blumen wächst Kiesel eine auf dem Kopf.
+- Gespeichert wird nur auf dem iPhone. „Alle Daten löschen“ löscht auch den Garten.

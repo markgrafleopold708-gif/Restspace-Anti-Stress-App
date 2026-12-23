@@ -19,6 +19,7 @@ export default function Layout() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
         <Stack.Screen name="breathe" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="walk" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="garden" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="play/wut" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="play/streicheln" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="play/lichter" options={{ animation: 'fade', gestureEnabled: false }} />
