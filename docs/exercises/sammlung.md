@@ -1,6 +1,6 @@
 # Übungssammlung
 
-Stand: Vorschlag. Ersetzt die erste Auswahl für „Nervös“, deren Kartentexte weiter in `nervoes.md` stehen.
+Stand: als Grundlage freigegeben. Ersetzt die erste Auswahl für „Nervös“, deren Kartentexte weiter in `nervoes.md` stehen.
 
 **Maßstab:** Eine Übung muss sich gut anfühlen, sofort verständlich und harmlos sein. Sie muss nicht belegt sein. Die App verspricht dafür auch keine Wirkung.
 **Regel:** Nie mehr Bewegung als gewählt. Beim Weiterwischen kommen höchstens ruhigere Übungen.
