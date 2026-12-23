@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Restspace",
+    "slug": "restspace",
+    "version": "0.1.0",
+    "scheme": "restspace",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#141816",
+    "ios": {
+      "supportsTablet": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#141816",
+          "image": "./assets/kiesel/neutral.png",
+          "imageWidth": 160
+        }
+      ]
+    ]
+  }
+}

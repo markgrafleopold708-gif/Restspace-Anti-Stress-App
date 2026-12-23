@@ -1,0 +1,49 @@
+# Restspace
+
+Eine ruhige Anti-Stress-App fürs iPhone, mit Kiesel. Stand: Etappe 1.
+
+## Auf dem iPhone testen
+
+Du brauchst: Expo Go aus dem App Store, Node.js 24 (oder 22 ab Version 22.13) und Git auf dem Rechner. iPhone und Rechner sind im selben WLAN.
+
+1. Einmal herunterladen:
+
+   ```bash
+   git clone -b claude/epic-edison-xbg1ma https://github.com/markgrafleopold708-gif/Restspace-Anti-Stress-App.git
+   ```
+
+2. In den Ordner wechseln:
+
+   ```bash
+   cd Restspace-Anti-Stress-App
+   ```
+
+3. Bausteine installieren, dauert beim ersten Mal ein paar Minuten:
+
+   ```bash
+   npm install
+   ```
+
+4. Starten:
+
+   ```bash
+   npx expo start
+   ```
+
+5. Den QR-Code im Terminal mit der iPhone-Kamera scannen. Expo Go öffnet sich.
+
+Neuen Stand holen: `git pull`, dann `npm install` und `npx expo start`.
+
+Findet das iPhone den Rechner nicht, blockiert meist die Firewall Port 8081 oder das WLAN trennt die Geräte (Gastnetz).
+Spürst du keine Vibration: In den iPhone-Einstellungen unter „Töne & Haptik“ die Systemhaptik einschalten und den Stromsparmodus ausschalten.
+
+## Aufbau
+
+- `src/data/exercises.ts`: alle Übungen
+- `src/logic/`: Kartenwahl und Atemtakt, mit Tests
+- `src/components/`, `src/app/`: Bausteine und Seiten
+- `docs/`: Plan, Design, Übungssammlung
+
+Prüfen: `npm test` und `npm run typecheck`
+
+Schrift: Jersey 10, SIL Open Font License 1.1 (`docs/design/schrift/`).

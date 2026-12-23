@@ -34,6 +34,7 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 | gar nicht | Wut wegwerfen ★ | Aufschreiben, zerknüllen, in den Papierkorb werfen. Wird nicht gespeichert. |
 | gar nicht | Rückwärts zählen | Von 100 immer 7 abziehen. |
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen. |
+| gar nicht | Kiefer lockern | Zähne auseinander, Zunge und Stirn weich. Beim Bau ergänzt, noch nicht freigegeben. |
 | leicht | Schultern fallen lassen | Hochziehen, halten, fallen lassen. |
 | leicht | Kalte Hände | Kühles Wasser über Hände und Handgelenke. |
 | leicht | Hände auf den Tisch | Handflächen flach auflegen, Finger lang machen, Druck spüren. |
@@ -101,4 +102,4 @@ Bisher nur Suchzusammenfassungen gelesen, keine Volltexte.
 - Placebo ohne Täuschung, kleine Studien mit teils guter Wirkung: https://pmc.ncbi.nlm.nih.gov/articles/PMC8072693/
 - Nicht verwenden: Brooks 2016 zu Ritualen, dazu gibt es einen Rückzugshinweis.
 
-Eigene Ideen ohne Quelle: Kiesel streicheln, Kissen umdrehen, Hände auf den Tisch, Groß strecken, Tiere von A bis Z.
+Eigene Ideen ohne Quelle: Kiefer lockern, Kiesel streicheln, Kissen umdrehen, Hände auf den Tisch, Groß strecken, Tiere von A bis Z.
