@@ -6,6 +6,8 @@ import { colors, spacing, type } from '@/theme';
 
 const SOURCES = [
   { name: 'Lang ausatmen', from: 'Überblick zu Atemübungen, 2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/' },
+  { name: 'Strohhalm-Atmen', from: 'Body2Brain, Claudia Croos-Müller', url: 'https://inter-action.de/wp-content/uploads/2021/01/Body2Brain-Uebungen.pdf' },
+  { name: 'Schlafen wie Soldaten', from: 'Cleveland Clinic, Englisch', url: 'https://health.clevelandclinic.org/military-sleep-method' },
   { name: 'Übungen bei Wut', from: 'aponet.de', url: 'https://www.aponet.de/artikel/wuetend-besser-tief-durchatmen-als-dampf-ablassen-30191' },
   { name: 'Fäuste ballen', from: 'Überblick zu Muskelentspannung, 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10844009/' },
   { name: 'Leise summen', from: 'PubMed Central', url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10182780/' },

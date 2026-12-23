@@ -28,6 +28,7 @@ const PAIN = 'Lass es aus, wenn dir etwas wehtut.';
 // Quellen und Begründungen: docs/exercises/sammlung.md
 export const EXERCISES: Exercise[] = [
   { id: 'ausatmen', name: 'Lang ausatmen', text: 'Atme ruhig ein und dann länger wieder aus. Kiesel gibt den Takt vor.', feelings: ['nervoes', 'wuetend', 'schlaflos'], movement: 0, kind: 'timed' },
+  { id: 'strohhalm', name: 'Strohhalm-Atmen', text: 'Saug langsam Luft ein, wie durch einen Strohhalm. Dann lass sie locker wieder raus.', feelings: ['nervoes'], movement: 0, kind: 'play', safety: 'Wird dir schwindlig, atme normal weiter.' },
   { id: 'streicheln', name: 'Kiesel streicheln', text: 'Fahr langsam mit dem Finger über den Stein. Kiesel mag das.', feelings: ['nervoes'], movement: 0, kind: 'play' },
   { id: 'blasen', name: 'Blasen drücken', text: 'Eine ganze Folie voller Blasen. Drück sie platt, eine nach der anderen.', feelings: ['nervoes'], movement: 0, kind: 'play' },
   { id: 'tiere', name: 'Tiere-ABC', text: 'Such zu jedem Buchstaben ein Tier: Affe, Biber, Chamäleon … Bei X darfst du schummeln.', feelings: ['nervoes'], movement: 0, kind: 'read' },
@@ -71,6 +72,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'federn', name: 'Federnder Gang', text: 'Geh eine Runde durchs Zimmer, schwing die Arme und federe bei jedem Schritt. Klein anfangen reicht.', feelings: ['niedergeschlagen'], movement: 2, kind: 'read' },
 
   { id: 'woerter', name: 'Wörter mischen', text: 'Im Dunkeln kommt ein Ding nach dem anderen. Stell sie dir einfach kurz vor.', feelings: ['schlaflos'], movement: 0, kind: 'play' },
+  { id: 'soldat', name: 'Schlafen wie Soldaten', text: 'Leg dich hin. Werde Stück für Stück weich, atme lang aus und treib in Gedanken über einen stillen See.', feelings: ['schlaflos'], movement: 0, kind: 'play' },
   { id: 'wach', name: 'Wach bleiben dürfen', text: 'Du musst jetzt nicht einschlafen. Lass die Augen offen und ruh dich einfach nur aus.', feelings: ['schlaflos'], movement: 0, kind: 'read' },
   { id: 'geraeusch', name: 'Leisestes Geräusch', text: 'Such mit den Ohren das leiseste Geräusch. Dann such eins, das noch weiter weg ist.', feelings: ['schlaflos'], movement: 0, kind: 'read' },
   { id: 'augen', name: 'Kleine Augenkreise', text: 'Mal mit geschlossenen Augen ein paar winzige, langsame Kreise. Danach ruhen die Augen einfach.', feelings: ['schlaflos'], movement: 0, kind: 'read', safety: 'Hör auf, wenn dir schwindlig wird.' },

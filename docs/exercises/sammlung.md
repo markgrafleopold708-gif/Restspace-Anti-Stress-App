@@ -14,6 +14,7 @@ Stand: 23.12.2026 neu sortiert, 12 Karten raus und 27 neue rein. Ersetzt die ers
 | Bewegung | Übung | Was du tust |
 |---|---|---|
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen. |
+| gar nicht | Strohhalm-Atmen ★ | Ein einziger Durchgang: langsam einsaugen wie durch einen dicken Strohhalm, dann locker ausschnauben. Kiesel macht es mit Strohhalm vor und wird dabei runder. |
 | gar nicht | Kiesel streicheln ★ | Fahr langsam mit dem Finger über den Stein. Er lehnt sich an, macht die Augen zu und das Handy vibriert sanft mit. |
 | gar nicht | Blasen drücken ★ | Luftpolsterfolie zum Plattdrücken, jede Blase knackt in der Hand. Ist die Folie platt, kommt eine neue. |
 | gar nicht | Tiere von A bis Z | Zu jedem Buchstaben ein Tier finden. |
@@ -72,6 +73,7 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 | Bewegung | Übung | Was du tust |
 |---|---|---|
 | gar nicht | Wörter mischen ★ | Fast schwarzer Bildschirm. Alle neun Sekunden kommt ein anderes Ding, das nichts mit dem davor zu tun hat. Nach 30 Dingen ist Schluss, dann darf sich das Handy sperren. |
+| gar nicht | Schlafen wie Soldaten ★ | Ein Durchgang, gut zwei Minuten: Gesicht, Schultern und Arme, vier ruhige Atemzüge, Beine, dann ein Kanu auf einem stillen See. Kiesel liegt mit Helm im Kanu. |
 | gar nicht | Wach bleiben dürfen | Augen offen lassen und nicht einschlafen müssen. |
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen, Bildschirm ganz dunkel. |
 | leicht | Kopf ausleeren | Aufschreiben, was morgen dran ist. Dann ist es notiert. |
@@ -103,7 +105,12 @@ Kein Boxen, Schreien oder Joggen: Eine Auswertung von 154 Studien fand, dass „
 
 ## Woher die Ideen kommen
 
-Bisher nur Suchzusammenfassungen gelesen, keine Volltexte.
+Selbst gelesen:
+
+- Strohhalm-Atmen (Body2Brain, Croos-Müller): einsaugen durch gerundete Lippen, https://inter-action.de/wp-content/uploads/2021/01/Body2Brain-Uebungen.pdf Das lockere Ausschnauben danach nennt sie hier: https://www.thzm.de/wp-content/uploads/2020/12/THZM_Interview_Claudia-Croos_Mu%CC%88ller_2020.pdf
+- Schlafen wie Soldaten: Zur Methode selbst gibt es keine Studien, die einzelnen Teile gelten als entspannend. „In zwei Minuten einschlafen“ versprechen wir deshalb nicht. https://health.clevelandclinic.org/military-sleep-method
+
+Vom Rest bisher nur Suchzusammenfassungen gelesen, keine Volltexte.
 
 - Wut, „Dampf ablassen“: https://www.aponet.de/artikel/wuetend-besser-tief-durchatmen-als-dampf-ablassen-30191
 - Wut wegwerfen, zwei Versuche mit 98 Personen, echtes Papier: https://www.nature.com/articles/s41598-024-57916-z

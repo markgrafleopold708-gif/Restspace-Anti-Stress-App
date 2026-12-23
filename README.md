@@ -1,6 +1,6 @@
 # Restspace
 
-Eine ruhige Anti-Stress-App fürs iPhone, mit Kiesel. Stand: Etappen 1 und 3 (Journal, Beruhigende Worte, Einstellungen), aus Etappe 2 „Wut wegwerfen“, „Kiesel streicheln“, „Lichter ausknipsen“, „Wörter mischen“, „Blasen drücken“, „Steine stapeln“ und der Schrittzähler, dazu der tägliche Garten.
+Eine ruhige Anti-Stress-App fürs iPhone, mit Kiesel. Stand: Etappen 1 und 3 (Journal, Beruhigende Worte, Einstellungen), aus Etappe 2 „Wut wegwerfen“, „Kiesel streicheln“, „Lichter ausknipsen“, „Wörter mischen“, „Blasen drücken“, „Steine stapeln“, „Strohhalm-Atmen“, „Schlafen wie Soldaten“ und der Schrittzähler, dazu der tägliche Garten.
 
 ## Auf dem iPhone testen
 
