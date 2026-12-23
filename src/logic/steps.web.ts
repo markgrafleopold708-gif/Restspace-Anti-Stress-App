@@ -1,13 +1,13 @@
 import type { StepAccess } from './steps';
 
 // Im Browser gibt es keinen Schrittzähler. Zum Ausprobieren lassen sich Schritte vorgeben:
-// globalThis.testSteps = 0, dann dispatchEvent(new CustomEvent('steps', { detail: 12 }))
-const test = globalThis as { testSteps?: number };
+// globalThis.testPocket = 0 (Schritte in der Tasche), dann dispatchEvent(new CustomEvent('steps', { detail: 1 }))
+const test = globalThis as { testPocket?: number };
 
-export const askForSteps = async (): Promise<StepAccess> => (test.testSteps === undefined ? 'none' : 'on');
+export const askForSteps = async (): Promise<StepAccess> => (test.testPocket === undefined ? 'none' : 'on');
 export function watchSteps(onSteps: (steps: number) => void): () => void {
-  const listen = (e: Event) => { test.testSteps = (e as CustomEvent<number>).detail; onSteps(test.testSteps); };
+  const listen = (e: Event) => onSteps((e as CustomEvent<number>).detail);
   addEventListener('steps', listen);
   return () => removeEventListener('steps', listen);
 }
-export const stepsSince = async (_start: number): Promise<number> => test.testSteps ?? 0;
+export const stepsBetween = async (_from: number, _to: number): Promise<number> => test.testPocket ?? 0;

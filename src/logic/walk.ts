@@ -1,13 +1,13 @@
 /**
- * Kiesel holt gemeldete Schritte in ruhigem Tempo auf, denn sie kommen in Schüben.
- * War das Handy länger in der Tasche, springt er bis kurz vor den neuen Stand.
+ * Kiesel folgt jedem Schritt weich und kommt gleich danach zum Stehen.
+ * War das Handy in der Tasche, springt er bis kurz vor den neuen Stand.
  */
-export function catchUp(shown: number, target: number, seconds: number): number {
+export function follow(shown: number, target: number, seconds: number): number {
   'worklet';
   const lag = target - shown;
-  if (lag <= 0) return shown;
-  if (lag > 30) return target - 12;
-  return Math.min(target, shown + Math.min(4, Math.max(1, lag / 2.5)) * seconds);
+  if (lag <= 0.01) return target;
+  if (lag > 8) return target - 4;
+  return target - lag * Math.exp(-seconds / 0.25);
 }
 
 export const withDots = (n: number): string => String(n).replace(/\B(?=(\d{3})+$)/g, '.');

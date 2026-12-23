@@ -1,17 +1,16 @@
 import { useKeepAwake } from 'expo-keep-awake';
 import { Redirect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, AppState, Image, Linking, Pressable, StyleSheet, Text, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
-import Animated, { useAnimatedReaction, useAnimatedStyle, useFrameCallback, useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
+import Animated, { useAnimatedStyle, useFrameCallback, useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { Button } from '@/components/button';
 import { Kiesel } from '@/components/kiesel';
 import { usePagePadding } from '@/components/page';
 import { PixelText } from '@/components/pixel-text';
 import { Scene } from '@/components/scene';
 import { goBack } from '@/components/top-bar';
-import { askForSteps, stepsSince, watchSteps, type StepAccess } from '@/logic/steps';
-import { catchUp, farewell, withDots } from '@/logic/walk';
+import { askForSteps, stepsBetween, watchSteps, type StepAccess } from '@/logic/steps';
+import { follow, farewell, withDots } from '@/logic/walk';
 import { palettes, type, type SceneId } from '@/theme';
 
 const BLOCK = 5;
@@ -81,69 +80,84 @@ function Together({ walk }: { walk: Walk }) {
   const { top, bottom } = usePagePadding();
   const reduced = useReducedMotion();
   const [access, setAccess] = useState<StepAccess | 'asking'>('asking');
-  const [start, setStart] = useState(() => Date.now());
-  const [count, setCount] = useState(0); // was gerade zu sehen ist
-  const [total, setTotal] = useState(0); // was das iPhone gemeldet hat
+  const [count, setCount] = useState(0);
   const [done, setDone] = useState(false);
   const target = useSharedValue(0);
   const shown = useSharedValue(0);
+  const round = useRef(0); // welche Runde gerade läuft, damit nichts aus der letzten nachkommt
+  const away = useRef<number | null>(null); // seit wann der Bildschirm aus ist
   const counting = access === 'on';
 
-  const report = useCallback((steps: number) => {
-    target.set(Math.max(target.get(), steps));
-    setTotal((t) => Math.max(t, steps));
+  const add = useCallback((steps: number) => {
+    target.set(target.get() + steps);
+    setCount((n) => n + steps);
   }, [target]);
 
   useEffect(() => { askForSteps().then(setAccess); }, []);
+  // Solange die App offen ist, erkennt sie jeden Schritt selbst und sofort.
   useEffect(() => {
     if (!counting || done) return;
-    return watchSteps(report);
-  }, [counting, done, report, start]);
-  // Zurück aus der Tasche oder aus den Einstellungen: nachsehen, was sich getan hat.
+    return watchSteps((steps) => { if (away.current === null) add(steps); });
+  }, [add, counting, done]);
+  // Ist der Bildschirm aus, zählt das iPhone. Danach kommen genau diese Schritte dazu.
   useEffect(() => {
-    let current = true;
     const sub = AppState.addEventListener('change', (s) => {
-      if (s !== 'active' || done) return;
-      if (counting) stepsSince(start).then((n) => { if (current) report(n); });
-      else if (access === 'denied') askForSteps().then((a) => { if (current) setAccess(a); });
+      if (s === 'background') away.current ??= Date.now();
+      if (s !== 'active') return;
+      const from = away.current;
+      const to = Date.now();
+      away.current = null;
+      if (access === 'denied') askForSteps().then(setAccess);
+      if (!counting || done || from === null) return;
+      const now = round.current;
+      let known = 0;
+      const fetch = async () => {
+        const steps = await stepsBetween(from, to);
+        if (round.current !== now || steps <= known) return;
+        add(steps - known);
+        known = steps;
+      };
+      fetch();
+      setTimeout(fetch, 3000); // die letzten Schritte aus der Tasche meldet das iPhone etwas später
     });
-    return () => { current = false; sub.remove(); };
-  }, [access, counting, done, report, start]);
+    return () => sub.remove();
+  }, [access, add, counting, done]);
 
   const { pace } = walk;
+  const pacer = useSharedValue(0);
   const clock = useFrameCallback((frame) => {
     'worklet';
     const seconds = Math.min(100, frame.timeSincePreviousFrame ?? 0) / 1000;
-    if (counting) shown.set(catchUp(shown.get(), target.get(), seconds));
-    else shown.set(shown.get() + pace * seconds);
+    if (!counting) {
+      pacer.set(pacer.get() + pace * seconds);
+      target.set(Math.floor(pacer.get()));
+    }
+    const next = follow(shown.get(), target.get(), seconds);
+    if (next !== shown.get()) shown.set(next);
   }, false);
-  const walking = !done && access !== 'asking';
+  const walking = access !== 'asking' && (counting || !done);
   useEffect(() => { clock.setActive(walking); return () => clock.setActive(false); }, [clock, walking]);
-  useAnimatedReaction(() => Math.floor(shown.get()), (is, was) => { if (counting && is !== was) scheduleOnRN(setCount, is); }, [counting]);
 
-  const finish = () => {
-    setDone(true);
-    if (counting) stepsSince(start).then(report); // die letzten Schritte kommen sonst zu spät
-  };
   const again = () => {
+    round.current++;
     target.set(0);
     shown.set(0);
+    pacer.set(0);
     setCount(0);
-    setTotal(0);
-    setStart(Date.now());
     setDone(false);
   };
 
   const still = useSharedValue(0);
   const scenery = reduced ? still : shown;
-  const one = useAnimatedStyle(() => ({ opacity: !done && Math.floor(scenery.get()) % 2 === 1 ? 1 : 0 }), [done, scenery]);
-  const two = useAnimatedStyle(() => ({ opacity: !done && Math.floor(scenery.get()) % 2 === 0 ? 1 : 0 }), [done, scenery]);
+  // Bei jedem Schritt macht Kiesel die Beine auf und gleich wieder zu. Ohne neuen Schritt steht er.
+  const one = useAnimatedStyle(() => ({ opacity: !done && !reduced && target.get() - shown.get() > 0.35 ? 1 : 0 }), [done, reduced]);
+  const two = useAnimatedStyle(() => ({ opacity: !done && (reduced || target.get() - shown.get() <= 0.35) ? 1 : 0 }), [done, reduced]);
   // Die Sonne steigt mit jedem Schritt ein wenig, nach 200 steht sie ganz oben.
   const sun = useAnimatedStyle(() => ({ transform: [{ translateY: (1 - Math.min(1, shown.get() / 200)) * 100 }] }));
 
   const numbers = counting && count > 0;
   const title = done ? 'Geschafft' : numbers ? withDots(count) : walk.title;
-  const text = done ? farewell(total)
+  const text = done ? farewell(count)
     : access === 'denied' ? 'Kiesel darf deine Schritte nicht zählen. Zusammen gehen könnt ihr trotzdem.'
     : numbers ? (count === 1 ? 'Schritt mit Kiesel' : 'Schritte mit Kiesel')
     : walk.hint;
@@ -167,7 +181,6 @@ function Together({ walk }: { walk: Walk }) {
       <View style={[styles.words, { top: top + 44 }]}>
         <PixelText size={numbers && !done ? 96 : 56} align="center" heading>{title}</PixelText>
         <Text style={[type.card, styles.line]}>{text}</Text>
-        {counting && !done && count === 0 && <Text style={[type.small, styles.line]}>Die Zahl kommt nach ein paar Schritten.</Text>}
         {access === 'denied' && !done && (
           <Pressable role="button" onPress={() => { Linking.openSettings(); }} style={({ pressed }) => [styles.link, pressed && { opacity: 0.6 }]}>
             <Text style={type.action}>In den Einstellungen erlauben</Text>
@@ -176,7 +189,7 @@ function Together({ walk }: { walk: Walk }) {
       </View>
       <View style={[styles.buttons, { bottom }]}>
         {done && <Button title="Noch mal" color={palette.sky} onPress={again} style={{ flex: 1 }} />}
-        <Button title={done ? 'Fertig' : 'Beenden'} color={palette.sky} onPress={done ? goBack : finish} style={{ flex: 1 }} />
+        <Button title={done ? 'Fertig' : 'Beenden'} color={palette.sky} onPress={done ? goBack : () => setDone(true)} style={{ flex: 1 }} />
       </View>
     </Scene>
   );
