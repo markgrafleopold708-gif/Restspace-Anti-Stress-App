@@ -30,7 +30,7 @@ Vorlagen: `uebungskarte.html` (zum Wischen) und `uebungskarte-bauplan.png`. Die 
 - Sichtbar: Szene mit Kiesel, Name (höchstens drei Wörter), kurze Anleitung.
 - "Los geht's" gibt es nur bei Übungen mit Zeit, zum Beispiel Atemübungen. Sonst ist die Karte selbst die Anleitung.
 - Nur gespeichert, nicht sichtbar: Gefühle, Bewegungsstufe, Haltung, Auffälligkeit, wann nicht geeignet, Takt und Dauer bei Zeitübungen, Beleg.
-- Wischen nach links oder rechts oder "Andere Übung" bedeutet "gerade nicht": Die Karte wandert nach hinten.
+- Wischen nach links oder rechts bedeutet "gerade nicht": Die Karte wandert nach hinten. Unten schauen bis zu drei echte Karten heraus, mit gleichem Rand in der Bodenfarbe des Gefühls. Der Knopf "Andere Übung" ist entfallen (Bild noch vom alten Stand).
 
 ## Atemübung
 

@@ -38,6 +38,7 @@ test('Alle gelöschten Sätze bleiben gelöscht, Alle Daten löschen räumt ganz
   expect(app.words.get()).toEqual([]);
   app.saveEntry(entry('a', 1));
   app.change({ minutes: 1 });
+  app.swiped.set(true);
   app.deleteEverything();
   expect(mockDisk.size).toBe(0);
   expect(app.journal.get()).toEqual([]);

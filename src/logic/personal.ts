@@ -16,8 +16,12 @@ export const removeEntry = (id: string) => journal.set(journal.get().filter((e) 
 export const saveEntry = (entry: Entry) =>
   journal.set([...journal.get().filter((e) => e.id !== entry.id), entry].sort((a, b) => b.date - a.date));
 
+/** Wer einmal gewischt hat, braucht den kleinen Hinweis nicht mehr. */
+export const swiped = createStore('swiped', false);
+
 export function deleteEverything() {
   journal.reset();
   words.reset();
   settings.reset();
+  swiped.reset();
 }

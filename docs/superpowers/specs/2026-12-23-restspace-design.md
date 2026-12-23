@@ -40,6 +40,7 @@ Mitmach-Übungen tauchen bis Etappe 2 nicht in den Karten auf. Auf der Panikseit
 - Nur Übungen zum gewählten Gefühl, deren Bewegung höchstens der Auswahl entspricht.
 - Erst die gewählte Stufe, dann die nächstruhigere. Innerhalb einer Stufe gemischt.
 - Wischen heißt „gerade nicht“: Die Karte geht nach hinten. Nach der letzten geht es von vorn los.
+- Kein Knopf zum Wechseln, nur Wischen. Unter der obersten Karte schauen bis zu drei echte Karten heraus. Bis zum ersten Wischen rutscht die oberste beim Öffnen kurz zur Seite.
 - Jede Karte gehört zu genau einem Gefühl. Nur „Lang ausatmen“ liegt bei Wütend und Schlaflos zusätzlich ganz hinten.
 - Karten, die schon oben lagen, kommen beim nächsten Öffnen nach den neuen.
 - Es wird nicht gespeichert, was gewählt oder weggewischt wurde. Die App merkt es sich nur, bis sie beendet wird.
@@ -76,7 +77,7 @@ Eine Übung enthält: Name, Kartentext, Gefühle, Bewegungsstufe, Kiesel-Pose, A
 
 - Keine Vibration möglich: Die Übung läuft ohne sie weiter, keine Fehlermeldung.
 - „Bewegung reduzieren“ ist an: Kiesel wächst nicht, Gesicht und Wort wechseln trotzdem.
-- VoiceOver: Alle Knöpfe haben Namen, Karten lassen sich auch über „Andere Übung“ wechseln.
+- VoiceOver: Alle Knöpfe haben Namen, Karten lassen sich über die Aktion „Nächste Karte“ wechseln.
 - Große Schrift: Kartentexte wachsen mit, die Seite wird dann scrollbar.
 
 ## Tests

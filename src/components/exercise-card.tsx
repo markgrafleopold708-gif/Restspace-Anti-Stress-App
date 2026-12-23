@@ -1,7 +1,7 @@
-import { useEffect, useImperativeHandle, type Ref } from 'react';
+import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import type { Exercise } from '@/data/exercises';
 import { colors, radius, spacing, type Palette, type } from '@/theme';
@@ -10,14 +10,18 @@ import { Kiesel } from './kiesel';
 import { PixelText } from './pixel-text';
 import { Scene } from './scene';
 
-export type CardHandle = { away: () => void };
-type Props = { exercise: Exercise; palette: Palette; depth: number; height: number; onSkip: (id: string) => void; onStart: () => void; ref?: Ref<CardHandle> };
+/** So weit schaut jede Karte unter der vorigen heraus. */
+export const PEEK = 14;
 
-export function ExerciseCard({ exercise, palette, depth, height, onSkip, onStart, ref }: Props) {
+/** hint: Die Karte rutscht einmal kurz zur Seite und zeigt so, dass man wischen kann. */
+type Props = { exercise: Exercise; palette: Palette; depth: number; height: number; hint: boolean; onSkip: (id: string) => void; onStart: () => void };
+
+export function ExerciseCard({ exercise, palette, depth, height, hint, onSkip, onStart }: Props) {
   const { width } = useWindowDimensions();
   const reduced = useReducedMotion();
   const x = useSharedValue(0);
   const leaving = useSharedValue(false);
+  const place = useSharedValue(depth);
   const { id } = exercise;
 
   const leave = (side: number) => {
@@ -27,9 +31,15 @@ export function ExerciseCard({ exercise, palette, depth, height, onSkip, onStart
     if (reduced) scheduleOnRN(onSkip, id);
     else x.set(withTiming(side * (width + 140), { duration: 260 }, (done) => { if (done) scheduleOnRN(onSkip, id); }));
   };
-  useImperativeHandle(ref, () => ({ away: () => leave(-1) }));
   // Eine weggewischte Karte liegt wieder hinten im Stapel und muss zurück in die Mitte.
   useEffect(() => { if (depth > 0) { x.set(0); leaving.set(false); } }, [depth, x, leaving]);
+  // Nach vorn rückt sie weich, nach hinten springt sie, denn da ist sie schon aus dem Bild.
+  useEffect(() => {
+    place.set(depth < place.get() && !reduced ? withSpring(depth, { duration: 350, dampingRatio: 1 }) : depth);
+  }, [depth, place, reduced]);
+  useEffect(() => {
+    if (hint && !reduced) x.set(withDelay(700, withSequence(withTiming(-44, { duration: 260 }), withSpring(0, { duration: 500, dampingRatio: 0.8 }))));
+  }, [hint, reduced, x]);
 
   const pan = usePanGesture({
     enabled: depth === 0,
@@ -46,35 +56,42 @@ export function ExerciseCard({ exercise, palette, depth, height, onSkip, onStart
   });
   const moving = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }, { rotate: `${x.get() / 28}deg` }] }));
 
-  const scene = Math.min(296, Math.round(height * 0.52));
-  const stone = scene - 72;
+  const stacked = useAnimatedStyle(() => ({ transform: [{ translateY: place.get() * PEEK }, { scale: 1 - place.get() * 0.05 }] }));
+
+  const scene = Math.min(330, Math.round(height * 0.55));
+  const stone = Math.min(240, scene - 72);
   return (
-    <View
+    <Animated.View
       testID={depth === 0 ? 'top-card' : undefined}
       aria-hidden={depth > 0}
       accessibilityElementsHidden={depth > 0}
       pointerEvents={depth > 0 ? 'none' : 'auto'}
-      style={[styles.place, { height, zIndex: 3 - depth, transform: [{ translateY: depth * 12 }, { scaleX: 1 - depth * 0.05 }] }]}>
+      style={[styles.place, { height, zIndex: 9 - depth }, stacked]}>
       <GestureDetector gesture={pan}>
-        <Animated.View style={[styles.card, moving]}>
+        <Animated.View style={[styles.card, { borderColor: palette.ground }, moving]}>
           <Scene palette={palette} ground={64} style={{ height: scene }}>
             <Kiesel pose={exercise.pose} size={stone} style={{ position: 'absolute', alignSelf: 'center', bottom: 16 }} />
           </Scene>
           <ScrollView bounces={false} contentContainerStyle={styles.words}>
-            <PixelText size={38} heading>{exercise.name}</PixelText>
-            <Text style={type.card}>{exercise.text}</Text>
-            {exercise.safety && <Text style={[type.small, { marginTop: spacing.sm }]}>{exercise.safety}</Text>}
+            <View
+              accessible
+              accessibilityActions={[{ name: 'next', label: 'Nächste Karte' }]}
+              onAccessibilityAction={() => leave(-1)}>
+              <PixelText size={38} heading>{exercise.name}</PixelText>
+              <Text style={[type.card, { marginTop: spacing.xs }]}>{exercise.text}</Text>
+              {exercise.safety && <Text style={[type.small, { marginTop: spacing.sm }]}>{exercise.safety}</Text>}
+            </View>
           </ScrollView>
           {exercise.kind === 'timed' && <Button title="Los geht’s" color={palette.ground} onPress={onStart} style={styles.start} />}
         </Animated.View>
       </GestureDetector>
-    </View>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  place: { position: 'absolute', left: 0, right: 0, top: 0 },
-  card: { flex: 1, borderRadius: radius.card, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.background },
-  words: { paddingHorizontal: spacing.lg, paddingTop: 14, paddingBottom: spacing.md, gap: spacing.xs },
+  place: { position: 'absolute', left: 0, right: 0, top: 0, transformOrigin: 'bottom' },
+  card: { flex: 1, borderRadius: radius.card, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 2 },
+  words: { paddingHorizontal: spacing.lg, paddingTop: 14, paddingBottom: spacing.md },
   start: { marginHorizontal: 16, marginBottom: 16 },
 });
