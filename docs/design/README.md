@@ -46,3 +46,18 @@ Grundlage (nur Zusammenfassungen gelesen, Volltexte noch prüfen):
 - Längeres Ausatmen war nicht nachweisbar besser als gleich langes: https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/
 - Bei Panik wird oft zu viel geatmet, daher "sanft" statt "tief": https://www.nhsborders.scot.nhs.uk/media/213548/Hyperventilation.pdf
 - Eigene Festlegung ohne direkten Beleg: 4:6 statt 5:5 und die Dauer von 3 Minuten.
+
+## Journal
+
+Dateien: `journal.html` (zum Ausprobieren, speichert nichts dauerhaft), `journal.png`.
+Vorbild ist Apples Journal, angesehen an den offiziellen Bildern im App Store: https://apps.apple.com/us/app/journal/id6447391597
+
+Übernommen: großer Titel mit Anzahl, Karten nach Monaten, Plus unten rechts, Schreibseite mit Haken oben rechts, Fragen als Schreibanstoß.
+Weggelassen: Fotos, Orte, Zeichnen, mehrere Journale und „Wochen in Folge“ (soll keinen Druck machen).
+
+- Übersicht: oben die Karte „Beruhigende Worte“, darunter die Einträge. Der kleine Kiesel zeigt das Gefühl, wenn der Eintrag nach einer Auswahl entstanden ist.
+- Schreiben: Titel freiwillig. Haken und Zurück speichern beide, leere Einträge werden nicht angelegt. Die Frage lässt sich wechseln oder als Titel übernehmen.
+- Beruhigende Worte: eigene kurze Sätze, in Jersey 10.
+- Löschen lässt sich sechs Sekunden lang rückgängig machen.
+
+Alle Einträge, Sätze und Fragen im Entwurf sind Beispiele. Offen: Sperre mit Face ID, wo das Gefühl an den Eintrag kommt, Sätze auf der Panikseite zeigen.
