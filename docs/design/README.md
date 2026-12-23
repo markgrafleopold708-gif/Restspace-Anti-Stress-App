@@ -31,3 +31,18 @@ Vorlagen: `uebungskarte.html` (zum Wischen) und `uebungskarte-bauplan.png`. Die 
 - "Los geht's" gibt es nur bei Übungen mit Zeit, zum Beispiel Atemübungen. Sonst ist die Karte selbst die Anleitung.
 - Nur gespeichert, nicht sichtbar: Gefühle, Bewegungsstufe, Haltung, Auffälligkeit, wann nicht geeignet, Takt und Dauer bei Zeitübungen, Beleg.
 - Wischen nach links oder rechts oder "Andere Übung" bedeutet "gerade nicht": Die Karte wandert nach hinten.
+
+## Atemübung
+
+Vorlage: `atemuebung.html` (läuft im Browser). Öffnet sich nach "Los geht's".
+
+- Takt: 5 Sekunden Vorlauf, dann 4 Sekunden ein und 6 Sekunden aus, 18 Atemzüge, also 3 Minuten. Kiesel wächst und schrumpft im Takt.
+- Am Ende: "Noch mal" oder "Fertig". Jederzeit "Beenden".
+- Notfallnummern: später, nur als kleiner Vermerk bei "Extreme Panik".
+
+Grundlage (nur Zusammenfassungen gelesen, Volltexte noch prüfen):
+- Atemübungen senken Stress und Angst leicht bis mittel, Studien mit mäßigem Verzerrungsrisiko: https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/
+- 5,5 bis 6 Atemzüge pro Minute, 5:5 und 4:6, wurden alle als entspannend erlebt: https://pubmed.ncbi.nlm.nih.gov/24380741/
+- Längeres Ausatmen war nicht nachweisbar besser als gleich langes: https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/
+- Bei Panik wird oft zu viel geatmet, daher "sanft" statt "tief": https://www.nhsborders.scot.nhs.uk/media/213548/Hyperventilation.pdf
+- Eigene Festlegung ohne direkten Beleg: 4:6 statt 5:5 und die Dauer von 3 Minuten.
