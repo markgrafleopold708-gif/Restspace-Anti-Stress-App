@@ -87,6 +87,32 @@ POSEN = {
     'journal': sprite(both(rect(4, 5, 6, 9)), book=True),
 }
 
+LIEGEND = """...HHHHHHHH...
+.HHMMMMMMMMHH.
+HMMHMMMMMMMMMH
+MMMMMMMMMMMMMM
+MMMMMMMMMMMMMM
+DMMMMMMMMMMHMD
+.DDDDDDDDDDDD.""".split('\n')
+
+
+def auf_schrift(b, face, vorne):
+    """Pose fuer den Schriftzug. Die unterste Koerperreihe endet in Zeile 24, `vorne` haengt darueber."""
+    im = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+    ox, oy = SIZE // 2 - len(b[0]), 24 - 2 * len(b)
+    for y, r in enumerate(b):
+        for x, c in enumerate(r):
+            if c != '.':
+                im.paste(C[c] + (255,), (ox + 2 * x, oy + 2 * y, ox + 2 * x + 2, oy + 2 * y + 2))
+    for x, y, c in face + vorne:
+        for px in (x, SIZE - 1 - x):
+            im.putpixel((px, y), C[c] + (255,))
+    return im
+
+
+POSEN['sitzt'] = auf_schrift(BODY, rect(8, 9, 12, 15), rect(8, 9, 24, 24, 'D') + rect(7, 9, 25, 26, 'M'))
+POSEN['liegt'] = auf_schrift(LIEGEND, dots((8, 18), (9, 19), (10, 19), (11, 18)), rect(5, 7, 23, 25, 'H'))
+
 if __name__ == '__main__':
     for n, im in POSEN.items():
         im.resize((SIZE * 20,) * 2, Image.NEAREST).save(OUT / f'{n}.png')
@@ -94,10 +120,10 @@ if __name__ == '__main__':
     s = POSEN['neutral'].crop(POSEN['neutral'].getbbox()).resize((672, 672), Image.NEAREST)
     icon.paste(s, (176, 176), s)
     icon.save(OUT / 'app-symbol.png')
-    sheet = Image.new('RGB', (6 * 300, 2 * 320), BG)
+    sheet = Image.new('RGB', (7 * 300, 2 * 320), BG)
     tiles = [im.resize((280, 280), Image.NEAREST) for im in POSEN.values()]
     for i, t in enumerate(tiles):
-        sheet.paste(t, (10 + i % 6 * 300, 20 + i // 6 * 320), t)
+        sheet.paste(t, (10 + i % 7 * 300, 20 + i // 7 * 320), t)
     sheet.save(OUT / 'uebersicht.png')
 
     for n, im in POSEN.items():  # Umriss muss frontal, also spiegelgleich sein
