@@ -530,6 +530,28 @@ YyYyYyYyYy
     return b
 
 
+def wut():
+    b = Bild().kiesel(both(dots((3, 6), (4, 7), (5, 7), (6, 8))) + blick(1, 1) + rect(10, 13, 15, 15), dx=-7)
+    b.r(24, 17, 26, 20, 'M').r(25, 12, 27, 18, 'M').r(25, 9, 29, 12, 'H')
+    b.art(30, 2, '''
+..WWw..
+.WWwWWw
+WWwWWwW
+WwWWwWW
+wWWwWWy
+.wWWwy.
+..yyy..
+'''.replace('y', 'D'))
+    b.p(28, 7, 'W').p(27, 5, 'W').p(38, 11, 'W').p(38, 13, 'W').p(37, 15, 'W')
+    b.r(27, 19, 39, 20, 'R')
+    for i in range(14):
+        e = i // 5
+        b.r(28 + e, 21 + i, 38 - e, 21 + i, 'r' if i % 4 == 3 else 'R')
+    for x in (30, 33, 36):
+        b.r(x, 21, x, 34, 'r')
+    return b
+
+
 def zaehlen():
     b = Bild().kiesel(blick(-1, -2) + MUND)
     zahl(b, 2, 3, '100', 'W'), zahl(b, 17, 3, '93', 'R'), zahl(b, 28, 3, '86', 'r')
@@ -1045,7 +1067,7 @@ DhhhhhhhMMM
 
 KARTEN = {f.__name__: f for f in (
     ausatmen, tiere, farbe, faeuste, schmetterling, summen, schuh, fingertango, ohren, fingerbruecke, gehen, schuetteln, wand, loewe,
-    trommel, apfelernte, zaehlen, zehnjahre, schultern, tisch, anderehand, muenzturm, runde, strecken, baumeln, lied, handinhand,
+    trommel, apfelernte, wut, zaehlen, zehnjahre, schultern, tisch, anderehand, muenzturm, runde, strecken, baumeln, lied, handinhand,
     darfschwer, morgenklein, gesicht, warmehaende, licht, oper, federn, wach, geraeusch, augen, kopf, grille, falschherum, stirn,
     aufstehen, sohlen)}
 KARTEN['blick'], KARTEN['bett'] = blick_weit, bett_machen

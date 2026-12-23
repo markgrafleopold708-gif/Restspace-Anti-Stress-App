@@ -81,7 +81,7 @@ export function ExerciseCard({ exercise, palette, depth, height, hint, onSkip, o
               {exercise.safety && <Text style={[type.small, { marginTop: spacing.sm }]}>{exercise.safety}</Text>}
             </View>
           </ScrollView>
-          {exercise.kind === 'timed' && <Button title="Los geht’s" color={palette.ground} onPress={onStart} style={styles.start} />}
+          {exercise.kind !== 'read' && <Button title="Los geht’s" color={palette.ground} onPress={onStart} style={styles.start} />}
         </Animated.View>
       </GestureDetector>
     </Animated.View>

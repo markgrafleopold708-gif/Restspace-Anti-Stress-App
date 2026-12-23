@@ -1,4 +1,4 @@
-import { Redirect, useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams, type Href } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -54,7 +54,7 @@ function Deck({ feeling, movement }: { feeling: (typeof FEELINGS)[number]; movem
             height={Math.min(600, space - BEHIND * PEEK)}
             hint={hint && depth === 0 && e.id === first}
             onSkip={next}
-            onStart={() => go({ pathname: '/breathe', params: { feeling: feeling.id } })}
+            onStart={() => go(e.kind === 'play' ? (`/play/${e.id}` as Href) : { pathname: '/breathe', params: { feeling: feeling.id } })}
           />
         ))}
       </View>

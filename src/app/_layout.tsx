@@ -18,6 +18,7 @@ export default function Layout() {
       <StatusBar style="light" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
         <Stack.Screen name="breathe" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="play/wut" options={{ animation: 'fade', gestureEnabled: false }} />
       </Stack>
     </GestureHandlerRootView>
   );
