@@ -101,7 +101,7 @@ Rechtliches für den App Store, Prüfung der Originalstudien, sobald die App Que
 
 Blumen-Symbol oben links auf der Startseite. Ein Tropfen daran heißt: Heute ist noch etwas zu tun.
 
-- Samenpäckchen aussuchen (Sonnenblume, Tulpe, Glockenblume, Margerite, Rose), aufreißen, Samen streuen, Erde festklopfen, gießen (etwa 15 Sekunden halten).
+- Samenpäckchen aussuchen (Sonnenblume, Tulpe, Glockenblume, Margerite, Rose), aufreißen, Samen streuen, Erde festklopfen, gießen (etwa 6 Sekunden halten).
 - Einmal gießen am Tag, nach vier Tagen blüht die Blume. Großer Moment mit „Gut gemacht!“, warmem Himmel und der stärksten Vibration.
 - Sanfte Serie: Verpasste Tage kosten nichts, nichts verwelkt, die Tage zählen weiter.
 - Fertige Blumen bleiben. Ab fünf Blumen wächst Kiesel eine auf dem Kopf.

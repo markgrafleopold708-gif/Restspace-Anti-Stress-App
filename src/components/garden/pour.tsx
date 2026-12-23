@@ -6,7 +6,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { tick } from '@/logic/haptics';
 
 const NEAR = 60; // so weit neben der Mitte trifft es noch
-const POOL = 14;
+const POOL = 24;
 
 type Grain = { x: SharedValue<number>; y: SharedValue<number>; seen: SharedValue<number> };
 const Dot = memo(function Dot({ x, y, seen, color }: Grain & { color: string }) {
@@ -20,6 +20,8 @@ type Props = {
   color: string;
   /** so viele Tropfen oder Körner müssen treffen, alle so viele Millisekunden kommt einer */
   need: number; every: number;
+  /** so viele fallen auf einmal, zusammen zählen sie als ein Treffer */
+  amount?: number;
   /** Nur über dem Beet ausschütten? Wasser darf auch daneben gehen, Samen nicht. */
   careful?: boolean;
   label: string; vibration: boolean;
@@ -28,7 +30,7 @@ type Props = {
 };
 
 /** Etwas am Finger halten und ausschütten: das Samenpäckchen und die Gießkanne. Die Öffnung liegt genau auf dem Punkt des Werkzeugs. */
-export function Pour({ target, high, deep, ground, color, need, every, careful, label, vibration, tool, onHit, onDone }: Props) {
+export function Pour({ target, high, deep, ground, color, need, every, amount = 1, careful, label, vibration, tool, onHit, onDone }: Props) {
   const { width } = useWindowDimensions();
   const rest = { x: Math.min(width - 150, target + 10), y: high + (deep - high) * 0.35 };
   const x = useSharedValue(rest.x);
@@ -53,18 +55,21 @@ export function Pour({ target, high, deep, ground, color, need, every, careful, 
 
   const emit = useCallback((fromX: number, fromY: number, hit: boolean) => {
     if (over.current) return;
-    const g = grains.current![next.current];
-    next.current = (next.current + 1) % POOL;
-    g.x.set(fromX + (Math.random() - 0.5) * 12);
-    g.y.set(fromY);
-    g.seen.set(1);
-    g.y.set(withTiming(ground - 8, { duration: 60 + Math.sqrt(Math.max(1, ground - fromY)) * 24, easing: Easing.in(Easing.quad), reduceMotion: ReduceMotion.Never }, () => { 'worklet'; g.seen.set(0); }));
+    for (let i = 0; i < amount; i++) {
+      const g = grains.current![next.current];
+      next.current = (next.current + 1) % POOL;
+      const start = fromY + i * 16;
+      g.x.set(fromX + (Math.random() - 0.5) * 12 * amount);
+      g.y.set(start);
+      g.seen.set(1);
+      g.y.set(withTiming(ground - 8, { duration: 60 + Math.sqrt(Math.max(1, ground - start)) * 24, easing: Easing.in(Easing.quad), reduceMotion: ReduceMotion.Never }, (finished) => { 'worklet'; if (finished) g.seen.set(0); }));
+    }
     if (vibration) tick();
     if (!hit) return;
     hits.current += 1;
     onHit?.(hits.current / need);
     if (hits.current >= need) finish();
-  }, [finish, ground, need, onHit, vibration]);
+  }, [amount, finish, ground, need, onHit, vibration]);
 
   const clock = useFrameCallback((frame) => {
     'worklet';

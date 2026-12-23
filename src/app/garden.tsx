@@ -123,7 +123,7 @@ export default function GardenPage() {
       )}
       {phase === 'press' && <Soil left={bedX - 9 * B} bottom={BED.y * B} vibration={vibration} onTap={() => jump(14)} onDone={pressed} />}
       {phase === 'water' && (
-        <Pour key="water" target={bedX} ground={ground} high={top + HEAD + 70} deep={ground - 40 - 40 * g.growing!.stage} color="#93b4d1" need={75} every={200} label="Pflanze gießen" vibration={vibration} onHit={drank} onDone={watered} tool={(t) => (
+        <Pour key="water" target={bedX} ground={ground} high={top + HEAD + 70} deep={ground - 40 - 40 * g.growing!.stage} color="#93b4d1" need={51} every={110} amount={2} label="Pflanze gießen" vibration={vibration} onHit={drank} onDone={watered} tool={(t) => (
           <Image source={t ? require('@/assets/mitmachen/kanne-giesst.png') : require('@/assets/mitmachen/kanne.png')} fadeDuration={0} style={{ position: 'absolute', left: -9, top: t ? -11 * CAN : -5 * CAN, width: 23 * CAN, height: 13 * CAN }} />
         )} />
       )}
