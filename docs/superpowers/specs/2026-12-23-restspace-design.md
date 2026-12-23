@@ -1,6 +1,6 @@
 # Restspace: Gesamtplan
 
-Stand: 23.12.2026, freigegeben. Etappe 1 läuft auf dem iPhone. Etappe 3 wurde auf Wunsch vorgezogen und ist gebaut, auf dem iPhone noch zu testen. Aus Etappe 2 sind „Wut wegwerfen“ und der Schrittzähler gebaut, er zählt bei Zügig gehen, Langsam gehen und Raus ans Licht, ohne Schrittziel. Dazu drei Karten zum Mitmachen: „Kiesel streicheln“ (nervös), „Lichter ausknipsen“ (niedergeschlagen) und „Wörter mischen“ (schlaflos). Keine davon hat ein Ziel oder speichert etwas.
+Stand: 23.12.2026, freigegeben. Etappe 1 läuft auf dem iPhone. Etappe 3 wurde auf Wunsch vorgezogen und ist gebaut, auf dem iPhone noch zu testen. Aus Etappe 2 sind „Wut wegwerfen“ und der Schrittzähler gebaut, er zählt bei Zügig gehen, Langsam gehen und Raus ans Licht, ohne Schrittziel. Dazu vier Karten zum Mitmachen: „Kiesel streicheln“ und „Blasen drücken“ (nervös), „Lichter ausknipsen“ (niedergeschlagen) und „Wörter mischen“ (schlaflos). Keine davon hat ein Ziel oder speichert etwas.
 Aussehen: `docs/design/README.md`. Übungen: `docs/exercises/sammlung.md`.
 
 ## Ziel

@@ -493,6 +493,65 @@ WOERTER = {
 """}
 
 
+# Blasen drücken: 14 x 14 Blöcke. h/H Glanz, m Blase, d Schatten, k Rand, l eingedrückt
+BLASE = {'voll': """
+....kkkkkk....
+..kkmmmmmmkk..
+.kmmmmmmmmmmk.
+.kmmHHHmmmmmk.
+kmmHHhmmmmmmmk
+kmmHhmmmmmmmmk
+kmmHmmmmmmmmmk
+kmmmmmmmmmmmmk
+kmmmmmmmmmmmdk
+kmmmmmmmmmhmdk
+.kmmmmmmmhmdk.
+.kdmmmmmmmddk.
+..kkddddddkk..
+....kkkkkk....
+""", 'leer': """
+....kkkkkk....
+..kkllllllkk..
+.kllllllllllk.
+.kllllclllllk.
+kllllllcclcllk
+kllccllllcmllk
+klllcmlllllllk
+kllllllcllcllk
+kllcllllccmllk
+kllccllllllllk
+.klllcmllllmk.
+.klllllllllmk.
+..kkmmmmmmkk..
+....kkkkkk....
+""", 'kiesel': """
+....kkkkkk....
+..kkllllllkk..
+.klllSSSSlllk.
+.kllSssssSllk.
+klSssssssssSlk
+klsssssssssslk
+klssKssssKsslk
+klssKssssKsslk
+klsssssssssslk
+klsssKssKssslk
+.klsssKKssslk.
+.kllssssssllk.
+..kkmmmmmmkk..
+....kkkkkk....
+"""}
+FOLIE = {'k': '#2b3d34', 'm': '#5b7a68', 'd': '#466053', 'H': '#dbe8df', 'h': '#8fb39d', 'l': '#30443a', 'c': '#1b2923', 's': '#747474', 'S': '#909090', 'K': '#131722'}
+
+
+def blase(text):
+    im = Image.new('RGBA', (14, 14), (0, 0, 0, 0))
+    for y, z in enumerate(text.strip('\n').split('\n')):
+        for x, c in enumerate(z):
+            if c != '.':
+                im.putpixel((x, y), tuple(bytes.fromhex(FOLIE[c][1:])) + (255,))
+    return im
+
+
 def wort(text):
     zeilen = text.strip('\n').split('\n')
     im = Image.new('RGBA', (18, 16), (0, 0, 0, 0))
@@ -516,5 +575,7 @@ if __name__ == '__main__':
     speichern(oben(False), 'dach-wach')
     speichern(oben(True), 'dach-froh')
     (ZIEL / 'stadt.json').write_text(json.dumps({'breit': BREIT, 'hoch': HOCH, 'feld': FELD, 'kiesel': [12, STRASSE - 3 - 30 - 11], 'fenster': plaetze()}, separators=(',', ':')) + '\n')
+    for n, t in BLASE.items():
+        speichern(blase(t), f'blase-{n}')
     for n, t in WOERTER.items():
         speichern(wort(t), f'wort-{n}')

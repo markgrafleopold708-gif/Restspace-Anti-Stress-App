@@ -15,6 +15,7 @@ Stand: 23.12.2026 neu sortiert, 12 Karten raus und 27 neue rein. Ersetzt die ers
 |---|---|---|
 | gar nicht | Lang ausatmen ★ | Mit Kiesel atmen. |
 | gar nicht | Kiesel streicheln ★ | Fahr langsam mit dem Finger über den Stein. Er lehnt sich an, macht die Augen zu und das Handy vibriert sanft mit. |
+| gar nicht | Blasen drücken ★ | Luftpolsterfolie zum Plattdrücken, jede Blase knackt in der Hand. Ist die Folie platt, kommt eine neue. |
 | gar nicht | Tiere von A bis Z | Zu jedem Buchstaben ein Tier finden. |
 | gar nicht | Eine Farbe suchen | Fünf Dinge in einer Farbe finden. |
 | leicht | Fäuste ballen | Anspannen, halten, loslassen. |

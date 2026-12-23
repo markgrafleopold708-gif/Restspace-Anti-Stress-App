@@ -29,6 +29,7 @@ const PAIN = 'Lass es aus, wenn dir etwas wehtut.';
 export const EXERCISES: Exercise[] = [
   { id: 'ausatmen', name: 'Lang ausatmen', text: 'Atme ruhig ein und dann länger wieder aus. Kiesel gibt den Takt vor.', feelings: ['nervoes', 'wuetend', 'schlaflos'], movement: 0, kind: 'timed' },
   { id: 'streicheln', name: 'Kiesel streicheln', text: 'Fahr langsam mit dem Finger über den Stein. Kiesel mag das.', feelings: ['nervoes'], movement: 0, kind: 'play' },
+  { id: 'blasen', name: 'Blasen drücken', text: 'Eine ganze Folie voller Blasen. Drück sie platt, eine nach der anderen.', feelings: ['nervoes'], movement: 0, kind: 'play' },
   { id: 'tiere', name: 'Tiere-ABC', text: 'Such zu jedem Buchstaben ein Tier: Affe, Biber, Chamäleon … Bei X darfst du schummeln.', feelings: ['nervoes'], movement: 0, kind: 'read' },
   { id: 'farbe', name: 'Eine Farbe suchen', text: 'Such dir eine Farbe aus. Finde um dich herum fünf Dinge, die diese Farbe haben.', feelings: ['nervoes'], movement: 0, kind: 'read' },
   { id: 'blick', name: 'Weiter Blick', text: 'Schau auf einen Punkt und lass den Blick weich werden. Was siehst du links und rechts, ohne hinzuschauen?', feelings: ['nervoes'], movement: 0, kind: 'read' },

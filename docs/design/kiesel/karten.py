@@ -1093,6 +1093,18 @@ RRRRR
     return b
 
 
+def blasen():
+    b = Bild()
+    voll, leer = "..gg..\n.gWGg.\ngWGGGg\ngGGGGg\n.gGGg.\n..gg..", "..gg..\n.g..g.\ng.g..g\ng..g.g\n.g..g.\n..gg.."
+    for y in range(5):
+        for x in range(2):
+            b.art(27 + 7 * x, 1 + 7 * y, leer if (x, y) in [(0, 0), (1, 1), (0, 2)] else voll)
+    b.kiesel(blick(1) + LACHT, dx=-6)
+    b.r(20, 17, 24, 19, 'M').r(24, 16, 27, 18, 'H')
+    b.p(26, 13, 'W').p(34, 14, 'W').p(35, 20, 'W').p(27, 21, 'W')
+    return b
+
+
 def lichter():
     b = Bild()
     for x, hoch, an in [(0, 3, 'nnn Ynn nnn'), (27, 7, 'nnY nnn nYn')]:   # zwei Häuser, die meisten Fenster schon dunkel
@@ -1158,7 +1170,7 @@ KARTEN = {f.__name__: f for f in (
     ausatmen, tiere, farbe, faeuste, schmetterling, summen, schuh, fingertango, ohren, fingerbruecke, gehen, schuetteln, wand, loewe,
     trommel, apfelernte, wut, zaehlen, zehnjahre, schultern, tisch, anderehand, muenzturm, runde, strecken, baumeln, lied, handinhand,
     darfschwer, morgenklein, gesicht, warmehaende, licht, oper, federn, wach, geraeusch, augen, kopf, grille, falschherum, stirn,
-    aufstehen, sohlen, streicheln, lichter, woerter)}
+    aufstehen, sohlen, streicheln, lichter, woerter, blasen)}
 KARTEN['blick'], KARTEN['bett'] = blick_weit, bett_machen
 
 if __name__ == '__main__':
