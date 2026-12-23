@@ -1,0 +1,6 @@
+# Kiesel – Maskottchen von Restspace
+
+- `kiesel.py` erzeugt alle Dateien neu (benötigt Pillow).
+- Posen: transparente PNGs, 560 x 560. `app-symbol.png`: 1024 x 1024 ohne Transparenz.
+- Farben: #8F8F8F, #737373, #545454; Augen und Hintergrund #12171F.
+- Animationen (geplant, in der App): Atmen, Blinzeln, kleiner Hüpfer bei "geschafft", zufallende Augen bei "schlaflos". Auf der Startseite steht Kiesel still.
